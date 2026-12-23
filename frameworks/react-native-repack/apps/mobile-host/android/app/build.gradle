@@ -62,12 +62,6 @@ react {
     autolinkLibrariesWithApp()
 }
 
-project.ext.vectoricons = [
-    iconFontsDir: "../../node_modules/react-native-vector-icons/Fonts",
-]
-
-apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
-
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
@@ -92,6 +86,10 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.zephyr.shop.host"
+    buildFeatures {
+        // react-native-config reads the "build_config_package" resource below.
+        resValues true
+    }
     defaultConfig {
         applicationId "com.zephyr.shop.host"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -109,7 +107,7 @@ android {
             // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
 }

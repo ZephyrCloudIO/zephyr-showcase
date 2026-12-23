@@ -8,6 +8,10 @@
   },
   "engineStrict": true,
   "scripts": {
+    "dev": "mprocs",
+    "build": "pnpm bundle:ios && pnpm bundle:android",
+    "bundle:ios": "pnpm --filter MobileCheckout bundle:ios && pnpm --filter MobileCart bundle:ios && pnpm --filter MobileOrders bundle:ios && pnpm --filter MobileInventory bundle:ios && pnpm --filter MobileHost bundle:ios",
+    "bundle:android": "pnpm --filter MobileCheckout bundle:android && pnpm --filter MobileCart bundle:android && pnpm --filter MobileOrders bundle:android && pnpm --filter MobileInventory bundle:android && pnpm --filter MobileHost bundle:android",
     "start:mobile-host": "pnpm --filter MobileHost start",
     "start:mobile-cart": "pnpm --filter MobileCart start",
     "start:mobile-inventory": "pnpm --filter MobileInventory start",
@@ -30,7 +34,6 @@
     "pods": "pnpm -r --sequential pods",
     "pods:update": "pnpm -r --sequential pods:update",
     "start:mobile:concurrently": "concurrently -n HOST,CART,INVENTORY,CHECKOUT,ORDERS -c green,blue,yellow,magenta \"pnpm run start:mobile-host\" \"pnpm run start:mobile-cart\" \"pnpm run start:mobile-inventory\" \"pnpm run start:mobile-checkout\" \"pnpm run start:mobile-orders\" || true",
-    "start": "mprocs",
     "typecheck": "pnpm -r typecheck",
     "lint:check": "pnpm -r lint",
     "lint": "pnpm -r lint --fix",
@@ -42,42 +45,27 @@
     "commitlint": "commitlint --edit"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
-    "eslint": "~8.57.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "eslint": "^9.39.5",
     "husky": "^9.1.7",
-    "mprocs": "^0.7.1",
-    "prettier": "^3.4.2"
+    "mprocs": "^0.9.6",
+    "prettier": "^3.10.3"
   },
   "pnpm": {
     "patchedDependencies": {
       "react-native-paper": "patches/react-native-paper.patch"
     },
-    "packageExtensions": {
-      "@module-federation/data-prefetch": {
-        "peerDependenciesMeta": {
-          "react-dom": {
-            "optional": true
-          }
-        }
-      }
-    },
     "peerDependencyRules": {
       "ignoreMissing": [
         "webpack"
-      ]
-    },
-    "allowedDeprecatedVersions": {
-      "eslint": "8"
+      ],
+      "allowedVersions": {
+        "eslint": "9"
+      }
     },
     "overrides": {
-      "esbuild@<=0.24.2": ">=0.25.0",
-      "koa@>=2.0.0 <2.16.2": ">=2.16.2",
-      "koa@>=3.0.1 <3.0.3": "3.1.2",
-      "glob@<10.5.0": ">=10.5.0",
-      "fast-xml-parser": "5.5.7",
-      "minimatch": "10.2.3",
-      "ajv": "8.18.0"
+      "fast-xml-parser@<5.12.1": "5.12.1"
     }
   },
   "commitlint": {

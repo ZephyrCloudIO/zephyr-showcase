@@ -1,6 +1,16 @@
 {
   "name": "mobile-eslint-config",
   "version": "0.0.1",
-  "description": "",
-  "main": "index.js"
+  "private": true,
+  "description": "Shared ESLint flat config",
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@callstack/eslint-config": "^15.0.0",
+    "eslint-plugin-barrel-files": "^2.1.0",
+    "eslint-plugin-simple-import-sort": "^12.1.1"
+  },
+  "peerDependencies": {
+    "eslint": "^9.39.5"
+  }
 }

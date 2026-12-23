@@ -1,11 +1,5 @@
 import React, {useState} from 'react';
-import {
-  LogBox,
-  Platform,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-} from 'react-native';
+import {LogBox, StyleSheet} from 'react-native';
 
 import {NavigationContainer} from '@react-navigation/native';
 import {
@@ -15,6 +9,7 @@ import {
   SnackbarContextProvider,
   ThemeProvider,
 } from 'mobile-core';
+import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 
 import AnimatedBootSplash from './components/AnimatedBootSplash';
 import MainNavigator from './navigation/MainNavigator';
@@ -29,31 +24,33 @@ const App = () => {
   };
 
   return (
-    <>
-      <SafeAreaView style={styles.AndroidSafeArea}>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container} edges={['top']}>
         {isSplashVisible ? (
           <AnimatedBootSplash onAnimationEnd={hideSplashScreen} />
         ) : null}
-        <ThemeProvider>
-          <LocalizationContextProvider>
-            <QueryClientProvider client={queryClient}>
-              <SnackbarContextProvider>
-                <NavigationContainer>
-                  <MainNavigator />
-                </NavigationContainer>
-              </SnackbarContextProvider>
-            </QueryClientProvider>
-          </LocalizationContextProvider>
-        </ThemeProvider>
+        {/* Screens measure their insets inside the padded area. */}
+        <SafeAreaProvider>
+          <ThemeProvider>
+            <LocalizationContextProvider>
+              <QueryClientProvider client={queryClient}>
+                <SnackbarContextProvider>
+                  <NavigationContainer>
+                    <MainNavigator />
+                  </NavigationContainer>
+                </SnackbarContextProvider>
+              </QueryClientProvider>
+            </LocalizationContextProvider>
+          </ThemeProvider>
+        </SafeAreaProvider>
       </SafeAreaView>
-    </>
+    </SafeAreaProvider>
   );
 };
 
 const styles = StyleSheet.create({
-  AndroidSafeArea: {
+  container: {
     flex: 1,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
 });
 

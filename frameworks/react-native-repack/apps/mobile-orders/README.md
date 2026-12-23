@@ -27,5 +27,5 @@ pnpm pods:update
 Start dev server for all apps in root directory of this monorepo if you need to work as a part of host app. Cart app server will run on 9000 port:
 
 ```
-pnpm start
+pnpm dev
 ```

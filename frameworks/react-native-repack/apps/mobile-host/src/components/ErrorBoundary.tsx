@@ -1,8 +1,10 @@
 import React from 'react';
-import {SafeAreaView, StyleSheet, Text} from 'react-native';
+import {StyleSheet, Text} from 'react-native';
 
+import {MaterialDesignIcons as Icon} from '@react-native-vector-icons/material-design-icons';
 import {MD3Colors} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {SafeAreaView} from 'react-native-safe-area-context';
+
 type Props = {
   children: React.ReactNode;
   name: string;

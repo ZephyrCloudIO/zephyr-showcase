@@ -25,11 +25,9 @@ jobs:
               shell: bash
               env:
                   ZE_SECRET_TOKEN: ${{ secrets.ZE_SECRET_TOKEN }}
-                  WITH_ZE: "1"
-                  ZC: "1"
               run: |
                 if [ -z "$ZE_SECRET_TOKEN" ]; then
                   echo "Error: ZE_SECRET_TOKEN is not set"
                   exit 1
                 fi
-                pnpm nx run-many -t bundle:${{ inputs.platform }}
+                pnpm bundle:${{ inputs.platform }}

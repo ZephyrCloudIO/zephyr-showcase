@@ -1,6 +1,7 @@
 import * as Repack from '@callstack/repack';
 import rspack from '@rspack/core';
 import {getSharedDependencies} from 'mobile-sdk';
+import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {withZephyr} from 'zephyr-repack-plugin';
@@ -9,7 +10,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const STANDALONE = Boolean(process.env.STANDALONE);
-const USE_ZEPHYR = Boolean(process.env.ZC);
 
 /**
  * More documentation, installation, usage, motivation and differences with Metro is available at:
@@ -37,14 +37,22 @@ const config = env => {
       incremental: mode === 'development',
     },
     resolve: {
-      ...Repack.getResolveOptions(),
+      ...Repack.getResolveOptions({enablePackageExports: true}),
     },
     output: {
       uniqueName: 'mobile-checkout',
     },
     module: {
       rules: [
-        ...Repack.getJsTransformRules(),
+        {
+          test: /\.[cm]?[jt]sx?$/,
+          type: 'javascript/auto',
+          use: {
+            loader: '@callstack/repack/babel-swc-loader',
+            parallel: true,
+            options: {},
+          },
+        },
         ...Repack.getAssetTransformRules({inline: !STANDALONE}),
       ],
     },
@@ -67,9 +75,18 @@ const config = env => {
         enabled: mode === 'production',
         test: /\.(js)?bundle$/,
         exclude: /index.bundle$/,
+        // pnpm links react-native. Re.Pack finds hermesc next to the real path.
+        reactNativePath: fs.realpathSync(
+          path.join(__dirname, 'node_modules/react-native'),
+        ),
       }),
     ],
   };
 };
 
-export default USE_ZEPHYR ? withZephyr()(config) : config;
+// Zephyr uploads every production bundle. The dev server uses the local remotes.
+// Set ZC=1 to also use Zephyr with the dev server.
+export default env =>
+  env.mode === 'production' || process.env.ZC
+    ? withZephyr()(config)(env)
+    : config(env);
