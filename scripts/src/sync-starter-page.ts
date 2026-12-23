@@ -11,10 +11,15 @@ const SOURCE = "packages/starter-page";
 // These starters build the page from their own components. The script owns every file in
 // src/starter-page: the content, the CSS, the logos and, for React, the components.
 const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] }[] = [
-  { directory: "bundlers/react-vite/src/starter-page", react: true, logos: ["react", "vite"] },
+  { directory: "bundlers/parcel-react/src/starter-page", react: true, logos: ["parcel.png", "react.svg"] },
+  { directory: "bundlers/react-rspack/src/starter-page", react: true, logos: ["react.svg", "rspack.svg"] },
+  { directory: "bundlers/react-vite/src/starter-page", react: true, logos: ["react.svg", "vite.svg"] },
+  { directory: "bundlers/rolldown-react/src/starter-page", react: true, logos: ["react.svg", "rolldown.svg"] },
+  { directory: "bundlers/rollup-react/src/starter-page", react: true, logos: ["react.svg", "rollup.svg"] },
+  { directory: "bundlers/tsdown/src/starter-page", react: true, logos: ["react.svg", "tsdown.svg"] },
   {
     directory: "frameworks/angular-vite/src/starter-page",
-    logos: ["angular", "typescript", "vite", "zephyr"],
+    logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
   },
 ];
 
@@ -22,11 +27,6 @@ const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] 
 const PAGE = "zephyr-welcome.ts";
 const REACT = "ZephyrWelcome.tsx";
 const REACT_STARTERS = [
-  "bundlers/parcel-react/src",
-  "bundlers/react-rspack/src",
-  "bundlers/rolldown-react/src",
-  "bundlers/rollup-react/src",
-  "bundlers/tsdown/src",
   "frameworks/modernjs/src",
   "frameworks/rspress/src",
   "frameworks/tanstack-start/src/components",
@@ -44,8 +44,8 @@ const HTML_STARTERS = [
 ];
 const JAVASCRIPT_STARTERS = ["frameworks/ember-vite/app"];
 
-const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file), "utf8");
-const copies = new Map<string, string>();
+const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file));
+const copies = new Map<string, string | Buffer>();
 const obsolete: string[] = [];
 
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) }).filter((file) => file !== REACT);
@@ -53,7 +53,7 @@ for (const { directory, react, logos } of COMPONENT_STARTERS) {
   const files = [
     "content.ts",
     "starter-page.css",
-    ...logos.map((logo) => `logos/${logo}.svg`),
+    ...logos.map((logo) => `logos/${logo}`),
     ...(react ? components : []),
   ];
   for (const file of files) copies.set(join(directory, file), read(file));
@@ -63,7 +63,7 @@ for (const { directory, react, logos } of COMPONENT_STARTERS) {
   }
 }
 
-const page = read(PAGE);
+const page = read(PAGE).toString();
 // The JavaScript copy has no type annotations. The TypeScript copies are checked instead.
 const javascript = `// @ts-nocheck\n${ts.transpileModule(page, {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
@@ -76,7 +76,7 @@ const check = process.argv.includes("--check");
 let stale = 0;
 for (const [file, content] of copies) {
   const path = join(ROOT_PATH, file);
-  if (existsSync(path) && readFileSync(path, "utf8") === content) continue;
+  if (existsSync(path) && readFileSync(path).equals(Buffer.from(content))) continue;
   stale++;
   if (check) {
     console.log(`${red("STALE")} ${file}`);

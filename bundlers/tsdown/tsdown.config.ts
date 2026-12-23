@@ -25,6 +25,7 @@ export default defineConfig([
     entry: ['./src/main.tsx'],
     platform: 'browser',
     dts: false,
+    loader: { '.svg': 'dataurl' },
     clean: false,
     env: {
       NODE_ENV: 'production'
@@ -34,7 +35,14 @@ export default defineConfig([
         name: 'emit-html',
         generateBundle() {
           const html = `
-            <html>
+            <!doctype html>
+            <html lang="en">
+              <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <title>React + tsdown | Zephyr Cloud</title>
+                <link rel="stylesheet" href="./main.css" />
+              </head>
               <body>
                 <div id="root"></div>
                 <script type="module" src="./main.js"></script>

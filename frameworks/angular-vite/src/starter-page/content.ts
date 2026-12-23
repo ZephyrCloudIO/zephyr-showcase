@@ -15,7 +15,7 @@ export const degitCommand = (slug: string) =>
 export type BundlerId = 'vite' | 'rspack' | 'rollup' | 'rolldown' | 'parcel' | 'nitro';
 
 export interface BundlerConfig {
-  id: BundlerId;
+  id: string;
   label: string;
   file: string;
   /** Diff lines. The first character is ' ' (same), '-' (before) or '+' (with Zephyr). */
@@ -23,13 +23,13 @@ export interface BundlerConfig {
   steps: { title: string; detail: string }[];
 }
 
-const pluginSteps = (name: string, call: string) => [
+export const pluginSteps = (name: string, call: string) => [
   { title: 'Install', detail: `pnpm add -D ${name}` },
   { title: 'Import', detail: 'withZephyr' },
   { title: 'Call', detail: call },
 ];
 
-/** The configs in tab order. The Vite tab shows the Vite plugin of the framework. */
+/** The shared configs in tab order. The Vite tab shows the Vite plugin of the framework. */
 export const bundlerConfigs = (vitePlugin: { import: string; call: string }): BundlerConfig[] => [
   {
     id: 'vite',

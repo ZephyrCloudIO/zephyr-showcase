@@ -26,7 +26,8 @@ pnpm playground
 ## What's inside
 
 - `src/index.ts` exports the library components. tsdown builds them with type declarations.
-- `src/main.tsx` renders the demo page.
+- `src/App.tsx` is the demo page. `src/main.tsx` renders it.
+- `src/starter-page` holds the components of the demo page. The library does not include them.
 - `playground/` is a Vite app for local development.
 - `tsdown.config.ts` builds both entries and adds `withZephyr()` to the demo page.
 

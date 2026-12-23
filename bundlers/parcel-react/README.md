@@ -43,6 +43,12 @@ A React application built with Parcel bundler, showcasing modern frontend develo
    pnpm build
    ```
 
+## What's Inside
+
+- `src/App.tsx` is the entry component. Start your app here.
+- `src/starter-page` is the page that you see first. Delete this folder when you do not need it.
+- `.parcelrc` adds `parcel-reporter-zephyr`.
+
 ## Known Issue
 
 A fresh standalone install can fail to build with `Undefined dialect json specified`.

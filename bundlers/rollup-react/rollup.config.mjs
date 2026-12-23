@@ -23,7 +23,13 @@ export default [
       resolve(),
       commonjs(),
       typescript(),
-      html(),
+      html({
+        title: "React + Rollup | Zephyr Cloud",
+        meta: [
+          { charset: "utf-8" },
+          { name: "viewport", content: "width=device-width, initial-scale=1" },
+        ],
+      }),
       svgr(),
       postcss({ extensions: [".css"] }),
       withZephyr(),

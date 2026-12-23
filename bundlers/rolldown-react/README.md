@@ -37,6 +37,12 @@ A React application built with Rolldown, a fast Rust-based bundler compatible wi
    pnpm build
    ```
 
+## What's Inside
+
+- `src/App.tsx` is the entry component. Start your app here.
+- `src/starter-page` is the page that you see first. Delete this folder when you do not need it.
+- `rolldown.config.mjs` calls `withZephyr()` and writes `index.html`.
+
 ## Zephyr Cloud Integration
 
 This example is configured to deploy to Zephyr Cloud automatically when built. After running the build command, your application will be deployed and a preview URL will be provided.
