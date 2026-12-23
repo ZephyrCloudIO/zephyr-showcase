@@ -43,6 +43,14 @@ A React application built with Parcel bundler, showcasing modern frontend develo
    pnpm build
    ```
 
+## Known Issue
+
+A fresh standalone install can fail to build with `Undefined dialect json specified`.
+
+- **Cause**: Parcel uses `@mischnic/json-sourcemap` 0.1.1, which passes an undeclared `json` dialect. `@lezer/lr` 1.4.14 rejects it.
+- **Affected versions**: Parcel 2.16.4 has the same dependency, so a Parcel update does not fix the build.
+- **Status**: The fix is open in [mischnic/json-sourcemap#3](https://github.com/mischnic/json-sourcemap/pull/3). See also [parcel-bundler/parcel#10422](https://github.com/parcel-bundler/parcel/issues/10422).
+
 ## Zephyr Cloud Integration
 
 This example is configured to deploy to Zephyr Cloud automatically when built. The `parcel-reporter-zephyr` plugin handles the deployment process.
