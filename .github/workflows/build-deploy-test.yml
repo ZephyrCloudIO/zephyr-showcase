@@ -19,6 +19,8 @@ permissions:
 
 env:
   NODE_VERSION: "24"
+  # The root install covers the starters. Without this, `pnpm -C <starter>` installs that starter again.
+  pnpm_config_verify_deps_before_run: "false"
   ZE_FAIL_BUILD: true
   ZE_CI_TOKEN: ${{ secrets.ZE_CI_TOKEN_PROD }}
   ZE_API_GATE: https://zeapi.zephyrcloud.app
@@ -32,7 +34,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           run_install: false
 

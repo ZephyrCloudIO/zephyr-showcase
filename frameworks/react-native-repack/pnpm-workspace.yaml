@@ -14,9 +14,21 @@ minimumReleaseAge: 1440
 # no git/tarball dependencies, only from trusted registry
 blockExoticSubdeps: true
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+allowBuilds:
+  esbuild: true
+  sharp: true
 minimumReleaseAgeExclude:
   # Renovate security update: @babel/core@7.29.6
   - "@babel/core@7.29.6"
+
+patchedDependencies:
+  react-native-paper: patches/react-native-paper.patch
+
+peerDependencyRules:
+  ignoreMissing:
+    - webpack
+  allowedVersions:
+    eslint: "9"
+
+overrides:
+  "fast-xml-parser@<5.12.1": "5.12.1"

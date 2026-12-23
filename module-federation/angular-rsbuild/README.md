@@ -20,7 +20,7 @@ The apps share Angular and the storefront library as singletons to prevent dupli
 
 ## Run the store
 
-Use Node.js 24 and pnpm 10. Sign in to Zephyr when prompted.
+Use Node.js 24 and pnpm 12. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
 [The host](host/src/app.component.ts) passes its Rsbuild remote imports to the shared Angular storefront through `STOREFRONT`.
 

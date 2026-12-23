@@ -28,10 +28,18 @@ const manifests = execFileSync("git", ["ls-files", "package.json", "*/package.js
   encoding: "utf-8",
 }).trim().split("\n").filter((file) => existsSync(join(ROOT_PATH, file)));
 
+// Git ignores the lockfile that pnpm writes in a starter, so this set has only the committed ones.
+const lockfiles = new Set(
+  execFileSync("git", ["ls-files", "pnpm-lock.yaml", "*/pnpm-lock.yaml"], { cwd: ROOT_PATH, encoding: "utf-8" })
+    .trim().split("\n"),
+);
+
 const readManifest = (file: string) => JSON.parse(readFileSync(join(ROOT_PATH, file), "utf-8"));
 
 // An example is the first two folders of the path, such as bundlers/react-vite.
 const exampleOf = (file: string): string => file.split("/").slice(0, -1).slice(0, 2).join("/");
+
+const { packageManager } = readManifest("package.json");
 
 const packageNames = new Map<string, Set<string>>();
 for (const file of manifests) {
@@ -51,6 +59,13 @@ function readCatalog(example: string, name: string): Record<string, string> {
 for (const file of manifests) {
   const example = exampleOf(file);
   const manifest = readManifest(file);
+
+  // A committed lockfile needs one exact pnpm version. Other packages work with the newest pnpm.
+  const expected = lockfiles.has(file.replace(/package\.json$/, "pnpm-lock.yaml")) ? packageManager : undefined;
+  if (manifest.packageManager !== expected) {
+    errors.push(`${file}: ${expected ? `set "packageManager" to "${expected}"` : 'remove "packageManager"'}`);
+  }
+  if (manifest.pnpm) errors.push(`${file}: pnpm ignores the "pnpm" field. Move it to pnpm-workspace.yaml`);
 
   for (const section of SECTIONS) {
     for (const [name, spec] of Object.entries<string>(manifest[section] ?? {})) {

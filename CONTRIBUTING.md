@@ -102,6 +102,17 @@ Examples use the same version range for the same tool. CI runs `pnpm -C scripts 
 
 The check ignores `peerDependencies`. If a tool needs a different range, add it to `EXCEPTIONS` in `scripts/src/check-versions.ts` with a reason.
 
+**pnpm 12.** Each `package.json` next to a committed `pnpm-lock.yaml` pins the same exact pnpm version in `packageManager`.
+Starters do not have this field, because a new user gets the newest pnpm. `check-versions` checks both rules.
+
+- pnpm stops an install when a dependency has an install script that nobody reviewed.
+  Add the dependency to `allowBuilds` in `pnpm-workspace.yaml`: `true` runs the script and `false` blocks it.
+- Add this file to a starter only when it needs `allowBuilds`. `npx degit` does not copy the file from the repository root.
+  Update the root file also.
+- Put pnpm settings in `pnpm-workspace.yaml`. pnpm ignores the `pnpm` field in `package.json`.
+- A starter with `pnpm-workspace.yaml` is its own workspace. When you run pnpm in that folder, pnpm installs the starter alone and writes a `pnpm-lock.yaml`.
+  Git ignores that lockfile. To use the root install, run `pnpm --filter ./bundlers/react-vite <script>` at the root.
+
 Renovate groups updates by stack in `renovate.json`. When you change a range manually, change it in all examples on that major version.
 Then run `pnpm install` at the root and in each changed example that has its own `pnpm-lock.yaml`.
 

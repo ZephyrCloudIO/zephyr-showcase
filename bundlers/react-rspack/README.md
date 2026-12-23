@@ -14,7 +14,7 @@ A React and TypeScript app built with Rspack.
 
 ## Quick start
 
-Use Node.js 24 and pnpm 10.
+Use Node.js 24 and pnpm 12.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/bundlers/react-rspack my-app

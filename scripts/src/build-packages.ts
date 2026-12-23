@@ -139,7 +139,8 @@ function runBuildCommand(
   return new Promise((resolve, reject) => {
     const child = spawn("pnpm", ["run", "build"], {
       cwd: folderPath,
-      env: process.env,
+      // The root install covers the starters. Without this, pnpm installs each starter again.
+      env: { ...process.env, pnpm_config_verify_deps_before_run: "false" },
       stdio: ["ignore", "pipe", "pipe"],
     });
 

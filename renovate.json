@@ -62,6 +62,12 @@
       "groupName": "React Native",
       "matchFileNames": ["frameworks/react-native-*/**"],
       "automerge": false
+    },
+    {
+      "description": "All lockfiles need the same pnpm version, also in the React Native examples. A new version can change install rules, so a person must merge the update",
+      "groupName": "pnpm",
+      "matchPackageNames": ["pnpm"],
+      "automerge": false
     }
   ]
 }

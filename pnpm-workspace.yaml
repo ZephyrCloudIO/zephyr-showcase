@@ -25,17 +25,17 @@ minimumReleaseAge: 1440
 # no git/tarball dependencies, only from trusted registry
 blockExoticSubdeps: true
 
-onlyBuiltDependencies:
-  - "@parcel/watcher"
-  - "@swc/core"
-  - "@nx/angular-rspack-compiler"
-  - core-js
-  - core-js-pure
-  - esbuild
-  - lmdb
-  - msgpackr-extract
-  - sharp
-  - workerd
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  "@nx/angular-rspack-compiler": true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  sharp: true
+  workerd: true
 minimumReleaseAgeExclude:
   # Renovate security update: @babel/core@7.29.6
   - "@babel/core@7.29.6"
