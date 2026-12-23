@@ -11,3 +11,6 @@
 /pnpm-lock.yaml
 ember-cli-update.json
 *.html
+
+# generated copy, checked by `pnpm -C scripts sync-starter-page --check`
+/app/zephyr-welcome.js
