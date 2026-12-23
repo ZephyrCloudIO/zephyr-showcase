@@ -18,7 +18,7 @@ A React application built with Vite bundler and TypeScript, providing fast devel
 - **Bundler**: Vite 5
 - **Language**: TypeScript
 - **Development**: HMR with Fast Refresh
-- **Linting**: ESLint with TypeScript support
+- **Linting**: Oxlint
 - **Deployment**: Zephyr Cloud (via vite-plugin-zephyr)
 
 ## Prerequisites
@@ -54,13 +54,10 @@ A React application built with Vite bundler and TypeScript, providing fast devel
 
 This example is configured to deploy to Zephyr Cloud automatically when built. The `vite-plugin-zephyr` handles the deployment process seamlessly.
 
-## ESLint Configuration
+## Linting
 
-The project includes ESLint configuration with TypeScript support. For production applications, you can enhance the configuration with type-aware lint rules:
-
-- Configure type-aware linting by updating `parserOptions`
-- Use `plugin:@typescript-eslint/recommended-type-checked` for stricter rules
-- Add `plugin:react/recommended` for React-specific linting
+Run `pnpm lint` to check the code with [Oxlint](https://oxc.rs/docs/guide/usage/linter). The rules are in `.oxlintrc.json`.
+Oxlint reads TypeScript and JSX files without a separate parser or plugin.
 
 ## About Zephyr Cloud
 
