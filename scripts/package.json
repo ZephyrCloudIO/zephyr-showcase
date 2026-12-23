@@ -12,6 +12,7 @@
     "generate-templates": "tsx src/generate-templates-json.ts",
     "generate-readme": "tsx src/generate-readme.ts",
     "validate-readmes": "tsx src/validate-readmes.ts",
+    "check-versions": "tsx src/check-versions.ts",
     "sync-starter-page": "tsx src/sync-starter-page.ts",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
@@ -21,14 +22,14 @@
   "dependencies": {
     "js-yaml": "^4.3.3",
     "p-limit": "^7.1.0",
-    "zephyr-agent": "latest",
-    "@types/node": "^24.0.0",
+    "zephyr-agent": "^1.11.1",
+    "@types/node": "^24.19.5",
     "@types/node-persist": "^3.1.8"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.0",
+    "@playwright/test": "^1.66.1",
     "@types/js-yaml": "^4.0.9",
-    "typescript": "^5.8.2",
-    "tsx": "^4.19.2"
+    "typescript": "^5.9.3",
+    "tsx": "^4.21.0"
   }
 }

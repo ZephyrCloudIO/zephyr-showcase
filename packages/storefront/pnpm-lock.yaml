@@ -16,31 +16,31 @@ importers:
         version: 20.3.36
       '@angular/compiler-cli':
         specifier: 20.3.36
-        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)
+        version: 20.3.36(@angular/compiler@20.3.36)(typescript@5.9.3)
       '@angular/core':
         specifier: 20.3.36
         version: 20.3.36(@angular/compiler@20.3.36)(rxjs@7.8.2)
       '@playwright/test':
-        specifier: 1.66.1
+        specifier: ^1.66.1
         version: 1.66.1
       '@types/react':
-        specifier: 19.2.14
-        version: 19.2.14
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
-        specifier: 19.2.3
-        version: 19.2.3(@types/react@19.2.14)
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
       react:
-        specifier: 19.3.1
+        specifier: ^19.3.1
         version: 19.3.1
       react-dom:
-        specifier: 19.3.1
+        specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       rxjs:
-        specifier: 7.8.2
+        specifier: ^7.8.2
         version: 7.8.2
       typescript:
-        specifier: 5.8.3
-        version: 5.8.3
+        specifier: ^5.9.3
+        version: 5.9.3
 
 packages:
 
@@ -167,13 +167,13 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@types/react-dom@19.2.3':
-    resolution: {integrity: sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==}
+  '@types/react-dom@19.3.0':
+    resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
-      '@types/react': ^19.2.0
+      '@types/react': ^19.3.0
 
-  '@types/react@19.2.14':
-    resolution: {integrity: sha512-ilcTH/UniCkMdtexkoCN0bI7pMcJDvmQFPvuPvmEaYA/NSfFTAgdUSLAoVjaRJm7+6PvcM+q1zYOwS4wTYMF9w==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   ansi-regex@6.6.0:
     resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
@@ -326,8 +326,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  typescript@5.8.3:
-    resolution: {integrity: sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ==}
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -364,7 +364,7 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@angular/compiler-cli@20.3.36(@angular/compiler@20.3.36)(typescript@5.8.3)':
+  '@angular/compiler-cli@20.3.36(@angular/compiler@20.3.36)(typescript@5.9.3)':
     dependencies:
       '@angular/compiler': 20.3.36
       '@babel/core': 7.29.7
@@ -376,7 +376,7 @@ snapshots:
       tslib: 2.9.1
       yargs: 18.2.1
     optionalDependencies:
-      typescript: 5.8.3
+      typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
 
@@ -514,11 +514,11 @@ snapshots:
     dependencies:
       playwright: 1.66.1
 
-  '@types/react-dom@19.2.3(@types/react@19.2.14)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.2.14
+      '@types/react': 19.3.4
 
-  '@types/react@19.2.14':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -630,7 +630,7 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  typescript@5.8.3: {}
+  typescript@5.9.3: {}
 
   update-browserslist-db@1.4.0(browserslist@4.30.0):
     dependencies:

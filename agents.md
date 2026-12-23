@@ -35,6 +35,7 @@ pnpm build      # builds + deploys to Zephyr Cloud (needs ZE_SERVER_TOKEN)
 - `pnpm --filter @zephyr-examples/scripts generate-templates` — regenerate templates.json
 - `pnpm --filter @zephyr-examples/scripts generate-readme` — regenerate root README
 - `pnpm --filter @zephyr-examples/scripts validate-readmes` — validate all README front matter
+- `pnpm --filter @zephyr-examples/scripts check-versions` — check that examples use the same version ranges
 
 ## Key Files per Example
 - `README.md` — YAML front matter with metadata + human docs

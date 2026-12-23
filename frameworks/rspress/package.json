@@ -8,7 +8,7 @@
     "preview": "rspress preview"
   },
   "dependencies": {
-    "@rsbuild/core": "^1.6.1",
+    "@rsbuild/core": "^1.7.6",
     "@rsbuild/shared": "^0.7.10",
     "@rspack/core": "^1.6.0",
     "@rspress/core": "1.45.8",
@@ -16,9 +16,9 @@
     "globby": "^15.0.0",
     "rspress": "^1.45.8",
     "webpack-sources": "^3.3.3",
-    "zephyr-rspress-plugin": "latest"
+    "zephyr-rspress-plugin": "^1.11.1"
   },
   "devDependencies": {
-    "@types/node": "^24.12.0"
+    "@types/node": "^24.19.5"
   }
 }

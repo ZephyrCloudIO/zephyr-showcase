@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "solid-js": "^1.9.21",
-    "vite-plugin-zephyr": "latest"
+    "vite-plugin-zephyr": "^1.11.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

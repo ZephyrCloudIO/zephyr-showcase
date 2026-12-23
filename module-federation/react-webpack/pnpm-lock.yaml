@@ -46,7 +46,7 @@ importers:
         specifier: ^6.4.1
         version: 6.4.1(webpack-cli@7.3.3)(webpack@5.114.2)
       zephyr-webpack-plugin:
-        specifier: latest
+        specifier: ^1.11.1
         version: 1.11.1(webpack@5.114.2)
 
   account:

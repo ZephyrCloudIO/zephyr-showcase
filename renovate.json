@@ -2,5 +2,66 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>ZephyrCloudIO/renovate-config"
+  ],
+  "ignorePresets": [
+    ":pinDevDependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "React and its types",
+      "groupName": "React",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
+    },
+    {
+      "description": "TypeScript and the Node.js types",
+      "groupName": "TypeScript",
+      "matchPackageNames": ["typescript", "tsx", "tslib", "@types/node"]
+    },
+    {
+      "description": "ESLint, its plugins and typescript-eslint",
+      "groupName": "ESLint",
+      "matchPackageNames": ["eslint", "eslint-*", "@eslint/**", "typescript-eslint", "@typescript-eslint/**"]
+    },
+    {
+      "description": "Vite, Vitest, Rolldown and the Vite plugins",
+      "groupName": "Vite",
+      "matchPackageNames": ["vite", "vite-*", "vitest", "@vitest/**", "@vitejs/**", "@voidzero-dev/**", "rolldown", "rolldown-*", "tsdown"]
+    },
+    {
+      "description": "Rspack and the tools that use it",
+      "groupName": "Rspack",
+      "matchPackageNames": ["@rspack/**", "@rsbuild/**", "@rsdoctor/**", "@modern-js/**", "@rspress/**", "rspress", "react-refresh"]
+    },
+    {
+      "description": "Webpack, its CLI, its development server and its plugins",
+      "groupName": "Webpack",
+      "matchPackageNames": ["webpack", "webpack-*", "html-webpack-plugin"]
+    },
+    {
+      "description": "Module Federation",
+      "groupName": "Module Federation",
+      "matchPackageNames": ["@module-federation/**"]
+    },
+    {
+      "description": "Angular and the packages that follow its releases",
+      "groupName": "Angular",
+      "matchPackageNames": ["@angular/**", "@analogjs/**", "@nx/angular-*", "ng-packagr", "rxjs", "zone.js"]
+    },
+    {
+      "description": "TanStack Start needs one exact TanStack Router version",
+      "groupName": "TanStack",
+      "matchPackageNames": ["@tanstack/**"]
+    },
+    {
+      "description": "Zephyr plugins are released together with one version",
+      "groupName": "Zephyr plugins",
+      "matchPackageNames": ["/(^|-)zephyr(-|$)/", "!zephyr-examples-storefront"]
+    },
+    {
+      "description": "React Native sets the versions of its tools. PR checks do not cover these examples, so a person must merge the update",
+      "groupName": "React Native",
+      "matchFileNames": ["frameworks/react-native-*/**"],
+      "automerge": false
+    }
   ]
 }
