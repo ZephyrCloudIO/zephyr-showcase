@@ -44,6 +44,15 @@ The design remote exposes two themes in one deployment. The host includes the v1
 Use **DS** to compare v1.4 and v2.0. In **Split**, change a region under **Account → Manage channels**.
 These settings affect only the current tab. They do not change Zephyr tags or deployments.
 
+## Check the boundaries
+
+No app imports the source of another app. Shared code belongs in `packages`.
+[The workspace lint rule](vite.config.ts) rejects static, dynamic and type imports that cross this boundary.
+
+```sh
+pnpm boundaries
+```
+
 ## Test and deploy
 
 Stop the development servers before testing. Playwright starts them automatically.

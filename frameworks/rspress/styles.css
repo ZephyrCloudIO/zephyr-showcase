@@ -1,0 +1,12 @@
+/* The starter page is always dark, so its navigation bar uses the dark theme colors. */
+html:has(.zw) {
+  --rp-c-bg: #09090b;
+  --rp-c-bg-soft: #18181b;
+  --rp-c-bg-mute: #27272a;
+  --rp-c-divider: #27272a;
+  --rp-c-divider-light: #27272a;
+  --rp-c-text-1: #fafafa;
+  --rp-c-text-2: #a1a1aa;
+  --rp-c-text-3: #71717a;
+  --rp-home-background-bg: #09090b;
+}

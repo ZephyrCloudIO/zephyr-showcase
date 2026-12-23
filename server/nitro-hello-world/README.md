@@ -37,6 +37,11 @@ Minimal Nitro server with the web-standard `fetch` handler. Based on the upstrea
    pnpm preview
    ```
 
+## Routes
+
+- `/` returns the starter page as HTML (`src/page.ts`).
+- `/hello` returns the text `Hello Zephyr from Nitro!`.
+
 ## Zephyr Cloud
 
 `nitro.config.ts` enables the `zephyr` preset and sets `zephyr.deployOnBuild` to `true`, so `pnpm build` both builds and deploys the app.

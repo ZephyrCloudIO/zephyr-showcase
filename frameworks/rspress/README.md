@@ -59,12 +59,14 @@ Rspress uses a content-driven architecture:
 ```
 ├── docs/                    # Documentation content
 │   ├── _meta.json          # Navigation configuration
-│   ├── index.md            # Home page
+│   ├── index.mdx           # Home page (starter page)
 │   ├── hello.md            # Example page
 │   ├── guide/              # Guide section
 │   │   ├── _meta.json      # Section navigation
 │   │   └── index.md        # Guide content
 │   └── public/             # Static assets
+├── src/                    # Starter page component
+├── styles.css              # Dark navigation bar
 ├── rspress.config.ts       # Rspress configuration
 └── tsconfig.json          # TypeScript configuration
 ```

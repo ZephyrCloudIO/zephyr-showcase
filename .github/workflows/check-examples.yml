@@ -28,9 +28,73 @@ jobs:
           pnpm -C scripts generate-templates
           pnpm -C scripts generate-readme
           git diff --exit-code -- README.md templates.json
+      - name: Check the starter page copies
+        run: pnpm -C scripts sync-starter-page --check
       - name: Test shared components
         working-directory: packages/storefront
         run: |
           pnpm install --frozen-lockfile
           pnpm build
           pnpm test
+
+  # These jobs do not build or start an example, because that deploys to Zephyr Cloud.
+  starters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - run: pnpm install --frozen-lockfile
+      - name: Check types
+        run: |
+          for example in \
+            bundlers/{react-rspack,react-vite,rollup-react,tsdown} \
+            frameworks/{modernjs,tanstack-start} \
+            server/{ssr-html-shell,ssr-snapshot-assets}; do
+            echo "$example"
+            pnpm -C "$example" exec tsc --noEmit
+          done
+          for example in frameworks/{angular-vite,solid-vite}; do
+            echo "$example"
+            pnpm -C "$example" exec tsc -p tsconfig.app.json --noEmit
+          done
+          pnpm -C frameworks/svelte-vite check
+      - name: Run unit tests
+        run: |
+          pnpm -C bundlers/tsdown exec vitest run
+          pnpm -C frameworks/tanstack-start test
+
+  storefronts:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - build-systems/nx-rspack-mf
+          - build-systems/turborepo-rspack-mf
+          - build-systems/vite-plus
+          - module-federation/angular-rsbuild
+          - module-federation/angular-vite
+          - module-federation/react-rsbuild
+          - module-federation/react-vite-rspack-webpack
+          - module-federation/ssr-runtime-remotes
+          - module-federation/tanstack-router-rsbuild
+    defaults:
+      run:
+        working-directory: ${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm run --if-present lint
+      - run: pnpm run --if-present boundaries

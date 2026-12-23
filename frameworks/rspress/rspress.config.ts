@@ -7,6 +7,7 @@ export default defineConfig({
   root: path.join(__dirname, 'docs'),
   outDir: './doc_build',
   ssg: true,
+  globalStyles: path.join(__dirname, 'styles.css'),
   builderPlugins: [],
   plugins: [withZephyr()],
 });
