@@ -22,7 +22,7 @@ A React application built with Rolldown, a fast Rust-based bundler compatible wi
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm
 
 ## Getting Started
@@ -32,12 +32,7 @@ A React application built with Rolldown, a fast Rust-based bundler compatible wi
    pnpm install
    ```
 
-2. **Start development server**
-   ```bash
-   pnpm dev
-   ```
-
-3. **Build for production**
+2. **Build for production**
    ```bash
    pnpm build
    ```

@@ -8,39 +8,39 @@ features: []
 complexity: beginner
 ---
 
-# Rspack project
+# React + Rspack
 
-## Setup
+A React and TypeScript app built with Rspack.
 
-Install the dependencies:
+## Quick start
 
-```bash
-npm install
-```
-
-## Get started
-
-Start the dev server, and the app will be available at <http://localhost:8080>.
+Use Node.js 24 and pnpm 10.
 
 ```bash
-npm run dev
+npx degit ZephyrCloudIO/zephyr-showcase/bundlers/react-rspack my-app
+cd my-app
+pnpm install
+pnpm dev
 ```
 
-Build the app for production:
+The dev server runs at <http://localhost:8080>. It also deploys each build to Zephyr Cloud.
+
+## What's inside
+
+- `rspack.config.ts` wraps the Rspack config with `withZephyr()`.
+- `src/main.tsx` renders the app.
+
+## Deploy
 
 ```bash
-npm run build
+pnpm build
 ```
 
-Preview the production build locally:
+The build uploads the app to Zephyr Cloud and prints the live URL. Sign in to Zephyr when prompted.
 
-```bash
-npm run preview
-```
+Run `pnpm preview` to serve the production build locally.
 
 ## Learn more
 
-To learn more about Rspack, check out the following resources:
-
-- [Rspack documentation](https://rspack.rs) - explore Rspack features and APIs.
-- [Rspack GitHub repository](https://github.com/web-infra-dev/rspack) - your feedback and contributions are welcome!
+- [Rspack documentation](https://rspack.rs)
+- [Zephyr Cloud documentation](https://docs.zephyr-cloud.io)

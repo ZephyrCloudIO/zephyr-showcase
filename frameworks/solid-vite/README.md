@@ -15,7 +15,7 @@ A SolidJS application built with Vite bundler and TypeScript, providing fast dev
 ## Technology Stack
 
 - **Framework**: SolidJS
-- **Bundler**: Vite 6
+- **Bundler**: Vite
 - **Language**: TypeScript
 - **Development**: Hot Module Replacement (HMR)
 - **Build Plugin**: vite-plugin-solid
@@ -23,7 +23,7 @@ A SolidJS application built with Vite bundler and TypeScript, providing fast dev
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started

@@ -21,7 +21,7 @@ A React application built with Rollup bundler and TypeScript, showcasing efficie
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started
@@ -31,15 +31,17 @@ A React application built with Rollup bundler and TypeScript, showcasing efficie
    pnpm install
    ```
 
-2. **Start development server**
-   ```bash
-   pnpm dev
-   ```
-
-3. **Build for production**
+2. **Build for production**
    ```bash
    pnpm build
    ```
+
+3. **Build again after each change**
+   ```bash
+   pnpm build:watch
+   ```
+
+   Each rebuild deploys a new version to Zephyr Cloud.
 
 ## Zephyr Cloud Integration
 

@@ -14,14 +14,14 @@ A React application built with Parcel bundler, showcasing modern frontend develo
 
 ## Technology Stack
 
-- **Framework**: React 19
-- **Bundler**: Parcel 2.13
+- **Framework**: React
+- **Bundler**: Parcel
 - **Language**: TypeScript
 - **Deployment**: Zephyr Cloud (via parcel-reporter-zephyr)
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started

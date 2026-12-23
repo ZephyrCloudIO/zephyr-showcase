@@ -8,32 +8,47 @@ features: []
 complexity: beginner
 ---
 
-# react-components-starter
+# React + tsdown
 
-A starter for creating a React component library.
+A React component library built with tsdown, and a demo page that deploys to Zephyr Cloud.
 
-## Development
+## Quick start
 
-- Install dependencies:
-
-```bash
-npm install
-```
-
-- Run the playground:
+Use Node.js 24 and pnpm 10.
 
 ```bash
-npm run playground
+npx degit ZephyrCloudIO/zephyr-showcase/bundlers/tsdown my-app
+cd my-app
+pnpm install
+pnpm playground
 ```
 
-- Run the unit tests:
+## What's inside
+
+- `src/index.ts` exports the library components. tsdown builds them with type declarations.
+- `src/main.tsx` renders the demo page.
+- `playground/` is a Vite app for local development.
+- `tsdown.config.ts` builds both entries and adds `withZephyr()` to the demo page.
+
+## Commands
+
+| Command | Result |
+| --- | --- |
+| `pnpm playground` | Starts the playground |
+| `pnpm test` | Runs the unit tests |
+| `pnpm typecheck` | Checks the types |
+| `pnpm build` | Builds the library and deploys the demo page |
+| `pnpm dev` | Builds and deploys again after each change |
+
+## Deploy
 
 ```bash
-npm run test
+pnpm build
 ```
 
-- Build the library:
+The build uploads the app to Zephyr Cloud and prints the live URL. Sign in to Zephyr when prompted.
 
-```bash
-npm run build
-```
+## Learn more
+
+- [tsdown documentation](https://tsdown.dev)
+- [Zephyr Cloud documentation](https://docs.zephyr-cloud.io)

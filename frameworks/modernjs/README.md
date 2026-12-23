@@ -24,7 +24,7 @@ A React application built with Modern.js framework and Rspack, providing a full-
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (required for Modern.js)
 
 ## Getting Started
@@ -91,7 +91,6 @@ Modern.js is a meta-framework for building web applications that provides:
 - `pnpm serve` - Preview production build
 - `pnpm new` - Interactive CLI for adding features
 - `pnpm lint` - Run Biome linter
-- `pnpm type-check` - Run TypeScript type checking
 
 ## About Zephyr Cloud
 

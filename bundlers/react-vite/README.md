@@ -14,8 +14,8 @@ A React application built with Vite bundler and TypeScript, providing fast devel
 
 ## Technology Stack
 
-- **Framework**: React 18
-- **Bundler**: Vite 5
+- **Framework**: React
+- **Bundler**: Vite
 - **Language**: TypeScript
 - **Development**: HMR with Fast Refresh
 - **Linting**: ESLint with TypeScript support
@@ -23,7 +23,7 @@ A React application built with Vite bundler and TypeScript, providing fast devel
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started

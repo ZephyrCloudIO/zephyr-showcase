@@ -8,59 +8,50 @@ features: []
 complexity: beginner
 ---
 
-# vite-ember
+# Ember + Vite
 
-This README outlines the details of collaborating on this Ember application.
-A short introduction of this app could easily go here.
+An Ember app built with Vite and Embroider.
 
-## Prerequisites
+## Quick start
 
-You will need the following things properly installed on your computer.
+Use Node.js 24 and pnpm 10.
 
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) (with npm)
-- [Ember CLI](https://cli.emberjs.com/release/)
-- [Google Chrome](https://google.com/chrome/)
+```bash
+npx degit ZephyrCloudIO/zephyr-showcase/frameworks/ember-vite my-app
+cd my-app
+pnpm install
+pnpm start
+```
 
-## Installation
+The dev server prints its local URL.
 
-- `git clone <repository-url>` this repository
-- `cd vite-ember`
-- `npm install`
+## What's inside
 
-## Running / Development
+- `vite.config.mjs` adds `withZephyr()` after the Ember plugins.
+- `app/templates/application.gjs` renders the starter page.
+- `app/router.js` defines the routes.
+- `tests/` holds the QUnit setup.
 
-- `npm run start`
-- Visit your app at [http://localhost:4200](http://localhost:4200).
-- Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
+## Commands
 
-### Code Generators
+| Command | Result |
+| --- | --- |
+| `pnpm start` | Starts the dev server |
+| `pnpm build` | Builds the app and deploys it |
+| `pnpm lint` | Checks JavaScript, templates, CSS and formatting |
+| `pnpm lint:fix` | Fixes the lint and formatting problems that have automatic fixes |
+| `pnpm test` | Runs the lint checks and the tests in Chrome. Its Vite build also deploys the app. |
 
-Make use of the many generators for code, try `ember help generate` for more details
+## Deploy
 
-### Running Tests
+```bash
+pnpm build
+```
 
-- `npm run test`
-- `npm run test:ember -- --server`
+The build uploads the app to Zephyr Cloud and prints the live URL. Sign in to Zephyr when prompted.
 
-### Linting
+## Learn more
 
-- `npm run lint`
-- `npm run lint:fix`
-
-### Building
-
-- `npm exec ember build` (development)
-- `npm run build` (production)
-
-### Deploying
-
-Specify what it takes to deploy your app.
-
-## Further Reading / Useful Links
-
-- [ember.js](https://emberjs.com/)
-- [ember-cli](https://cli.emberjs.com/release/)
-- Development Browser Extensions
-  - [ember inspector for chrome](https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi)
-  - [ember inspector for firefox](https://addons.mozilla.org/en-US/firefox/addon/ember-inspector/)
+- [Ember guides](https://guides.emberjs.com)
+- [Embroider](https://github.com/embroider-build/embroider)
+- [Zephyr Cloud documentation](https://docs.zephyr-cloud.io)
