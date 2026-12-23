@@ -1,4 +1,3 @@
-import babel from "@rollup/plugin-babel";
 import commonjs from "@rollup/plugin-commonjs";
 import html from "@rollup/plugin-html";
 import resolve from "@rollup/plugin-node-resolve";
@@ -15,11 +14,6 @@ export default [
     output: {
       file: "dist/index.js",
       format: "es",
-      globals: {
-        "react/jsx-runtime": "jsxRuntime",
-        "react-dom/client": "ReactDOM",
-        react: "React",
-      },
     },
     plugins: [
       replace({
@@ -32,11 +26,6 @@ export default [
       html(),
       svgr(),
       postcss({ extensions: [".css"] }),
-      babel({
-        babelHelpers: "bundled",
-        exclude: "node_modules/**",
-        presets: [["@babel/preset-react", { runtime: "automatic" }]],
-      }),
       withZephyr(),
     ],
   },
