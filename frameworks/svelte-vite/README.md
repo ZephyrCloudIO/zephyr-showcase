@@ -15,7 +15,7 @@ A Svelte application built with Vite bundler and TypeScript, providing a minimal
 ## Technology Stack
 
 - **Framework**: Svelte
-- **Bundler**: Vite 6
+- **Bundler**: Vite
 - **Language**: TypeScript
 - **Development**: Hot Module Replacement (HMR)
 - **Build Plugin**: @sveltejs/vite-plugin-svelte
@@ -23,7 +23,7 @@ A Svelte application built with Vite bundler and TypeScript, providing a minimal
 
 ## Prerequisites
 
-- Node.js (version 16 or higher)
+- Node.js 24
 - pnpm (recommended) or npm
 
 ## Getting Started
