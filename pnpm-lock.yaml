@@ -138,12 +138,6 @@ importers:
         specifier: latest
         version: 1.11.1(rollup@4.60.0)
     devDependencies:
-      '@babel/preset-react':
-        specifier: ^7.28.5
-        version: 7.28.5(@babel/core@7.29.7)
-      '@rollup/plugin-babel':
-        specifier: ^6.1.0
-        version: 6.1.0(@babel/core@7.29.7)(@types/babel__core@7.20.5)(rollup@4.60.0)
       '@rollup/plugin-commonjs':
         specifier: ^29.0.0
         version: 29.0.2(rollup@4.60.0)
@@ -23854,17 +23848,6 @@ snapshots:
     optionalDependencies:
       '@types/babel__core': 7.20.5
       rollup: 4.70.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@rollup/plugin-babel@6.1.0(@babel/core@7.29.7)(@types/babel__core@7.20.5)(rollup@4.60.0)':
-    dependencies:
-      '@babel/core': 7.29.7
-      '@babel/helper-module-imports': 7.28.6(supports-color@5.5.0)
-      '@rollup/pluginutils': 5.3.0(rollup@4.60.0)
-    optionalDependencies:
-      '@types/babel__core': 7.20.5
-      rollup: 4.60.0
     transitivePeerDependencies:
       - supports-color
 

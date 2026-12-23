@@ -12,8 +12,6 @@
     "rollup-plugin-zephyr": "latest"
   },
   "devDependencies": {
-    "@babel/preset-react": "^7.28.5",
-    "@rollup/plugin-babel": "^6.1.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-html": "^2.0.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
