@@ -1,11 +1,4 @@
 module.exports = {
-  commands: require('@callstack/repack/commands/rspack'),
+  commands: require('@callstack/repack/commands'),
   assets: ['./assets/fonts'],
-  dependencies: {
-    'react-native-screen-corner-radius': {
-      platforms: {
-        android: null,
-      },
-    },
-  },
 };

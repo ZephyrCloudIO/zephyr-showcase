@@ -4,7 +4,6 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    
     "test:auth": "maestro test auth/*",
     "test:checkout": "maestro test checkout/*",
     "test:home": "maestro test home/*",

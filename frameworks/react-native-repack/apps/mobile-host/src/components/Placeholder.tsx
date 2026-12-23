@@ -1,7 +1,8 @@
 import React, {FC} from 'react';
-import {SafeAreaView, StyleSheet, Text} from 'react-native';
+import {StyleSheet, Text} from 'react-native';
 
 import {useTheme, ZephyrLogo} from 'mobile-core';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 type Props = {
   label?: string;

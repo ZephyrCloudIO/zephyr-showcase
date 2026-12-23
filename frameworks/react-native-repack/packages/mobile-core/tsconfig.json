@@ -1,11 +1,11 @@
 {
-  "extends": "@react-native/typescript-config/tsconfig.json",
+  "extends": "@react-native/typescript-config",
   "compilerOptions": {
-    "module": "Preserve",
-    "moduleResolution": "bundler",
-    "types": ["node", "../../types/mobileAssets.d.ts"],
+    "types": ["jest", "node", "../../types/mobileAssets.d.ts"],
     "paths": {
-      "react-native-config": ["../../types/react-native-config.d.ts"],
+      "react-native-config": ["../../types/react-native-config.d.ts"]
     }
-  }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["**/node_modules", "**/Pods"]
 }

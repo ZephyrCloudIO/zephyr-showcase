@@ -55,7 +55,9 @@ export function OrderItem({order, testID}: Props) {
               />
               <VStack style={styles.cartItemDescription}>
                 <Text variant="bodyMedium">{product.name}</Text>
-                <Text variant="labelMedium">3 x ${product.price}</Text>
+                <Text variant="labelMedium">
+                  {item.quantity} x ${product.price}
+                </Text>
                 <HStack>
                   <Text variant="labelMedium">{item.size}</Text>
                   <Text style={styles.bulletSeparator} variant="labelSmall">

@@ -12,15 +12,12 @@ export default function ProductDetailsNavbar({goBack, goToCart}: Props) {
   const {items} = useCartStore();
   return (
     <Navbar
-      leftSection={() => (
-        <IconButton icon="chevron-left" iconColor="white" onPress={goBack} />
-      )}
+      leftSection={() => <IconButton icon="chevron-left" onPress={goBack} />}
       rightSection={() => (
         <>
           <IconButton
             testID="productDetailsScreen.cartButton"
             icon="cart-outline"
-            iconColor="white"
             onPress={goToCart}
           />
           <Badge size={16} style={styles.badge}>

@@ -3,10 +3,8 @@ import {ColorValue, Platform, StyleSheet, View} from 'react-native';
 
 import {useModuleBoundaryStore} from '../../utils';
 
-const getCornerRadius = Platform.select({
-  ios: () => require('react-native-screen-corner-radius').ScreenCornerRadius,
-  default: () => 0,
-});
+// Approximates the corner radius of the iPhone display.
+const SCREEN_CORNER_RADIUS = Platform.select({ios: 55, default: 0});
 
 export const ModuleBoundary = ({
   color,
@@ -58,11 +56,11 @@ const styles = StyleSheet.create({
     borderStyle: 'dotted',
   },
   topRadius: {
-    borderTopLeftRadius: getCornerRadius(),
-    borderTopRightRadius: getCornerRadius(),
+    borderTopLeftRadius: SCREEN_CORNER_RADIUS,
+    borderTopRightRadius: SCREEN_CORNER_RADIUS,
   },
   bottomRadius: {
-    borderBottomLeftRadius: getCornerRadius(),
-    borderBottomRightRadius: getCornerRadius(),
+    borderBottomLeftRadius: SCREEN_CORNER_RADIUS,
+    borderBottomRightRadius: SCREEN_CORNER_RADIUS,
   },
 });

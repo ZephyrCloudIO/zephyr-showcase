@@ -1,14 +1,15 @@
 import React, {useCallback, useContext, useMemo, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 
-import {Snackbar} from 'react-native-paper';
-import {Text} from 'react-native-paper';
+import {MaterialDesignIcons as Icon} from '@react-native-vector-icons/material-design-icons';
+import {Snackbar, Text} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import {colors} from '../../ui';
 
 type NotificationType = 'success' | 'error';
+
+type IconName = React.ComponentProps<typeof Icon>['name'];
 
 type SnackbarContextType = {
   showSnackbar: (text: string, type?: NotificationType) => void;
@@ -27,7 +28,7 @@ export const SnackbarContextProvider = ({
   const [text, setText] = useState<string | null>(null);
   const [notificationType, setNotificationType] =
     useState<NotificationType>('success');
-  const [iconName, setIconName] = useState<string>('check-circle-outline');
+  const [iconName, setIconName] = useState<IconName>('check-circle-outline');
   const [testID, setTestID] = useState<string | undefined>(undefined);
   const [key, setKey] = useState<number>(-1);
   const {top} = useSafeAreaInsets();
@@ -92,7 +93,7 @@ export const SnackbarContextProvider = ({
   );
 };
 
-const getIconName = (notificationType: NotificationType) => {
+const getIconName = (notificationType: NotificationType): IconName => {
   switch (notificationType) {
     case 'success':
       return 'check-circle-outline';

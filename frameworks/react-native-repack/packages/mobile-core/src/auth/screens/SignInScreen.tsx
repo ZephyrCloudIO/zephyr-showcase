@@ -170,7 +170,7 @@ export const SignInScreen = () => {
             labelStyle={styles.login}
             mode="contained"
             loading={isSubmitting}
-            onPress={handleSubmit(onSubmit)}>
+            onPress={() => handleSubmit(onSubmit)()}>
             {t('sign_in.log_in')}
           </Button>
         </View>
