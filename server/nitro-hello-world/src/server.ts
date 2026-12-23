@@ -1,5 +1,8 @@
+import { GREETING, page } from "./page";
+
 export default {
   fetch(req: Request) {
-    return new Response("Hello Zephyr from Nitro!");
+    if (new URL(req.url).pathname === "/hello") return new Response(GREETING);
+    return new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } });
   },
 };

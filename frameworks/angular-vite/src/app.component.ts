@@ -1,5 +1,5 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { mountZephyrWelcome } from './zephyr-welcome';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { renderZephyrWelcome } from './zephyr-welcome';
 
 const ANGULAR_LOGO = `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 128 128"><path fill="#dd0031" d="M64 0L0 22.9l9.8 84.8L64 128l54.2-20.3L128 22.9z"/><path fill="#c3002f" d="M64 0v14.2V128l54.2-20.3L128 22.9z"/><path fill="#fff" d="M64 24.5L30.1 97.2h12.6l6.8-17h28.7l6.8 17h12.6zm9.5 44.6H54.5L64 43.1z"/></svg>`;
 
@@ -15,13 +15,18 @@ export class AppComponent implements AfterViewInit {
 	@ViewChild('welcome', { static: true }) welcomeRef!: ElementRef<HTMLDivElement>;
 
 	ngAfterViewInit() {
-		mountZephyrWelcome(this.welcomeRef.nativeElement, {
+		this.welcomeRef.nativeElement.innerHTML = renderZephyrWelcome({
 			title: 'Angular + Vite',
 			slug: 'frameworks/angular-vite',
-			bundlerName: 'Vite',
-			frameworkLogo: `<a href="https://angular.dev" target="_blank">${ANGULAR_LOGO}</a>`,
-			bundlerLogo: `<a href="https://vite.dev" target="_blank">${VITE_LOGO}</a>`,
-			pills: ['Angular', 'Vite', 'TypeScript', 'Zephyr Cloud'],
+			config: 'vite',
+			stack: [
+				{ name: 'Angular', href: 'https://angular.dev', logo: ANGULAR_LOGO },
+				{ name: 'Vite', href: 'https://vite.dev', logo: VITE_LOGO },
+			],
+			vitePlugin: {
+				import: "import angular from '@analogjs/vite-plugin-angular'",
+				call: 'angular()',
+			},
 		});
 	}
 }

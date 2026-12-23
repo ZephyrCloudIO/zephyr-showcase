@@ -25,7 +25,6 @@ Micro-frontend architecture with Module Federation, Zephyr's core value proposit
 
 | Example | Framework | Bundler | Complexity |
 |---------|-----------|---------|------------|
-| [Airbnb Clone (Module Federation)](module-federation/airbnb-clone) | react | rspack | advanced |
 | [Angular + Rsbuild Module Federation](module-federation/angular-rsbuild) | angular | rsbuild | intermediate |
 | [Angular + Vite Module Federation](module-federation/angular-vite) | angular | vite | intermediate |
 | [React + Rsbuild Module Federation](module-federation/react-rsbuild) | react | rsbuild | intermediate |
@@ -33,7 +32,6 @@ Micro-frontend architecture with Module Federation, Zephyr's core value proposit
 | [React + Webpack Module Federation](module-federation/react-webpack) | react | webpack | intermediate |
 | [Server-Rendered Federated Remotes with Canary Releases](module-federation/ssr-runtime-remotes) | react | rsbuild | advanced |
 | [TanStack Router + Rsbuild Module Federation](module-federation/tanstack-router-rsbuild) | tanstack | rsbuild | intermediate |
-| [Tractor Store (Module Federation)](module-federation/tractor-sample) | react | rspack | advanced |
 
 ## Frameworks
 

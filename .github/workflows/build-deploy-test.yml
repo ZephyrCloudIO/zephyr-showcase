@@ -101,7 +101,6 @@ jobs:
             build-systems/nx-rspack-mf
             build-systems/turborepo-rspack-mf
             build-systems/vite-plus
-            module-federation/airbnb-clone
             module-federation/angular-rsbuild
             module-federation/angular-vite
             module-federation/react-rsbuild
@@ -140,9 +139,9 @@ jobs:
 
       - name: Check storefront package boundaries
         run: |
-          for example in build-systems/{nx,turborepo}-rspack-mf; do
+          for example in build-systems/{nx-rspack-mf,turborepo-rspack-mf,vite-plus}; do
             pnpm -C "$example" typecheck
-            pnpm -C "$example" lint
+            pnpm -C "$example" run --if-present lint
             pnpm -C "$example" boundaries
           done
 

@@ -18,7 +18,6 @@
 - **kebab-case only** — no camelCase, no underscores
 - **No category prefix** — the folder provides context
   (`module-federation/react-rspack` not `module-federation/mf-react-rspack`)
-- **Demo apps:** use a descriptive name (`airbnb-clone`, `tractor-sample`)
 
 ### 3. Required files
 
@@ -88,7 +87,17 @@ pnpm build    # Builds and deploys to Zephyr Cloud
 - No custom CSS frameworks — vanilla CSS or Tailwind only
 - Pin major versions of Zephyr plugins (don't use `latest`)
 
-### 7. What NOT to do
+### 7. Starter page
+
+The web starters show one shared page. The source is `packages/starter-page`.
+Each starter holds its own copy, so that it installs without this repository.
+
+- Do not edit `zephyr-welcome.*` or `ZephyrWelcome.tsx` in a starter
+- Change the source, then run `pnpm -C scripts sync-starter-page`
+- Add a new starter to the lists in `scripts/src/sync-starter-page.ts`
+- CI fails when a copy does not match the source
+
+### 8. What NOT to do
 
 - Create a new top-level category without discussion
 - Add examples that don't integrate with Zephyr Cloud
@@ -98,7 +107,7 @@ pnpm build    # Builds and deploys to Zephyr Cloud
 - Skip README front matter — CI will reject your PR
 - Manually edit `templates.json` or root `README.md` — both are auto-generated
 
-### 8. PR checklist
+### 9. PR checklist
 
 - [ ] Example is in the correct category folder
 - [ ] Directory name follows `{framework}-{bundler}` convention

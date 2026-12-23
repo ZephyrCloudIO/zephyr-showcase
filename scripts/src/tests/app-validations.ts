@@ -22,7 +22,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Svelte", "Starter", "Zephyr Cloud"],
   },
   "modernjs": {
-    uniqueText: ["ModernJS", "Starter", "Zephyr Cloud"],
+    uniqueText: ["Modern.js", "Starter", "Zephyr Cloud"],
   },
   "nitro-elysia": {
     uniqueText: ["Hello Zephyr from Elysia and Nitro!"],
@@ -59,7 +59,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Rollup", "Starter", "Zephyr Cloud"],
   },
   "rspress-ssg": {
-    uniqueText: ["My Site", "A cool website!"],
+    uniqueText: ["Rspress", "Starter", "Zephyr Cloud"],
   },
 
   // Module Federation apps
@@ -109,29 +109,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Remote 2", "Module Federation"],
   },
 
-  // Airbnb clone microfrontends
-  "airbnb-react-host": {
-    uniqueText: ["Airbnb", "your home"],
-  },
-  "airbnb-categories": {
-    uniqueText: ["Beach", "Windmills"],
-  },
-  "airbnb-favorites": {
-    uniqueText: ["Favorites", "favorited"],
-  },
-  "airbnb-home": {
-    uniqueText: ["Americas", "Europe"],
-  },
-  "airbnb-properties": {
-    uniqueText: ["Properties", "List of your properties"],
-  },
-  "airbnb-reservations": {
-    uniqueText: ["Reservations", "Bookings on your properties"],
-  },
-  "airbnb-trips": {
-    uniqueText: ["Trips", "Where you've been and where you're going"],
-  },
-
   // Basehref examples
   "basehref-rspack-app": {
     uniqueText: ["Rspack", "React", "TypeScript"],
@@ -141,36 +118,6 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   },
   "basehref-webpack-app": {
     uniqueText: ["BaseHref Webpack Example", "Navigation"],
-  },
-
-  // Tractor v2 microfrontends
-  "tractor-v2-app": {
-    uniqueText: [
-      "Machines",
-      "Stores",
-      "Classic Tractors",
-      "Autonomous Tractors",
-    ],
-  },
-  "tractor-v2-checkout": {
-    uniqueText: ["Checkout Remote", "Cart Page"],
-  },
-  "tractor-v2-decide": {
-    uniqueText: ["Decide Remote", "Product Page"],
-  },
-  "tractor-v2-explore": {
-    uniqueText: ["Explore Remote", "Home Page"],
-  },
-
-  // Team microfrontends
-  "team-blue": {
-    uniqueText: ["basket", "item"],
-  },
-  "team-green": {
-    uniqueText: ["Related", "Products"],
-  },
-  "team-red": {
-    uniqueText: ["The Model Store", "Tractor"],
   },
 
   // Other
@@ -433,7 +380,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Rspack", "Starter", "Zephyr Cloud"],
   },
   "rspress": {
-    uniqueText: ["My Site", "A cool website!"],
+    uniqueText: ["Rspress", "Starter", "Zephyr Cloud"],
   },
   "vite-angular": {
     uniqueText: ["Angular", "Starter", "Zephyr Cloud"],

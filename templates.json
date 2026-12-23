@@ -60,18 +60,6 @@
     "path": "bundlers/tsdown"
   },
   {
-    "name": "Airbnb Clone (Module Federation)",
-    "slug": "module-federation/airbnb-clone",
-    "description": "Airbnb clone demonstrating micro-frontend architecture with Module Federation",
-    "framework": "react",
-    "bundler": "rspack",
-    "features": [
-      "module-federation"
-    ],
-    "complexity": "advanced",
-    "path": "module-federation/airbnb-clone"
-  },
-  {
     "name": "Angular + Rsbuild Module Federation",
     "slug": "module-federation/angular-rsbuild",
     "description": "Angular micro-frontends using Rsbuild Module Federation, deployed with Zephyr Cloud",
@@ -159,18 +147,6 @@
     ],
     "complexity": "intermediate",
     "path": "module-federation/tanstack-router-rsbuild"
-  },
-  {
-    "name": "Tractor Store (Module Federation)",
-    "slug": "module-federation/tractor-sample",
-    "description": "Tractor Store micro-frontend sample with Rspack and Module Federation",
-    "framework": "react",
-    "bundler": "rspack",
-    "features": [
-      "module-federation"
-    ],
-    "complexity": "advanced",
-    "path": "module-federation/tractor-sample"
   },
   {
     "name": "Angular + Vite",

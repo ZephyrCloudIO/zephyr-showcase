@@ -39,6 +39,11 @@ Elysia running on Nitro server entry. Based on the upstream Nitro `elysia` examp
    pnpm preview
    ```
 
+## Routes
+
+- `/` returns the starter page as HTML (`src/page.ts`).
+- `/hello` returns the text `Hello Zephyr from Elysia and Nitro!`.
+
 ## Zephyr Cloud
 
 `nitro.config.ts` enables the `zephyr` preset and sets `zephyr.deployOnBuild` to `true`, so `pnpm build` both builds and deploys the app.
