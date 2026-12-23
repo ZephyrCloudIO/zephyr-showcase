@@ -7,8 +7,10 @@ cd scripts && pnpm i
 
 Upgrade all plugins
 ```bash
-pnpm upgrade-plugins {version here}
+pnpm upgrade-plugins --version={version or npm tag}
 ```
+
+This replaces each Zephyr range with one exact version for the test. Do not commit the change.
 
 Build all projects
 ```bash

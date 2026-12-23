@@ -14,19 +14,19 @@
     "deploy:cloudflare": "wrangler deploy"
   },
   "dependencies": {
-    "fastify": "^5.12.6",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "fastify": "^5.12.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^24.10.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
-    "vite-plugin-zephyr": "latest",
+    "vite-plugin-zephyr": "^1.11.1",
     "wrangler": "^4.151.0"
   }
 }

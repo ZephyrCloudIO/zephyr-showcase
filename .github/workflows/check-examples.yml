@@ -28,6 +28,8 @@ jobs:
           pnpm -C scripts generate-templates
           pnpm -C scripts generate-readme
           git diff --exit-code -- README.md templates.json
+      - name: Check the version policy
+        run: pnpm -C scripts check-versions
       - name: Check the starter page copies
         run: pnpm -C scripts sync-starter-page --check
       - name: Test shared components

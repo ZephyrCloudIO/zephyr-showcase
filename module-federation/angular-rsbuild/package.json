@@ -21,11 +21,11 @@
     "@angular/common": "20.3.36",
     "@angular/core": "20.3.36",
     "@angular/platform-browser": "20.3.36",
-    "@fontsource-variable/inter": "5.3.2",
-    "@fontsource/roboto-condensed": "5.3.1",
-    "rxjs": "7.8.2",
-    "tslib": "2.9.1",
-    "zone.js": "0.15.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1",
+    "zone.js": "^0.15.1",
     "zephyr-examples-storefront": "0.3.1"
   },
   "devDependencies": {
@@ -33,12 +33,12 @@
     "@angular/compiler-cli": "20.3.36",
     "@angular/router": "20.3.36",
     "@angular/ssr": "20.3.43",
-    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@module-federation/rsbuild-plugin": "^2.9.7",
     "@nx/angular-rsbuild": "21.2.0",
-    "@playwright/test": "1.66.1",
-    "@rsbuild/core": "1.7.6",
-    "@types/node": "24.19.5",
-    "typescript": "5.8.3",
-    "zephyr-rsbuild-plugin": "latest"
+    "@playwright/test": "^1.66.1",
+    "@rsbuild/core": "^1.7.6",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "zephyr-rsbuild-plugin": "^1.11.1"
   }
 }

@@ -209,7 +209,8 @@ const upgradePlugins = async (): Promise<void> => {
       `\nExecute script to upgrade zephyr plugins to next tag version: 'pnpm upgrade-plugins'\n` +
       `Options:\n` +
       `  --version=X.X.X  Specify version to upgrade to (default: next tag)\n` +
-      `  --version=latest Use "latest" as version\n`
+      `  --version=latest Use the version of the "latest" npm tag\n` +
+      `\nThe script writes an exact version for a deployment test. Do not commit the change.\n`
     );
     process.exit();
   }

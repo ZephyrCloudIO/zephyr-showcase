@@ -85,9 +85,29 @@ pnpm build    # Builds and deploys to Zephyr Cloud
 - Use the Zephyr bundler plugin for your bundler
 - Keep examples minimal — demonstrate one concept clearly
 - No custom CSS frameworks — vanilla CSS or Tailwind only
-- Pin major versions of Zephyr plugins (don't use `latest`)
+- Follow the version policy in the next section
 
-### 7. Starter page
+### 7. Dependency versions
+
+Examples use the same version range for the same tool. CI runs `pnpm -C scripts check-versions` to find differences.
+
+- **One range for each major version.** All examples on Vite 7 use the same Vite 7 range. An example can stay on an older major version.
+  Before 1.0.0, a minor version counts as a major version.
+- **Use a caret range**, such as `^19.3.1`. Use `~` or an exact version only when the tool needs it.
+  Angular, for example, needs the same version for all its packages.
+- **Do not use `latest`** or another npm tag. Pin the major version of Zephyr plugins, such as `^1.11.1`.
+- **Keep each example standalone.** Do not use the `catalog:` or `workspace:` protocol in a single-package example.
+  An example with its own `pnpm-workspace.yaml` can use them for its own packages and catalog.
+- **React Native examples** follow their React Native release. Each one only has to agree with itself.
+
+The check ignores `peerDependencies`. If a tool needs a different range, add it to `EXCEPTIONS` in `scripts/src/check-versions.ts` with a reason.
+
+Renovate groups updates by stack in `renovate.json`. When you change a range manually, change it in all examples on that major version.
+Then run `pnpm install` at the root and in each changed example that has its own `pnpm-lock.yaml`.
+
+`pnpm -C scripts upgrade-plugins` writes one exact Zephyr version for a deployment test. Do not commit that change.
+
+### 8. Starter page
 
 The web starters show one shared page. The source is `packages/starter-page`.
 Each starter holds its own copy, so that it installs without this repository.
@@ -97,7 +117,7 @@ Each starter holds its own copy, so that it installs without this repository.
 - Add a new starter to the lists in `scripts/src/sync-starter-page.ts`
 - CI fails when a copy does not match the source
 
-### 8. What NOT to do
+### 9. What NOT to do
 
 - Create a new top-level category without discussion
 - Add examples that don't integrate with Zephyr Cloud
@@ -107,7 +127,7 @@ Each starter holds its own copy, so that it installs without this repository.
 - Skip README front matter — CI will reject your PR
 - Manually edit `templates.json` or root `README.md` — both are auto-generated
 
-### 9. PR checklist
+### 10. PR checklist
 
 - [ ] Example is in the correct category folder
 - [ ] Directory name follows `{framework}-{bundler}` convention
@@ -115,5 +135,6 @@ Each starter holds its own copy, so that it installs without this repository.
 - [ ] `slug` in front matter matches actual directory path
 - [ ] `pnpm install && pnpm dev` works locally
 - [ ] `pnpm build` succeeds
+- [ ] `pnpm -C scripts check-versions` passes
 - [ ] No secrets or tokens in committed files
 - [ ] CI passes (lint, build, README validation)
