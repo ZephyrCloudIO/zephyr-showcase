@@ -23,7 +23,7 @@ jobs:
       - name: Check example metadata
         run: |
           pnpm --filter @zephyr-examples/scripts install --frozen-lockfile
-          pnpm -C scripts exec tsc --noEmit
+          pnpm -C scripts typecheck
           pnpm -C scripts validate-readmes
           pnpm -C scripts generate-templates
           pnpm -C scripts generate-readme
@@ -52,39 +52,34 @@ jobs:
           node-version: "24"
       - run: pnpm install --frozen-lockfile
       - name: Check types
-        run: |
-          for example in \
-            bundlers/{react-rspack,react-vite,rollup-react,tsdown} \
-            frameworks/{modernjs,tanstack-start} \
-            server/{ssr-html-shell,ssr-snapshot-assets}; do
-            echo "$example"
-            pnpm -C "$example" exec tsc --noEmit
-          done
-          for example in frameworks/{angular-vite,solid-vite}; do
-            echo "$example"
-            pnpm -C "$example" exec tsc -p tsconfig.app.json --noEmit
-          done
-          pnpm -C frameworks/svelte-vite check
+        run: pnpm -r --no-bail typecheck
       - name: Run unit tests
         run: |
           pnpm -C bundlers/tsdown exec vitest run
           pnpm -C frameworks/tanstack-start test
 
-  storefronts:
+  # Examples with their own lockfile: the storefronts and React Native.
+  list-workspaces:
+    runs-on: ubuntu-latest
+    outputs:
+      examples: ${{ steps.list.outputs.examples }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          examples=$(git ls-files ':(glob)*/*/pnpm-lock.yaml' ':!packages' | xargs -n1 dirname | jq -Rnc '[inputs]')
+          echo "examples=$examples" | tee -a "$GITHUB_OUTPUT"
+
+  workspaces:
+    needs: list-workspaces
+    name: ${{ matrix.example }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        example:
-          - build-systems/nx-rspack-mf
-          - build-systems/turborepo-rspack-mf
-          - build-systems/vite-plus
-          - module-federation/angular-rsbuild
-          - module-federation/angular-vite
-          - module-federation/react-rsbuild
-          - module-federation/react-vite-rspack-webpack
-          - module-federation/ssr-runtime-remotes
-          - module-federation/tanstack-router-rsbuild
+        example: ${{ fromJSON(needs.list-workspaces.outputs.examples) }}
     defaults:
       run:
         working-directory: ${{ matrix.example }}
@@ -98,5 +93,18 @@ jobs:
           node-version: "24"
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm run --if-present lint
+      # `lint` rewrites files in the React Native examples. `lint:check` does not.
+      # react-native-metro has no lint here, because its check fails on a format error.
+      - if: matrix.example != 'frameworks/react-native-metro'
+        run: pnpm run --if-present ${{ matrix.example == 'frameworks/react-native-repack' && 'lint:check' || 'lint' }}
       - run: pnpm run --if-present boundaries
+
+  # One stable name for the branch rules. The matrix names change with the examples.
+  all-examples:
+    if: always()
+    needs: [examples, starters, list-workspaces, workspaces]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job passed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1

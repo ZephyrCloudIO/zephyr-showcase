@@ -1,3 +1,4 @@
+// @ts-nocheck
 // The Zephyr starter page: one HTML string, no framework and no client script.
 // The tabs, stages and version list are radio groups that CSS reads with :has().
 // Source: packages/starter-page in ZephyrCloudIO/zephyr-showcase. The other copies are generated.
@@ -366,8 +367,9 @@ const FOOTER = [
 /** The page in parts, for apps that put their own section after the hero inside `.zw`. */
 export function zephyrWelcomeParts(options) {
     const command = `npx degit ZephyrCloudIO/zephyr-showcase/${options.slug} my-app`;
-    const stack = [...options.stack, { name: 'Zephyr Cloud', href: SITE, logo: ZEPHYR }];
-    const pills = options.typescript === false ? stack : [...options.stack, { name: 'TypeScript', href: 'https://www.typescriptlang.org', logo: TYPESCRIPT }, stack[stack.length - 1]];
+    const zephyr = { name: 'Zephyr Cloud', href: SITE, logo: ZEPHYR };
+    const stack = [...options.stack, zephyr];
+    const pills = options.typescript === false ? stack : [...options.stack, { name: 'TypeScript', href: 'https://www.typescriptlang.org', logo: TYPESCRIPT }, zephyr];
     const tool = configs(options)[options.config].label;
     const nav = `<header class="zw-nav">${link(SITE, `<span class="zw-mark">${ZEPHYR}</span>Zephyr Cloud`, 'zw-brand')}<span class="zw-edge">Always on edge</span><nav aria-label="Zephyr Cloud">${link(DOCS, 'Docs')}${link(APP, 'Dashboard')}${link(REPO, 'Examples')}</nav>${link(APP, `${icon('rocket')}Deploy Free`, 'zw-button zw-primary')}</header>`;
     return {

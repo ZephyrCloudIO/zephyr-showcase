@@ -4,13 +4,18 @@
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm --filter 'webpack_store_*' --filter '!webpack_store_host' -r --workspace-concurrency=2 run build && pnpm --filter webpack_store_host build",
+    "typecheck": "tsc",
     "test": "playwright test"
   },
   "devDependencies": {
     "@module-federation/enhanced": "^2.9.7",
     "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "esbuild-loader": "^4.5.0",
     "html-webpack-plugin": "^5.6.8",
+    "typescript": "^7.1.2",
     "webpack": "~5.114.2",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.4.1",

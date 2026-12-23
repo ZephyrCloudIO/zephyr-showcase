@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "rspack dev",
     "build": "rspack build",
+    "typecheck": "tsc --noEmit",
     "preview": "rspack preview"
   },
   "dependencies": {

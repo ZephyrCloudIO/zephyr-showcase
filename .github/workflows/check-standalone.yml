@@ -1,0 +1,98 @@
+name: Check standalone installs
+
+# Copies each example out of the repository, as `npx degit` does, and installs it with fresh versions.
+# It uses no secrets. Zephyr stays enabled, but it cannot sign in, so nothing deploys.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/check-standalone.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      examples: ${{ steps.list.outputs.examples }}
+      pnpm: ${{ steps.list.outputs.pnpm }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          examples=$(git ls-files ':(glob)*/*/package.json' ':!packages' | xargs -n1 dirname | jq -Rnc '[inputs]')
+          echo "examples=$examples" | tee -a "$GITHUB_OUTPUT"
+          # The version this repository uses, and the version a new user gets.
+          jq -c '"pnpm=" + ([.packageManager, "pnpm@latest"] | tojson)' -r package.json | tee -a "$GITHUB_OUTPUT"
+
+  standalone:
+    needs: list
+    name: ${{ matrix.example }} (${{ matrix.pnpm }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        example: ${{ fromJSON(needs.list.outputs.examples) }}
+        pnpm: ${{ fromJSON(needs.list.outputs.pnpm) }}
+    env:
+      EXAMPLE: ${{ matrix.example }}
+      PNPM: ${{ matrix.pnpm }}
+      APP: /tmp/my-app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Copy the example out of the repository
+        run: |
+          mkdir "$APP"
+          git archive "HEAD:$EXAMPLE" | tar -x -C "$APP"
+          npm install --global "$PNPM"
+      - name: Install
+        id: install
+        working-directory: /tmp/my-app
+        run: pnpm install
+      - name: Check types
+        id: typecheck
+        working-directory: /tmp/my-app
+        run: pnpm typecheck
+      # These examples cannot finish a build without a deployment. The manual workflow
+      # "Build, Deploy, and Test All Examples" builds them.
+      - name: Build
+        id: build
+        if: >-
+          !cancelled() && steps.install.outcome == 'success' &&
+          !startsWith(matrix.example, 'server/nitro-') &&
+          matrix.example != 'server/ssr-release-pinning' &&
+          matrix.example != 'module-federation/ssr-runtime-remotes'
+        working-directory: /tmp/my-app
+        run: pnpm run --if-present build
+      # `rock bundle` exits with code 0 when the compilation fails, but then it writes no bundle.
+      - name: Check the React Native bundles
+        id: bundles
+        if: matrix.example == 'frameworks/react-native-repack'
+        working-directory: /tmp/my-app
+        run: |
+          missing=0
+          for config in apps/*/rspack.config.mjs; do
+            for platform in ios android; do
+              bundle="$(dirname "$config")/build/generated/$platform/index.bundle"
+              [ -s "$bundle" ] || { echo "::error::Missing $bundle"; missing=1; }
+            done
+          done
+          exit "$missing"
+      - name: Report the failure
+        if: failure()
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          TYPECHECK: ${{ steps.typecheck.outcome }}
+          BUILD: ${{ steps.bundles.outcome == 'failure' && 'failure' || steps.build.outcome }}
+        run: echo "❌ \`$EXAMPLE\` with \`$PNPM\` · install $INSTALL · typecheck $TYPECHECK · build $BUILD" >> "$GITHUB_STEP_SUMMARY"

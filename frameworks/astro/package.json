@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "typecheck": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,6 +17,8 @@
     "sharp": "^0.35.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3",
     "zephyr-astro-integration": "^1.11.1"
   }
 }

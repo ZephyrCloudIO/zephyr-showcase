@@ -90,7 +90,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator('#cart')).toHaveAttribute('data-ds', 'v1');
     await page.getByText('Inspect Config').click();
     await expect(dialog.locator('pre')).toContainText(host);
-    const config = JSON.parse(await dialog.locator('pre').textContent());
+    const config = JSON.parse(await dialog.locator('pre').innerText());
     expect(config.host.url).toBe(new URL(page.url()).origin);
     expect(config.bundler).toBe('Webpack 5');
     for (const remote of remotes) {

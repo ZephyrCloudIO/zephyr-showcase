@@ -17,7 +17,7 @@
     "pods": "pnpm --filter example-host run pods",
     "lint": "biome check --write",
     "lint:ci": "biome check",
-    "typecheck": "turbo typecheck",
+    "typecheck": "pnpm -r --no-bail typecheck",
     "clean:ios": "rm -rf apps/example-host/.rnef/cache/*"
   },
   "devDependencies": {

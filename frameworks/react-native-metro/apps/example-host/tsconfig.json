@@ -1,3 +1,5 @@
 {
-  "extends": "@react-native/typescript-config"
+  "extends": "@react-native/typescript-config",
+  // index.js imports TypeScript source from @module-federation/metro that has type errors.
+  "exclude": ["**/Pods/**", "index.js"]
 }

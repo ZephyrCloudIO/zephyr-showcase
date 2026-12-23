@@ -13,12 +13,6 @@
       "outputs": ["dist"],
       "outputLogs": "errors-only"
     },
-    "typecheck": {
-      "dependsOn": ["^typecheck"],
-      "cache": true,
-      "outputs": [],
-      "outputLogs": "errors-only"
-    },
     "build:ios": {
       "dependsOn": ["^build:ios"],
       "cache": false,

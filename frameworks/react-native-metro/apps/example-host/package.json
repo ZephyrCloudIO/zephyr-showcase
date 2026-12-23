@@ -9,6 +9,7 @@
     "ios:release": "rnef run:ios --configuration 'Release' --destination=\"simulator\"",
     "ios:release:zephyr": "ZC=1 rnef run:ios --configuration 'Release' --destination=\"simulator\"",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "dev": "nodemon --config ../../nodemon.json --exec NODE_OPTIONS='--conditions=dev' pnpm start",
     "start": "rnef start --reset-cache --client-logs",
     "pods": "(cd ios && bundle install && (bundle exec pod install || bundle exec pod update))",

@@ -15,7 +15,7 @@ import {
 } from 'react-native-pell-rich-editor';
 
 export type TextEditorProps = {
-  richtext: React.RefObject<RichEditor>;
+  richtext: React.RefObject<RichEditor | null>;
 };
 
 export default function TextEditor({ richtext }: TextEditorProps) {

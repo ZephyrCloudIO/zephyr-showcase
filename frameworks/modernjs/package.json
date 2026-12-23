@@ -5,6 +5,7 @@
     "reset": "npx rimraf node_modules ./**/node_modules",
     "dev": "modern dev",
     "build": "modern build",
+    "typecheck": "tsc --noEmit",
     "start": "modern start",
     "serve": "modern serve",
     "new": "modern new",

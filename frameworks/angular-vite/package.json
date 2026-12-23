@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "ngc -p tsconfig.app.json --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
