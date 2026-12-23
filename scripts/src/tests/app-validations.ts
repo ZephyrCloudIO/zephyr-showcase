@@ -33,6 +33,10 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "nitro-hono": {
     uniqueText: ["Hello Zephyr from Hono and Nitro!"],
   },
+  // The Zephyr URL holds a Hono app for other hosts and one page that says so.
+  "hono-live-releases": {
+    uniqueText: ["This deployment holds a Hono app for a Node.js or Workers host"],
+  },
   // SSR examples: the Zephyr URL serves the client-rendered fallback of each app.
   "ssr-html-shell": {
     uniqueText: ["Zephyr SSR HTML Shell"],

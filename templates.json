@@ -261,6 +261,19 @@
     "path": "frameworks/tanstack-start"
   },
   {
+    "name": "Live Hono Releases on Node.js and Cloudflare Workers",
+    "slug": "server/hono-live-releases",
+    "description": "One Hono release runs on a Node.js host and a Cloudflare Workers host. Both change releases without a restart or a new deployment",
+    "framework": "hono",
+    "bundler": "rolldown",
+    "features": [
+      "edge",
+      "typescript"
+    ],
+    "complexity": "advanced",
+    "path": "server/hono-live-releases"
+  },
+  {
     "name": "Nitro + Elysia",
     "slug": "server/nitro-elysia",
     "description": "Elysia running on Nitro server with Zephyr Cloud deployment",

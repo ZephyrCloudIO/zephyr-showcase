@@ -56,6 +56,7 @@ Server-side and edge runtime examples.
 
 | Example | Framework | Bundler | Complexity |
 |---------|-----------|---------|------------|
+| [Live Hono Releases on Node.js and Cloudflare Workers](server/hono-live-releases) | hono | rolldown | advanced |
 | [Nitro + Elysia](server/nitro-elysia) | nitro | nitro | beginner |
 | [Nitro Hello World](server/nitro-hello-world) | nitro | nitro | beginner |
 | [Nitro + Hono](server/nitro-hono) | nitro | nitro | beginner |
