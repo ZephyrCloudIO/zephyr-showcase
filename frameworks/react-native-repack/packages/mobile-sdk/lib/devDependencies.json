@@ -29,6 +29,11 @@
     "version": "0.89.1",
     "devOnly": true
   },
+  "@react-native/js-polyfills": {
+    "name": "@react-native/js-polyfills",
+    "version": "0.89.1",
+    "devOnly": true
+  },
   "@react-native/typescript-config": {
     "name": "@react-native/typescript-config",
     "version": "0.89.1",

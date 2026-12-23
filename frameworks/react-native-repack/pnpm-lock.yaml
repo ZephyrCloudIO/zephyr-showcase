@@ -101,6 +101,9 @@ importers:
       '@react-native/jest-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21)(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      '@react-native/js-polyfills':
+        specifier: 0.89.1
+        version: 0.89.1
       '@react-native/typescript-config':
         specifier: 0.89.1
         version: 0.89.1
@@ -216,6 +219,9 @@ importers:
       '@react-native/jest-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21)(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      '@react-native/js-polyfills':
+        specifier: 0.89.1
+        version: 0.89.1
       '@react-native/typescript-config':
         specifier: 0.89.1
         version: 0.89.1
@@ -339,6 +345,9 @@ importers:
       '@react-native/jest-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21)(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      '@react-native/js-polyfills':
+        specifier: 0.89.1
+        version: 0.89.1
       '@react-native/typescript-config':
         specifier: 0.89.1
         version: 0.89.1
@@ -457,6 +466,9 @@ importers:
       '@react-native/jest-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21)(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      '@react-native/js-polyfills':
+        specifier: 0.89.1
+        version: 0.89.1
       '@react-native/typescript-config':
         specifier: 0.89.1
         version: 0.89.1
@@ -572,6 +584,9 @@ importers:
       '@react-native/jest-preset':
         specifier: 0.89.1
         version: 0.89.1(@babel/core@7.29.21)(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      '@react-native/js-polyfills':
+        specifier: 0.89.1
+        version: 0.89.1
       '@react-native/typescript-config':
         specifier: 0.89.1
         version: 0.89.1
