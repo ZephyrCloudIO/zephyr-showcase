@@ -50,6 +50,13 @@ An Angular application built with Vite bundler, showcasing fast development expe
    pnpm preview
    ```
 
+## What's Inside
+
+- `src/app/app.ts` is the root component. Start your app here.
+- The other files in `src/app` are the components of the page that you see first. They use signals and no `zone.js`.
+- `src/starter-page` holds the text, styles and logos of that page. Delete it with the components when you do not need them.
+- `vite.config.ts` calls `withZephyr()`.
+
 ## Zephyr Cloud Integration
 
 This example is configured to deploy to Zephyr Cloud automatically when built. The `vite-plugin-zephyr` handles the deployment process seamlessly.

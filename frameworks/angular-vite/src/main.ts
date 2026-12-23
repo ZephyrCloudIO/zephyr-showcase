@@ -1,7 +1,4 @@
-import '@angular/compiler';
-import 'zone.js';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
 
-import { AppComponent } from './app.component';
-
-bootstrapApplication(AppComponent);
+bootstrapApplication(App).catch((error) => console.error(error));
