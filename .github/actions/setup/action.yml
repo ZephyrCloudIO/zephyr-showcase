@@ -1,0 +1,61 @@
+name: Setup Node and PNPM
+description: Sets up Node.js and PNPM with caching
+
+inputs:
+  os:
+    required: true
+    description: "Operating system"
+    default: ubuntu-latest
+  node-version:
+    required: true
+    description: "Node.js version"
+    default: "24"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: pnpm/action-setup@v4
+      with:
+        run_install: false
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: "pnpm"
+        cache-dependency-path: "**/pnpm-lock.yaml"
+        registry-url: "https://registry.npmjs.org"
+    - name: Get pnpm store directory
+      shell: bash
+      run: |
+        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+    - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      with:
+        path: ${{ env.STORE_PATH }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
+    - name: Install workspace dependencies
+      shell: bash
+      run: pnpm install --prefer-offline
+
+    - name: Install standalone example dependencies
+      shell: bash
+      run: |
+        standalone=(
+          build-systems/nx-rspack-mf
+          build-systems/turborepo-rspack-mf
+          build-systems/vite-plus
+          module-federation/airbnb-clone
+          module-federation/angular-rsbuild
+          module-federation/angular-vite
+          module-federation/react-rsbuild
+          module-federation/react-vite-rspack-webpack
+          module-federation/react-webpack
+        )
+        for example in "${standalone[@]}"; do
+          if [ -f "${example}/package.json" ]; then
+            echo "Installing dependencies for ${example}"
+            cd "$example"
+            pnpm install --prefer-offline
+            cd "$GITHUB_WORKSPACE"
+          fi
+        done

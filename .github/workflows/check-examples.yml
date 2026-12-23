@@ -1,0 +1,36 @@
+name: Check examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Check example metadata
+        run: |
+          pnpm --filter @zephyr-examples/scripts install --frozen-lockfile
+          pnpm -C scripts exec tsc --noEmit
+          pnpm -C scripts validate-readmes
+          pnpm -C scripts generate-templates
+          pnpm -C scripts generate-readme
+          git diff --exit-code -- README.md templates.json
+      - name: Test shared components
+        working-directory: packages/storefront
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm test

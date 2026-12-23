@@ -1,0 +1,16 @@
+{
+  "name": "vite_plus_product",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build"
+  },
+  "dependencies": {
+    "@store/gear": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zephyr-examples-storefront": "0.3.1"
+  }
+}

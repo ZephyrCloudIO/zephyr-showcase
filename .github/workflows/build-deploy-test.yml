@@ -1,0 +1,215 @@
+name: Build, Deploy, and Test All Examples
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Deployment environment (staging, prod)"
+        required: true
+        default: "prod"
+        type: choice
+        options:
+          - staging
+          - prod
+      skip_cache:
+        description: "Skip build cache and force rebuild all packages"
+        required: false
+        default: true
+        type: boolean
+      plugin_version:
+        description: "Zephyr plugin version to upgrade to (default: latest)"
+        required: false
+        default: "latest"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  ZE_FAIL_BUILD: true
+  ZE_CI_TOKEN: |
+    ${{
+      github.event.inputs.environment == 'staging' && secrets.ZE_CI_TOKEN_STG ||
+      secrets.ZE_CI_TOKEN_PROD
+    }}
+  ZE_API_GATE: |
+    ${{
+      github.event.inputs.environment == 'staging' && 'https://zeapi.zephyrcloudapp.xyz' ||
+      'https://zeapi.zephyrcloud.app'
+    }}
+  ZE_API: |
+    ${{
+      github.event.inputs.environment == 'staging' && 'https://api-stg.zephyr-cloud.io' ||
+      'https://api.zephyr-cloud.io'
+    }}
+
+jobs:
+  build-deploy-test:
+    name: Build, Deploy, and Test All Examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Setup pnpm cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install scripts dependencies
+        run: |
+          cd scripts
+          pnpm install --prefer-offline --frozen-lockfile
+
+      - name: Check the shared storefront package
+        working-directory: packages/storefront
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm test
+
+      - name: Upgrade Zephyr plugins
+        working-directory: scripts
+        env:
+          PLUGIN_VERSION: ${{ inputs.plugin_version || 'latest' }}
+        run: pnpm upgrade-plugins --version="$PLUGIN_VERSION"
+
+      - name: Install example dependencies
+        run: pnpm install --prefer-offline --no-frozen-lockfile
+
+      - name: Install standalone example dependencies
+        run: |
+          standalone=(
+            build-systems/nx-rspack-mf
+            build-systems/turborepo-rspack-mf
+            build-systems/vite-plus
+            module-federation/airbnb-clone
+            module-federation/angular-rsbuild
+            module-federation/angular-vite
+            module-federation/react-rsbuild
+            module-federation/react-vite-rspack-webpack
+            module-federation/react-webpack
+            module-federation/ssr-runtime-remotes
+            module-federation/tanstack-router-rsbuild
+          )
+          for example in "${standalone[@]}"; do
+            if [ -f "${example}/package.json" ]; then
+              echo "Installing dependencies for ${example}"
+              cd "$example"
+              pnpm install --prefer-offline --no-frozen-lockfile
+              cd "$GITHUB_WORKSPACE"
+            fi
+          done
+
+      - name: Patch Angular Rspack compiler dependencies
+        run: |
+          find module-federation/angular-rsbuild/node_modules/.pnpm \
+            -path "*/@nx/angular-rspack-compiler/patch/patch-angular-build.js" \
+            -print \
+            -exec node {} \;
+
+      - name: Clean zephyr cache before build
+        run: |
+          echo "Cleaning $HOME/.zephyr directory..."
+          if [ -d "$HOME/.zephyr" ]; then
+            echo "Found existing .zephyr directory, checking contents:"
+            ls -lah "$HOME/.zephyr/" || true
+            echo "Removing .zephyr directory..."
+            rm -rf "$HOME/.zephyr"
+          fi
+          echo "Creating fresh .zephyr directory..."
+          mkdir -p "$HOME/.zephyr"
+
+      - name: Check storefront package boundaries
+        run: |
+          for example in build-systems/{nx,turborepo}-rspack-mf; do
+            pnpm -C "$example" typecheck
+            pnpm -C "$example" lint
+            pnpm -C "$example" boundaries
+          done
+
+      - name: Build all examples
+        run: |
+          cd scripts
+          if [ "${{ inputs.skip_cache }}" == "true" ]; then
+            echo "Building all examples with --skip-cache flag"
+            pnpm build-packages --skip-cache
+          else
+            echo "Building all examples with cache enabled"
+            pnpm build-packages
+          fi
+        env:
+          NODE_ENV: production
+          ZE_CI_TOKEN: ${{ env.ZE_CI_TOKEN }}
+          ZE_API_GATE: ${{ env.ZE_API_GATE }}
+          ZE_API: ${{ env.ZE_API }}
+
+      - name: Upload build logs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: build-logs
+          path: scripts/tmp/build/
+          retention-days: 3
+
+      - name: Wait for deployments to be ready
+        run: |
+          echo "Waiting 60 seconds for all deployments to propagate..."
+          sleep 60
+
+      - name: Install Playwright browsers
+        timeout-minutes: 5
+        run: |
+          cd scripts
+          npx playwright install chromium
+
+      - name: Check Fastify rendering and hydration
+        working-directory: module-federation/ssr-runtime-remotes
+        run: |
+          pnpm exec playwright install chromium
+          if [ -f host/dist-server/server.mjs ] && [ -f host/server/zephyr-deployment.json ]; then
+            pnpm test:deployed
+          else
+            pnpm test
+          fi
+        env:
+          CI: true
+          ZE_CI_TOKEN: ${{ env.ZE_CI_TOKEN }}
+
+      - name: Run deployment validation tests
+        run: |
+          cd scripts
+          pnpm test
+        env:
+          CI: true
+          ZE_CI_TOKEN: ${{ env.ZE_CI_TOKEN }}
+          ZE_API_GATE: ${{ env.ZE_API_GATE }}
+          ZE_API: ${{ env.ZE_API }}
+
+      - name: Upload test results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: test-results
+          path: |
+            scripts/test-results/
+            scripts/playwright-report/
+          retention-days: 7

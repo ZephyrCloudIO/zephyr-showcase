@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.__mf__temp/
+test-results/
+playwright-report/
+.env*
+.DS_Store
+*.local
+*.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.impeccable/

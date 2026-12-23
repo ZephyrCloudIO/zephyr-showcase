@@ -1,0 +1,32 @@
+{
+  "name": "nx_store_host",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@store/ui": "workspace:*",
+    "zephyr-examples-storefront": "0.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "rspack build",
+    "dev": "rspack dev"
+  },
+  "nx": {
+    "projectType": "application",
+    "implicitDependencies": [
+      "nx_catalog",
+      "nx_product",
+      "nx_checkout",
+      "nx_account",
+      "nx_design"
+    ],
+    "tags": [
+      "host"
+    ]
+  },
+  "devDependencies": {
+    "@store/rspack": "workspace:*"
+  }
+}

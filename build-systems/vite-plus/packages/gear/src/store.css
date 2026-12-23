@@ -1,0 +1,24 @@
+@import "@fontsource/roboto-condensed/latin-700-italic.css";
+@import "zephyr-examples-storefront/styles.css";
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.deployments {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.deployments dt {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.deployments code {
+  color: var(--soft);
+}
+.deployments a {
+  display: block;
+  color: var(--accent-text);
+}

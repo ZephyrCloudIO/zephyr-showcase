@@ -1,0 +1,17 @@
+{
+  "name": "@repo/ui",
+  "private": true,
+  "version": "1.0.0",
+  "exports": {
+    "./standalone": "./src/standalone.tsx",
+    "./v1": "./src/v1.ts",
+    "./store.css": "./src/store.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-condensed": "^5.3.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "zephyr-examples-storefront": "0.3.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "angular_vite_store_host",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@module-federation/runtime": "2.9.7",
+    "zephyr-examples-storefront": "0.3.1"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@store/ui",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./store.css": "./store.css",
+    "./standalone": "./standalone.tsx",
+    "./v1": "./v1.ts"
+  },
+  "nx": {
+    "tags": [
+      "shared"
+    ]
+  },
+  "dependencies": {
+    "zephyr-examples-storefront": "0.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080
+minimumReleaseAge: 1440
+blockExoticSubdeps: true

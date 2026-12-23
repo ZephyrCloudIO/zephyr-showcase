@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr Store storefront preview</title>
+<style>
+/* v1.4 obsidian + emerald. Any [data-ds="v2"] subtree resolves the v2.0 tokens instead. */
+[data-ds]{--bg:#09090b;--deep:#010101;--surface:#111114;--raised:#18181b;--line:#27272a;--hair:#ffffff14;
+  --text:#fafafa;--soft:#a1a1aa;--accent:#10b981;--accent-text:#34d399;--action:#10b981;--on-action:#04130d;
+  --tint:#10b9811a;--card-r:14px;--btn-r:8px;--field-r:8px}
+[data-ds="v2"]{--bg:#0b0e14;--deep:#0b1120;--surface:#0f172a;--raised:#17213a;--line:#38bdf84d;--hair:#38bdf840;
+  --soft:#a3b1c6;--accent:#38bdf8;--accent-text:#38bdf8;--action:linear-gradient(120deg,#22d3ee,#818cf8);--on-action:#071022;
+  --tint:#38bdf81a;--card-r:4px;--btn-r:999px;--field-r:4px}
+*{box-sizing:border-box;margin:0}
+body{background:#09090b;font:400 14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;object-fit:cover}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #fafafa;outline-offset:3px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.remote{color:var(--text);position:relative}
+.display{font-family:"Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif;font-stretch:condensed;font-weight:700;font-style:italic;letter-spacing:-.03em;line-height:.88;text-transform:uppercase}
+.page{max-width:1440px;margin:auto;background:#09090b}
+
+.top{display:flex;align-items:center;gap:14px;min-height:72px;padding:0 32px;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.logo span{display:grid;place-items:center;width:34px;height:34px;border-radius:9.5px;background:#10b9811a}
+.top nav{display:flex;gap:24px;margin:0 auto 0 12px;font-weight:500;color:var(--soft)}
+.top nav a:first-child{color:var(--text);font-weight:600}
+.pill{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:var(--field-r);background:var(--surface);font-size:13px;font-weight:500;white-space:nowrap}
+.count{min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:var(--action);color:var(--on-action);font-size:11px;font-weight:700}
+.switch{border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft)}
+.switch i{width:28px;height:16px;border-radius:8px;background:#3f3f46;position:relative}
+.switch i::after{content:"";position:absolute;inset:2px auto 2px 2px;width:12px;border-radius:50%;background:#fff;transition:translate .15s}
+.switch[aria-pressed=true]{background:var(--tint);color:var(--accent-text)}
+.switch[aria-pressed=true] i{background:var(--accent)}
+.switch[aria-pressed=true] i::after{translate:12px}
+.ds{border-radius:999px;border:1px solid var(--line);gap:2px;padding:4px 5px 4px 12px;color:var(--soft)}
+.ds button{height:28px;padding:0 9px;border-radius:999px;font:500 11px "JetBrains Mono",ui-monospace,Menlo,monospace}
+.ds button[aria-pressed=true]{background:var(--tint);color:var(--accent-text);font-weight:700}
+.ds button[data-set=split][aria-pressed=true],.ds button[data-set=v2][aria-pressed=true]{background:linear-gradient(120deg,#22d3ee,#818cf8);color:#071022}
+.inspectbar{display:none;align-items:center;gap:20px;min-height:44px;padding:8px 32px;background:#8b5cf61f;font:400 12px "JetBrains Mono",ui-monospace,Menlo,monospace;color:#c9c9d1}
+.inspectbar b{color:#fafafa;margin:0 auto 0 172px}
+.inspectbar span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+.hero{height:600px;background:var(--deep);overflow:hidden}
+.hero .photo{position:absolute;right:0;top:0;width:800px;height:600px;object-position:50% 0}
+.hero .copy{position:relative;padding:52px 0 0 32px;width:max-content;max-width:100%}
+.hero h1{font-size:128px;color:#fff;position:relative;padding-bottom:22px;margin:10px 0 30px -4px}
+.hero h1::after{content:"";position:absolute;right:-34px;bottom:0;width:250px;height:10px;background:#e0352b;transform:skewX(-30deg)}
+.hero .drop{font-weight:600;color:var(--accent-text)}
+.hero .name{display:flex;align-items:baseline;gap:14px;font-size:26px;font-weight:600;letter-spacing:-.4px;line-height:1.2}
+.hero .name small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--accent-text)}
+.hero p{width:426px;margin:10px 0 26px;font-size:15px;color:var(--soft)}
+.acts{display:flex;gap:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--btn-r);font-weight:600;background:var(--raised);color:var(--text);white-space:nowrap}
+.btn.main{background:var(--action);color:var(--on-action)}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.views{position:absolute;right:32px;bottom:24px;display:flex;align-items:flex-end;gap:8px}
+.views button{width:84px;border-radius:4px;overflow:hidden;border:2px solid #ffffff80;background:#010101;color:#fff;font-size:12px;font-weight:600;padding:0 0 3px}
+.views button[aria-pressed=true]{border-color:#fff}
+.views img{height:52px;margin-bottom:2px}
+.sku{position:absolute;background:#080d10dc;color:#fff;border-radius:4px;padding:3px 7px;font-size:11px;font-weight:600;line-height:14px}
+
+.body{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:32px;padding:44px 32px 48px}
+.main,.rail{display:flex;flex-direction:column;gap:48px;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{height:36px;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--soft);font-size:13px;font-weight:500}
+.sort{background:var(--surface);color:var(--soft);border:0;height:38px;padding:0 10px;border-radius:var(--field-r);font:inherit;font-size:13px}
+.filters button[aria-pressed=true]{background:#fafafa;color:#09090b}
+.filters label{margin-left:auto;width:240px;color:var(--soft)}
+.filters input{width:100%;background:none;border:0;outline:0}
+.filters label:focus-within{outline:2px solid #fafafa}
+.filters input::placeholder{color:var(--soft);opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;border-radius:var(--card-r);overflow:hidden;background:var(--surface)}
+.card[hidden]{display:none}
+[data-ds="v2"] .card{box-shadow:inset 0 0 0 1px var(--line)}
+.card img{aspect-ratio:317/200;height:auto}
+.card .sku{left:10px;top:10px}
+.card div{padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.card :is(h3,h3~span:not(:last-child)){grid-column:1/-1}.card b{order:1}.card div>:last-child{order:2;text-align:right}
+.card h3{font-size:14px;font-weight:600;line-height:1.35}
+.card b{font-size:15px;font-weight:600;line-height:1.3}
+.card span:not(.sku){font-size:13px;color:var(--soft)}
+.card .low{color:#fb8a8a!important}.card .hot{color:var(--accent-text)!important}
+.none{padding:56px 20px;text-align:center;color:var(--soft);background:var(--surface);border-radius:var(--card-r)}
+.none button{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.recs h2{font-size:20px;font-weight:600;letter-spacing:-.3px;margin-bottom:14px}
+.recs .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.recs .card{container-type:inline-size}.recs .card img{aspect-ratio:229/150}.recs .card .sku{top:calc(65.5cqw - 30px)}
+[data-ds="v2"].recs{background:var(--deep);padding:14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+[data-ds="v2"].recs h2{color:var(--accent-text)}
+
+.panel{background:var(--surface);border-radius:16px;padding:20px}
+[data-ds="v2"].panel{background:var(--deep);border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.panel h2{font-size:16px;font-weight:600}
+.head,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.head{margin-bottom:18px}.head span{font-size:13px;color:var(--soft)}
+.line{display:grid;grid-template-columns:87px 1fr auto;gap:12px;font-size:13px;margin-bottom:18px}
+.line img{height:56px;border-radius:min(var(--card-r),8px)}
+.line b,.row b{font-weight:600}.line small{display:block;font-size:12px;color:var(--soft)}
+.step{display:inline-flex;align-items:center;margin-top:6px;background:var(--deep);border-radius:6px}
+.step button{width:30px;height:28px;font-size:16px;line-height:1;color:var(--soft)}
+.step output{min-width:18px;text-align:center;font-weight:600}
+.promo{height:40px;padding:0 12px;border-radius:var(--field-r);background:var(--deep);margin:4px 0 16px;font-size:13px}
+.promo code{font:600 12px "JetBrains Mono",ui-monospace,Menlo,monospace}.good{color:var(--accent-text)}
+.sum .row{font-size:13px;color:var(--soft);margin-bottom:8px}.sum .total{font-size:16px;color:var(--text);margin:14px 0 18px}
+.panel .btn{width:100%}[data-ds="v2"].panel .btn{background:var(--action);color:var(--on-action)}.sync{font-size:12px;color:var(--soft);margin-top:12px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:18px;line-height:1.35}
+.who i{width:36px;height:36px;border-radius:50%;background:#ec489933;color:#f9a8d4;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.who small,.panel p{font-size:12px;color:var(--soft)}
+.chan{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;padding:0 12px;margin-top:8px;border-radius:var(--field-r);background:var(--deep);font-size:12px}
+[data-ds="v2"] .chan{background:var(--surface)}
+.chan code{font:400 12px "JetBrains Mono",ui-monospace,Menlo,monospace}
+.chan code::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:8px}
+.chan span{color:var(--soft);white-space:nowrap}.chan .canary{color:#fbbf24}.chan .prev{color:#7db0ff}
+.panel p{margin:14px 0}
+
+.campaign{margin:0 32px 48px;display:grid;grid-template-columns:920px minmax(0,1fr);gap:24px}
+.campaign>img{height:460px}
+.campaign figure img{height:288px;object-position:50% 0}
+.campaign .display{font-size:44px;line-height:.95;letter-spacing:-.02em;margin:22px 0 12px}
+.campaign p:last-child{font-size:15px;color:var(--soft);max-width:40ch}
+
+footer{background:var(--deep);padding:40px 32px 28px;font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 160px 160px 160px;gap:40px}
+.cols p{max-width:360px;margin-top:12px;color:var(--soft)}
+.cols h3{font-size:13px;font-weight:600;margin-bottom:8px}.cols a:not(.logo){display:block;color:var(--soft);line-height:26px}
+.legal{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;color:var(--soft)}
+
+dialog{margin:auto;width:min(560px,92vw);padding:24px;border:1px solid #27272a;border-radius:16px;background:#111114;color:#fafafa}dialog::backdrop{background:#000a}
+dialog h2{font-size:18px;margin-bottom:12px}dialog table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px}dialog th{text-align:left;font-weight:500;color:#a1a1aa}dialog :is(td,th){padding:8px 0;border-bottom:1px solid #27272a}
+
+/* Boundary inspector: outlines stay inside the layout and never move content. */
+.tag{display:none}
+[data-inspect] .inspectbar{display:flex}
+[data-inspect] .remote::after{content:"";position:absolute;inset:-6px;border:2px dashed var(--c);pointer-events:none;z-index:2}
+[data-inspect] .flush::after{inset:5px}
+[data-inspect] .tag{display:block;position:absolute;z-index:3;left:-6px;top:-32px;height:21px;padding:0 8px;border-radius:6px;background:var(--c);color:#0a0a0c;font:600 11px/21px "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:nowrap}
+[data-inspect] .flush>.tag{left:14px;top:10px}
+[data-inspect] header.flush>.tag{left:32px;top:84px}
+[data-inspect] footer.flush>.tag{left:auto;right:14px}
+
+@media(max-width:1439px){.hero .photo{width:55.55%}.hero h1{font-size:8.8vw}.campaign{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media(max-width:1240px){.top{flex-wrap:wrap;padding-block:14px}[data-inspect] header.flush>.tag{display:none}.inspectbar b{margin-left:0}.top nav{margin-right:auto}.top .find{display:none}.body{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}[data-inspect] .rail{row-gap:48px}.hero h1{font-size:8.8vw}.hero p{width:38vw}.acts{flex-wrap:wrap;width:40vw}}
+@media(max-width:860px){
+ .hero{height:auto;display:flex;flex-direction:column}.hero .copy{order:3}.hero .photo{position:static;width:100%;height:auto;aspect-ratio:3/2}.hero .copy{padding:24px 20px 32px;width:auto}
+ .hero h1{font-size:19.5vw;width:max-content}.hero h1::after{width:38%;right:0}.hero p{width:auto}.acts{flex-wrap:wrap;width:auto}
+ .views{position:static;order:2;padding:12px 20px 0}
+ .grid,.recs .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:28px 20px 40px}.top{padding-inline:20px}
+ .campaign{grid-template-columns:minmax(0,1fr);margin-inline:20px}.campaign>img,.campaign figure img{height:auto}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>:first-child{grid-column:1/-1}
+ .filters label{margin:0;width:100%}.card div>:last-child{text-align:left}.card div{grid-template-columns:minmax(0,1fr)}.inspectbar{flex-wrap:wrap;padding-inline:20px;gap:8px 16px}.inspectbar b{width:100%}[data-inspect] .hero .tag{top:10px}
+ .cols a:not(.logo){line-height:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+<header class="remote flush" data-remote="host" data-ds="v1" style="--c:#8b5cf6">
+  <div class="top">
+    <a class="logo" href="#top" id="top"><span><svg width="20" height="20" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="z" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><path fill="url(#z)" fill-rule="evenodd" d="M34.737587500000004 21.7328375 C34.737587500000004 28.680849999999996 29.034774999999996 34.3134 21.9998625 34.3134 C19.31875 34.3134 16.8311 33.49527499999999 14.7789125 32.098 C14.7789125 32.098 11.049335000000001 35.7814875 11.049335000000001 35.7814875 C18.0885375 41.147012499999995 28.235762499999996 40.642250000000004 34.690149999999996 34.267475000000005 C39.532624999999996 29.484812500000004 41.029725000000006 22.649 39.181175 16.597075 C38.88335000000001 15.6223375 39.2423625 14.541037500000002 40.135149999999996 14.0320125 C41.19018749999999 13.43032625 42.5491 13.862750000000002 42.925850000000004 15.007162500000002 C43.6231125 17.1248 44 19.3853 44 21.7327 C44 27.731825000000004 41.538612500000006 33.163075 37.5588125 37.0951625 C37.5277375 37.125825 37.496525000000005 37.1564875 37.465175 37.1870125 C33.491150000000005 41.0669875 28.0281375 43.4625125 21.998625 43.4625125 C19.361375 43.4625125 16.832475 43.004225 14.489199999999999 42.1639625 C14.12455 42.017525 13.7586625 41.8752125 13.39162 41.7368875 C13.328204999999999 41.7129625 13.264735000000002 41.689175000000006 13.201265000000001 41.665525 C11.171875 40.909275 9.10624 40.2758125 7.016185 39.7648625 C5.982239999999999 39.5121375 4.9422725 39.289387500000004 3.89778125 39.09675 C2.9267974999999997 38.917725 2.52874875 37.72738749999999 3.2272075 37.037549999999996 C3.2272075 37.037549999999996 11.503964999999999 28.8629 11.503964999999999 28.8629 C10.090024999999999 26.836425 9.262165 24.380125 9.262165 21.7328375 C9.262165 14.784962499999999 14.965087499999997 9.152495 21.9998625 9.152495 C24.68015 9.152495 27.167112499999998 9.970125000000001 29.219025 11.36661625 C29.219025 11.36661625 32.9478875 7.68376125 32.9478875 7.68376125 C25.9087125 2.31836 15.7614875 2.8230399999999998 9.307045 9.1977875 C4.4641575 13.9808625 2.9673050000000005 20.8173625 4.816542500000001 26.869699999999998 C5.114065000000001 27.843475 4.755355 28.9238125 3.863475 29.432425000000002 C2.80927625 30.033575000000003 1.4516149999999999 29.601550000000003 1.07503 28.4582375 C0.377201 26.3396375 0 24.078312500000003 0 21.7298125 C0 15.724225000000002 2.466805 10.287585 6.454305000000001 6.35441125 C10.434985000000001 2.42803 15.931162500000001 0 22.001375000000003 0 C24.638625 0 27.167524999999998 0.4582655000000001 29.5108 1.298565125 C29.87545 1.44494625 30.2413375 1.5873137499999999 30.608325 1.7256387499999999 C30.67185 1.7495362499999998 30.735237500000004 1.77332375 30.798762500000002 1.7969737500000003 C32.828125 2.55321 34.89378750000001 3.1867687499999997 36.983787500000005 3.69763625 C38.017787500000004 3.950375 39.0577 4.17307 40.102149999999995 4.36574875 C41.073175 4.5448699999999995 41.4712375 5.7352075 40.772875 6.42503125 C40.772875 6.42503125 32.494550000000004 14.601125 32.494550000000004 14.601125 C33.909150000000004 16.6280125 34.737587500000004 19.0848625 34.737587500000004 21.7328375 Z M21.7713375 30.30995 C26.56775 30.30995 30.4561125 26.469712499999996 30.4561125 21.732425 C30.4561125 20.253474999999998 30.077162500000004 18.8621125 29.4100125 17.647575 C29.4100125 17.647575 17.635475 29.276775 17.635475 29.276775 C18.865137500000003 29.935675 20.2739625 30.30995 21.7713375 30.30995 Z M21.7713375 13.15485875 C16.974925 13.15485875 13.086535000000001 16.9951375 13.086535000000001 21.732425 C13.086535000000001 23.329075 13.52824 24.823700000000002 14.297524999999998 26.1039625 C14.297524999999998 26.1039625 26.1974625 14.350874999999998 26.1974625 14.350874999999998 C24.901249999999997 13.59106375 23.387925 13.15485875 21.7713375 13.15485875 Z"/></svg></span>Zephyr Store</a>
+    <nav aria-label="Main"><a href="#products">Shop</a><a href="#products">Categories</a><a href="#account">Account</a></nav>
+    <button class="pill find" id="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search gear</button>
+    <a class="pill" href="#cart"><svg class="i" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Cart <span class="count" data-count>3</span></a>
+    <button class="pill switch" id="inspect" aria-pressed="false">Boundaries <i></i></button>
+    <div class="pill ds" role="group" aria-label="Design system version">DS&nbsp;<button data-set="v1">v1.4</button><button data-set="split">Split</button><button data-set="v2">v2.0</button></div>
+    <button class="pill" id="config">Inspect Config</button>
+  </div>
+  <div class="inspectbar"><b>Boundary Inspector on</b><span style="--c:#8b5cf6">host</span><span style="--c:#10b981">catalog</span><span style="--c:#3b82f6">product</span><span style="--c:#f59e0b">checkout</span><span style="--c:#ec4899">account</span></div>
+</header>
+
+<section class="remote flush hero" data-remote="catalog" data-ds="v1" style="--c:#10b981">
+  <img class="photo" id="shot" src="images/01-yuna-edge-hoodie.webp" alt="Yuna wears the washed black Edge Hoodie with NEVER LOCALHOST across the chest.">
+  <div class="copy">
+    <div class="drop">Drop 04</div>
+    <h1 class="display">Never<br>Localhost</h1>
+    <div class="name">Edge Hoodie <span>$88</span> <small>Edge Exclusive</small></div>
+    <p>Heavyweight fleece with a hidden cable pass-through. It ships from your nearest edge hub.</p>
+    <div class="acts"><a class="btn main" href="#products">Shop the Drop</a><button class="btn" id="compose">See How Remotes Compose</button></div>
+  </div>
+  <div class="views" role="group" aria-label="Edge Hoodie view">
+    <button aria-pressed="true" data-src="images/01-yuna-edge-hoodie.webp" data-pos="50% 0" data-alt="Yuna wears the washed black Edge Hoodie with NEVER LOCALHOST across the chest."><img src="images/01-yuna-edge-hoodie.webp" alt="">Front</button>
+    <button aria-pressed="false" data-src="images/06-yuna-edge-hoodie-back.webp" data-pos="50% 40%" data-alt="Yuna wears the washed black Edge Hoodie with a plain back and the hood down."><img src="images/06-yuna-edge-hoodie-back.webp" alt="">Back</button>
+  </div>
+</section>
+
+<div class="body">
+  <main class="main">
+    <section class="remote" id="products" data-remote="catalog" data-ds="v1" style="--c:#10b981">
+      <h2 class="vh">Products</h2>
+      <div class="filters">
+        <button aria-pressed="true" data-cat="">All</button><button aria-pressed="false" data-cat="Apparel">Apparel</button><button aria-pressed="false" data-cat="Desk Hardware">Desk Hardware</button><button aria-pressed="false" data-cat="Accessories">Accessories</button>
+        <label class="pill"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search products" aria-label="Search products"></label>
+        <select class="sort" id="sort" aria-label="Sort products"><option value="">Sort: Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select>
+      </div>
+      <div class="grid" id="grid">
+        <article class="card" data-cat="Apparel"><img src="images/07-edge-hoodie.webp" alt="Washed black hoodie with a NEVER LOCALHOST chest print and a kangaroo pocket."><span class="sku">ZS-APP-001</span><div><h3>Edge Hoodie</h3><b>$88</b><span>Apparel</span><span class=hot>Edge Exclusive</span></div></article>
+        <article class="card" data-cat="Desk Hardware"><img src="images/08-mechanical-keyboard.webp" alt="Compact graphite keyboard with ivory keys, red accents and NEVER LOCALHOST on the spacebar."><span class="sku">ZS-DSK-014</span><div><h3>Sub-ms Mechanical Keyboard</h3><b>$189</b><span>Desk Hardware</span><span>New Drop</span></div></article>
+        <article class="card" data-cat="Apparel"><img src="images/09-federation-field-jacket.webp" alt="Silver field jacket with red piping, four pockets and a PUBLIC ACCESS patch."><span class="sku">ZS-APP-007</span><div><h3>Federation Field Jacket</h3><b>$145</b><span>Apparel</span><span>Limited</span></div></article>
+        <article class="card" data-cat="Accessories"><img src="images/10-byoc-travel-pack.webp" alt="Black ripstop backpack with red zipper pulls and ALWAYS ON EDGE on the front pocket."><span class="sku">ZS-ACC-021</span><div><h3>BYOC Travel Pack</h3><b>$124</b><span>Accessories</span><span>In Stock</span></div></article>
+        <article class="card" data-cat="Accessories"><img src="images/11-snapshot-mug.webp" alt="Slate ceramic mug with HOT RELOAD in ivory above a red underline."><span class="sku">ZS-ACC-003</span><div><h3>Snapshot Ceramic Mug</h3><b>$24</b><span>Accessories</span><span>Best Seller</span></div></article>
+        <article class="card" data-cat="Apparel"><img src="images/12-rolldown-studio-cap.webp" alt="Faded red six-panel cap with I &lt;3 BYOC embroidered in ivory."><span class="sku">ZS-APP-012</span><div><h3>Rolldown Studio Cap</h3><b>$36</b><span>Apparel</span><span class=low>Low Stock</span></div></article>
+      </div>
+      <div class="none" id="none" hidden>No products match. <button id="reset">Reset Filters</button></div>
+    </section>
+    <section class="remote recs" data-remote="product" data-ds="v1" style="--c:#3b82f6">
+      <h2>Frequently Federated Together</h2>
+      <div class="grid">
+        <article class="card" data-cat="Desk Hardware"><img src="images/08-mechanical-keyboard.webp" alt="Compact graphite keyboard with ivory keys, red accents and NEVER LOCALHOST on the spacebar."><span class="sku">ZS-DSK-014</span><div><h3>Sub-ms Mechanical Keyboard</h3><b>$189</b><span>Desk Hardware</span><span>New Drop</span></div></article>
+        <article class="card" data-cat="Accessories"><img src="images/04-ren-travel-pack.webp" alt="Ren carries a black ALWAYS ON EDGE pack with red zipper pulls on the stadium steps."><span class="sku">ZS-ACC-021</span><div><h3>BYOC Travel Pack</h3><b>$124</b><span>Accessories</span><span>In Stock</span></div></article>
+        <article class="card" data-cat="Accessories"><img src="images/11-snapshot-mug.webp" alt="Slate ceramic mug with HOT RELOAD in ivory above a red underline."><span class="sku">ZS-ACC-003</span><div><h3>Snapshot Ceramic Mug</h3><b>$24</b><span>Accessories</span><span>Best Seller</span></div></article>
+        <article class="card" data-cat="Apparel"><img src="images/03-anya-studio-cap.webp" alt="Anya wears a faded red I &lt;3 BYOC cap above a basketball court."><span class="sku">ZS-APP-012</span><div><h3>Rolldown Studio Cap</h3><b>$36</b><span>Apparel</span><span class=low>Low Stock</span></div></article>
+      </div>
+    </section>
+  </main>
+  <aside class="rail">
+    <section class="remote panel" id="cart" data-remote="checkout" data-ds="v1" style="--c:#f59e0b">
+      <div class="head"><h2>Your Cart</h2><span data-items>3 items</span></div>
+      <div class="line" data-price="88"><img src="images/07-edge-hoodie.webp" alt=""><div><b>Edge Hoodie</b><small>Size M, Obsidian</small><div class="step"><button aria-label="Remove one Edge Hoodie">−</button><output>2</output><button aria-label="Add one Edge Hoodie">+</button></div></div><b data-line>$176.00</b></div>
+      <div class="line" data-price="24"><img src="images/11-snapshot-mug.webp" alt=""><div><b>Snapshot Ceramic Mug</b><small>12 oz, Slate</small><div class="step"><button aria-label="Remove one Snapshot Ceramic Mug">−</button><output>1</output><button aria-label="Add one Snapshot Ceramic Mug">+</button></div></div><b data-line>$24.00</b></div>
+      <div class="row promo"><code>ZEPHYR20</code><span class="good">20% off applied</span></div>
+      <div class="sum"><div class="row"><span>Subtotal</span><span id="sub">$200.00</span></div><div class="row"><span>Promo ZEPHYR20</span><span class="good" id="off">-$40.00</span></div><div class="row"><span>Shipping</span><span>Free</span></div><div class="row total"><b>Total</b><b id="total">$160.00</b></div></div>
+      <button class="btn main">Proceed to Checkout</button>
+      <div class="sync">Cart state syncs across remotes</div>
+    </section>
+    <section class="remote panel" id="account" data-remote="account" data-ds="v1" style="--c:#ec4899">
+      <div class="who"><i>AP</i><div><b>Ada Park</b><br><small>Developer account</small></div></div>
+      <h2>Release channels</h2>
+      <div class="chan" style="--c:#10b981"><code>catalog</code><span>Production v2.4.0</span></div>
+      <div class="chan" style="--c:#3b82f6"><code>product</code><span class="canary">Canary v2.5.0-rc.1</span></div>
+      <div class="chan" style="--c:#f59e0b"><code>checkout</code><span>Production v2.4.0</span></div>
+      <div class="chan" style="--c:#ec4899"><code>account</code><span class="prev">Preview pr-142</span></div>
+      <p>Channels switch at runtime. The host is not rebuilt.</p>
+      <button class="btn">Open Account</button>
+    </section>
+  </aside>
+</div>
+
+<section class="remote campaign" data-remote="catalog" data-ds="v1" style="--c:#10b981">
+  <img src="images/05-never-localhost-campaign.webp" alt="Marek, Yuna, Anya and Ren sit on sunlit stadium steps in the NEVER LOCALHOST collection.">
+  <div><figure><img src="images/02-marek-field-jacket.webp" alt="Marek wears a silver field jacket with red piping and a PUBLIC ACCESS patch."></figure>
+  <h2 class="display">Push to prod.<br>Pull up at six.</h2>
+  <p>The court is cracked. The lights still work. Meet us there after the last deploy.</p></div>
+</section>
+
+<footer class="remote flush" data-remote="host" data-ds="v1" style="--c:#8b5cf6">
+  <div class="cols"><div><a class="logo" href="#top"><span><svg width="20" height="20" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="z2" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><path fill="url(#z2)" fill-rule="evenodd" d="M34.737587500000004 21.7328375 C34.737587500000004 28.680849999999996 29.034774999999996 34.3134 21.9998625 34.3134 C19.31875 34.3134 16.8311 33.49527499999999 14.7789125 32.098 C14.7789125 32.098 11.049335000000001 35.7814875 11.049335000000001 35.7814875 C18.0885375 41.147012499999995 28.235762499999996 40.642250000000004 34.690149999999996 34.267475000000005 C39.532624999999996 29.484812500000004 41.029725000000006 22.649 39.181175 16.597075 C38.88335000000001 15.6223375 39.2423625 14.541037500000002 40.135149999999996 14.0320125 C41.19018749999999 13.43032625 42.5491 13.862750000000002 42.925850000000004 15.007162500000002 C43.6231125 17.1248 44 19.3853 44 21.7327 C44 27.731825000000004 41.538612500000006 33.163075 37.5588125 37.0951625 C37.5277375 37.125825 37.496525000000005 37.1564875 37.465175 37.1870125 C33.491150000000005 41.0669875 28.0281375 43.4625125 21.998625 43.4625125 C19.361375 43.4625125 16.832475 43.004225 14.489199999999999 42.1639625 C14.12455 42.017525 13.7586625 41.8752125 13.39162 41.7368875 C13.328204999999999 41.7129625 13.264735000000002 41.689175000000006 13.201265000000001 41.665525 C11.171875 40.909275 9.10624 40.2758125 7.016185 39.7648625 C5.982239999999999 39.5121375 4.9422725 39.289387500000004 3.89778125 39.09675 C2.9267974999999997 38.917725 2.52874875 37.72738749999999 3.2272075 37.037549999999996 C3.2272075 37.037549999999996 11.503964999999999 28.8629 11.503964999999999 28.8629 C10.090024999999999 26.836425 9.262165 24.380125 9.262165 21.7328375 C9.262165 14.784962499999999 14.965087499999997 9.152495 21.9998625 9.152495 C24.68015 9.152495 27.167112499999998 9.970125000000001 29.219025 11.36661625 C29.219025 11.36661625 32.9478875 7.68376125 32.9478875 7.68376125 C25.9087125 2.31836 15.7614875 2.8230399999999998 9.307045 9.1977875 C4.4641575 13.9808625 2.9673050000000005 20.8173625 4.816542500000001 26.869699999999998 C5.114065000000001 27.843475 4.755355 28.9238125 3.863475 29.432425000000002 C2.80927625 30.033575000000003 1.4516149999999999 29.601550000000003 1.07503 28.4582375 C0.377201 26.3396375 0 24.078312500000003 0 21.7298125 C0 15.724225000000002 2.466805 10.287585 6.454305000000001 6.35441125 C10.434985000000001 2.42803 15.931162500000001 0 22.001375000000003 0 C24.638625 0 27.167524999999998 0.4582655000000001 29.5108 1.298565125 C29.87545 1.44494625 30.2413375 1.5873137499999999 30.608325 1.7256387499999999 C30.67185 1.7495362499999998 30.735237500000004 1.77332375 30.798762500000002 1.7969737500000003 C32.828125 2.55321 34.89378750000001 3.1867687499999997 36.983787500000005 3.69763625 C38.017787500000004 3.950375 39.0577 4.17307 40.102149999999995 4.36574875 C41.073175 4.5448699999999995 41.4712375 5.7352075 40.772875 6.42503125 C40.772875 6.42503125 32.494550000000004 14.601125 32.494550000000004 14.601125 C33.909150000000004 16.6280125 34.737587500000004 19.0848625 34.737587500000004 21.7328375 Z M21.7713375 30.30995 C26.56775 30.30995 30.4561125 26.469712499999996 30.4561125 21.732425 C30.4561125 20.253474999999998 30.077162500000004 18.8621125 29.4100125 17.647575 C29.4100125 17.647575 17.635475 29.276775 17.635475 29.276775 C18.865137500000003 29.935675 20.2739625 30.30995 21.7713375 30.30995 Z M21.7713375 13.15485875 C16.974925 13.15485875 13.086535000000001 16.9951375 13.086535000000001 21.732425 C13.086535000000001 23.329075 13.52824 24.823700000000002 14.297524999999998 26.1039625 C14.297524999999998 26.1039625 26.1974625 14.350874999999998 26.1974625 14.350874999999998 C24.901249999999997 13.59106375 23.387925 13.15485875 21.7713375 13.15485875 Z"/></svg></span>Zephyr Store</a><p>Developer merch and desk hardware. A Module Federation reference storefront on Zephyr Cloud.</p></div>
+  <div><h3>Shop</h3><a href="#products">Apparel</a><a href="#products">Desk Hardware</a><a href="#products">Accessories</a></div>
+  <div><h3>Support</h3><a href="#top">Shipping</a><a href="#top">Returns</a><a href="#top">Order status</a></div>
+  <div><h3>Federation</h3><a href="#top">Boundary inspector</a><a href="#account">Release channels</a><a href="#top">View source</a></div></div>
+  <div class="legal"><span>© 2026 Zephyr Store</span><span>Powered by Zephyr Cloud</span></div>
+</footer>
+</div>
+<dialog id="dlg" aria-labelledby="dt" data-ds="v1"><h2 id="dt">Remote configuration</h2><table><thead><tr><th>Remote</th><th>Bundler</th><th>Design system</th></tr></thead><tbody></tbody></table><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bundler={host:'Vite',catalog:'Rspack',product:'Rspack',checkout:'Webpack',account:'Vite+'};
+const setDS=m=>{$$('[data-remote]').forEach(e=>{const r=e.dataset.remote,v=m==='v2'||m==='split'&&(r==='product'||r==='account')?'v2':'v1';e.dataset.ds=v;
+  let t=$(':scope>.tag',e);if(!t){t=document.createElement('div');t.className='tag';e.append(t)}t.textContent=`${r} · ${bundler[r]} · ds@${v==='v2'?'2.0.0':'1.4.0'}`});
+  $$('.ds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===m))};
+const inspect=on=>{$('#page').toggleAttribute('data-inspect',on);$('#inspect').setAttribute('aria-pressed',on)};
+$$('.ds button').forEach(b=>b.onclick=()=>setDS(b.dataset.set));
+$('#inspect').onclick=()=>inspect(!$('#page').hasAttribute('data-inspect'));
+$('#find').onclick=()=>$('#q').focus();
+$('#config').onclick=()=>{$('#dlg tbody').innerHTML=Object.keys(bundler).map(r=>`<tr><td>${r}</td><td>${bundler[r]}</td><td>${$(`[data-remote=${r}]`).dataset.ds==='v2'?'2.0.0':'1.4.0'}</td></tr>`).join('');$('#dlg').showModal()};
+const cards=$$('#grid .card'),price=c=>+$('b',c).textContent.slice(1);
+$('#sort').onchange=e=>{const d=+e.target.value;(d?[...cards].sort((a,b)=>d*(price(a)-price(b))):cards).forEach(c=>$('#grid').append(c))};
+$('#compose').onclick=()=>{inspect(true);setDS('split')};
+$$('.views button').forEach(b=>b.onclick=()=>{$('#shot').src=b.dataset.src;$('#shot').alt=b.dataset.alt;$('#shot').style.objectPosition=b.dataset.pos;$$('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let cat='';const filter=()=>{const q=$('#q').value.trim().toLowerCase();let n=0;$$('#grid .card').forEach(c=>{c.hidden=!((!cat||c.dataset.cat===cat)&&c.textContent.toLowerCase().includes(q));n+=!c.hidden});$('#none').hidden=n>0};
+$$('.filters button').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+$('#q').oninput=filter;$('#reset').onclick=()=>{$('#q').value='';$('.filters button').click()};
+const usd=n=>'$'+n.toFixed(2);
+$$('.step button').forEach((b,i)=>b.onclick=()=>{const o=$('output',b.parentNode);o.value=Math.max(0,+o.value+(i%2?1:-1));let n=0,s=0;
+  $$('.line').forEach(l=>{const q=+$('output',l).value,t=q*l.dataset.price;n+=q;s+=t;$('[data-line]',l).textContent=usd(t)});
+  $('[data-count]').textContent=n;$('[data-items]').textContent=n+(n===1?' item':' items');$('#sub').textContent=usd(s);$('#off').textContent='-'+usd(s*.2);$('#total').textContent=usd(s*.8)});
+/* Review links: #v1, #split, #v2. Add +inspect to open the inspector. */
+const h=location.hash.slice(1).split('+');setDS(['v1','split','v2'].includes(h[0])?h[0]:'v1');inspect(h.includes('inspect'));
+</script>
+</body>
+</html>

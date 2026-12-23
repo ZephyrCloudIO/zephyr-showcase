@@ -1,0 +1,36 @@
+node_modules
+dist
+out
+.next
+
+# env vars
+.env*
+!.env.example
+.idea
+.DS_Store
+
+# ignore nx cache
+.nx
+*/.nx
+
+# ignore build output
+
+dist
+*/dist
+
+# Module Federation Enhanced generated types
+*/.__mf__temp
+*/**/.__mf__temp
+
+.parcel-cache
+*.tsbuildinfo
+tmp
+
+# Playwright test results
+scripts/test-results/
+scripts/playwright-report/
+test-results/
+playwright-report/
+
+# Local design review settings
+.impeccable/
