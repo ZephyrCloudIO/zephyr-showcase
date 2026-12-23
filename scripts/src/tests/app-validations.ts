@@ -43,6 +43,10 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
   "ssr-snapshot-assets": {
     uniqueText: ["Zephyr SSR Snapshot Assets"],
   },
+  // The Zephyr URL holds a module for a Node.js server and one page that says so.
+  "node-clear-cache": {
+    uniqueText: ["This deployment holds a module for a Node.js server"],
+  },
   "nx-ng": {
     uniqueText: ["Welcome", "Hello there"],
   },

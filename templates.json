@@ -297,6 +297,18 @@
     "path": "server/nitro-hono"
   },
   {
+    "name": "Live Releases in Node.js with clearCache",
+    "slug": "server/node-clear-cache",
+    "description": "A Node.js server loads new Zephyr releases and rollbacks without a restart, and frees old code with module.clearCache()",
+    "framework": "node",
+    "bundler": "rolldown",
+    "features": [
+      "typescript"
+    ],
+    "complexity": "advanced",
+    "path": "server/node-clear-cache"
+  },
+  {
     "name": "SSR with a Zephyr HTML Shell",
     "slug": "server/ssr-html-shell",
     "description": "Server-render React on your own Node or Cloudflare server while Zephyr serves the HTML shell and every asset",
