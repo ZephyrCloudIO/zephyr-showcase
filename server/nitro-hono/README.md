@@ -40,7 +40,7 @@ Hono running on Nitro server entry. Based on the upstream Nitro `hono` example a
 
 ## Routes
 
-- `/` returns the starter page as HTML (`src/page.ts`).
+- `/` returns the starter page as HTML (`src/page.ts`). `src/starter-page/` renders it, and `public/` holds its CSS and logos.
 - `/hello` returns the text `Hello Zephyr from Hono and Nitro!`.
 
 ## Zephyr Cloud

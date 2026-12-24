@@ -8,17 +8,20 @@ import { green, red } from "./utils.js";
 const ROOT_PATH = join(__dirname, "../..");
 const SOURCE = "packages/starter-page";
 
-// These starters build the page from their own components. The script owns every file in
-// src/starter-page: the content, the CSS, the logos and, for React, the components.
-const COMPONENT_STARTERS: {
+// The script owns every file in src/starter-page: the content, the CSS, the logos and the
+// shared renderer. React starters get components. Servers with no framework get render-page.ts.
+const STARTERS: {
   directory: string;
   react?: boolean;
   /** Set this when the starter has no TypeScript source files. */
   javascript?: boolean;
   /** Set this when the page has no client state. The script then adds static-page.css. */
   staticPage?: boolean;
+  /** Set this when a server with no component framework renders the page as an HTML string. */
+  htmlString?: boolean;
   logos: string[];
-  /** Set this when the server code cannot import SVG files. The logos then go here. */
+  /** Set this when the server code cannot import SVG files. The logos then go here.
+      For an HTML string, the CSS also goes here. */
   publicDirectory?: string;
 }[] = [
   { directory: "bundlers/parcel-react/src/starter-page", react: true, logos: ["parcel.png", "react.svg"] },
@@ -38,17 +41,12 @@ const COMPONENT_STARTERS: {
   { directory: "frameworks/ember-vite/app/starter-page", javascript: true, logos: ["ember.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/solid-vite/src/starter-page", logos: ["solid.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/svelte-vite/src/starter-page", logos: ["svelte.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
+  { directory: "server/nitro-elysia/src/starter-page", htmlString: true, staticPage: true, logos: ["elysia.svg", "nitro.svg", "typescript.svg", "zephyr.svg"], publicDirectory: "server/nitro-elysia/public" },
+  { directory: "server/nitro-hello-world/src/starter-page", htmlString: true, staticPage: true, logos: ["nitro.svg", "typescript.svg", "zephyr.svg"], publicDirectory: "server/nitro-hello-world/public" },
+  { directory: "server/nitro-hono/src/starter-page", htmlString: true, staticPage: true, logos: ["hono.svg", "nitro.svg", "typescript.svg", "zephyr.svg"], publicDirectory: "server/nitro-hono/public" },
   { directory: "server/ssr-html-shell/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-html-shell/public" },
   { directory: "server/ssr-release-pinning/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-release-pinning/public" },
   { directory: "server/ssr-snapshot-assets/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-snapshot-assets/public" },
-];
-
-// These starters still insert the HTML string from zephyr-welcome.ts.
-const PAGE = "zephyr-welcome.ts";
-const HTML_STARTERS = [
-  "server/nitro-elysia/src",
-  "server/nitro-hello-world/src",
-  "server/nitro-hono/src",
 ];
 
 const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file));
@@ -59,24 +57,20 @@ const contentJavaScript = ts.transpileModule(read("content.ts").toString(), {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
 }).outputText;
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
-for (const { directory, react, javascript, staticPage, logos, publicDirectory } of COMPONENT_STARTERS) {
+for (const { directory, react, javascript, staticPage, htmlString, logos, publicDirectory } of STARTERS) {
   for (const logo of logos) copies.set(join(publicDirectory ?? join(directory, "logos"), logo), read(`logos/${logo}`));
+  for (const file of ["starter-page.css", ...(staticPage ? ["static-page.css"] : [])]) {
+    copies.set(join(htmlString && publicDirectory ? publicDirectory : directory, file), read(file));
+  }
   if (javascript) copies.set(join(directory, "content.js"), contentJavaScript);
-  const files = [
-    "starter-page.css",
-    ...(javascript ? [] : ["content.ts"]),
-    ...(staticPage ? ["static-page.css"] : []),
-    ...(react ? components : []),
-  ];
-  for (const file of files) copies.set(join(directory, file), read(file));
+  else copies.set(join(directory, "content.ts"), read("content.ts"));
+  const renderers = react ? components : htmlString ? ["render-page.ts"] : [];
+  for (const file of renderers) copies.set(join(directory, file), read(file));
   for (const entry of globSync("**/*", { cwd: join(ROOT_PATH, directory), withFileTypes: true })) {
     const file = join(entry.parentPath, entry.name).slice(ROOT_PATH.length + 1);
     if (entry.isFile() && !copies.has(file)) obsolete.push(file);
   }
 }
-
-const page = read(PAGE).toString();
-for (const directory of HTML_STARTERS) copies.set(join(directory, PAGE), page);
 
 const check = process.argv.includes("--check");
 let stale = 0;
