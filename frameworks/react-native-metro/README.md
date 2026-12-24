@@ -66,6 +66,8 @@ pnpm bundle:android   # Android only
 
 Each command builds the production bundles and deploys them to Zephyr Cloud. The remotes deploy before the host, because the host resolves its remotes during the build.
 
+The commands need a Zephyr Cloud sign-in. Without it, they stop with an error and deploy nothing.
+
 A native release build also bundles the host, so it deploys the host. Deploy the remotes for the same platform first:
 
 ```bash
