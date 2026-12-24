@@ -68,6 +68,18 @@
       "groupName": "pnpm",
       "matchPackageNames": ["pnpm"],
       "automerge": false
+    },
+    {
+      "description": "Keep the Metro example on React Native 0.88, because React Native 0.89 needs Metro 0.88. A stable @module-federation/metro release does not support Metro 0.88 yet, so the remotes cannot load. PR checks do not find this failure. Remove this rule when a stable release contains https://github.com/module-federation/core/pull/5420 and accepts Metro 0.88",
+      "matchFileNames": ["frameworks/react-native-metro/**"],
+      "matchPackageNames": ["react-native", "@react-native/**"],
+      "allowedVersions": "<0.89.0"
+    },
+    {
+      "description": "Keep the Metro example on Metro 0.87. A stable @module-federation/metro release does not support Metro 0.88 yet, so the remotes cannot load. PR checks do not find this failure. Remove this rule when a stable release contains https://github.com/module-federation/core/pull/5420 and accepts Metro 0.88",
+      "matchFileNames": ["frameworks/react-native-metro/**"],
+      "matchPackageNames": ["metro", "metro-*"],
+      "allowedVersions": "<0.88.0"
     }
   ]
 }
