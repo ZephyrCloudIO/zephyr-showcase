@@ -23,7 +23,7 @@ A documentation website built with Rspress, demonstrating static site generation
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm (recommended) or npm
 
 ## Getting Started

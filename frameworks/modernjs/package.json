@@ -13,7 +13,7 @@
     "upgrade": "modern upgrade"
   },
   "engines": {
-    "node": ">=16.18.1"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@modern-js/plugin-ssg": "^2.65.0",
@@ -26,7 +26,7 @@
     "@modern-js/app-tools": "^2.65.0",
     "@modern-js/tsconfig": "^2.65.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "rimraf": "^6.1.0",

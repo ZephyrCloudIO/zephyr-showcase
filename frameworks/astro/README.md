@@ -14,7 +14,7 @@ An Astro site with a starter page and a Markdown blog.
 
 ## Quick start
 
-Use Node.js 24 and pnpm 12.
+Use Node.js 26 and pnpm 12.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/frameworks/astro my-app
