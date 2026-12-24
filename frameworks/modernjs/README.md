@@ -64,9 +64,10 @@ Modern.js uses file-based routing and conventions:
 
 ```
 ├── src/
-│   └── routes/          # File-based routing
-│       ├── layout.tsx   # Root layout
-│       └── page.tsx     # Home page
+│   ├── routes/          # File-based routing
+│   │   ├── layout.tsx   # Root layout
+│   │   └── page.tsx     # Home page
+│   └── starter-page/    # Components and styles of the home page
 ├── modern.config.ts     # Modern.js configuration
 └── biome.json          # Biome configuration
 ```

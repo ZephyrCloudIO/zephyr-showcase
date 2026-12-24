@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import { FOOTER_COLUMNS, LINKS } from './content';
 import { ExternalLink } from './ExternalLink';
 import { Brand } from './SiteHeader';
 
-const YEAR = new Date().getFullYear();
-
 export function SiteFooter({ slug }: { slug: string }) {
+  // Read the date during render. Cloudflare Workers return 1970 for a date in module scope.
+  const [year] = useState(() => new Date().getFullYear());
+
   return (
     <footer className="zw-footer">
       <div className="zw-footer-top">
@@ -24,7 +26,7 @@ export function SiteFooter({ slug }: { slug: string }) {
         ))}
       </div>
       <div className="zw-footer-end">
-        <span>© {YEAR} Zephyr Cloud, Inc.</span>
+        <span>© {year} Zephyr Cloud, Inc.</span>
         <code>{slug}</code>
         <ExternalLink href={LINKS.status} className="zw-badge">
           System status

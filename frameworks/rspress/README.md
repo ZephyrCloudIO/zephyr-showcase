@@ -65,7 +65,9 @@ Rspress uses a content-driven architecture:
 │   │   ├── _meta.json      # Section navigation
 │   │   └── index.md        # Guide content
 │   └── public/             # Static assets
-├── src/                    # Starter page component
+├── src/
+│   ├── Home.tsx            # Home page component
+│   └── starter-page/       # Components and styles of the home page
 ├── styles.css              # Dark navigation bar
 ├── rspress.config.ts       # Rspress configuration
 └── tsconfig.json          # TypeScript configuration

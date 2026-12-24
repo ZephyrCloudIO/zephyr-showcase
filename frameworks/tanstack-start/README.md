@@ -29,6 +29,7 @@ The dev server runs at <http://localhost:3000>.
 
 - `vite.config.ts` adds `withZephyrTanstackStart()` after the TanStack Start and React plugins.
 - `src/routes/` holds the file-based routes. `src/routes/__root.tsx` is the root layout.
+- `src/starter-page/` holds the components and styles of the home page.
 - `src/routes/demo/` shows server functions, API routes and three rendering modes. You can delete it with its links in `src/components/Header.tsx`.
 - `src/routeTree.gen.ts` is generated. Do not edit it.
 
