@@ -40,6 +40,5 @@ minimumReleaseAgeExclude:
   - "@babel/core@7.29.6"
 
 overrides:
-  # @modern-js/runtime-utils 2.70.8 pins 6.30.3. Remove when it accepts 6.30.6 or later.
-  # @modern-js/plugin-ssg and @rspress/runtime also use the patched 6.x release.
+  # @rspress/runtime 1 uses 6.x. Remove when frameworks/rspress moves to Rspress 2.
   "react-router-dom@>=6 <6.30.6": "6.30.6"

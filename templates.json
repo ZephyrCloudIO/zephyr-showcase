@@ -202,9 +202,7 @@
     "description": "React application with Modern.js framework and Rspack, deployed with Zephyr Cloud",
     "framework": "react",
     "bundler": "rspack",
-    "features": [
-      "ssr"
-    ],
+    "features": [],
     "complexity": "intermediate",
     "productionUrl": "https://production-modernjs-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app",
     "path": "frameworks/modernjs"
