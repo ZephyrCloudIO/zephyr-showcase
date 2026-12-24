@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 
 type Remote = { alias: string; entry: string; moduleName: string };
 const titles = {
@@ -183,6 +183,20 @@ test('checkout failure leaves the catalog and account available', async ({ page 
   await page.locator('#cart').getByRole('button', { name: 'Retry' }).click();
   await expect(page.locator('#cart .total')).toContainText('$160.00');
   await expect(page.locator('#products .card')).toHaveCount(2);
+});
+
+test('a remote that does not answer shows Retry after the limit', async ({ page }) => {
+  const stalled: Route[] = [];
+  await page.route(origins.router_account + '/remoteEntry.js*', route => void stalled.push(route));
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('#account')).toContainText('Loading account');
+  await expect(page.locator('#account')).toContainText('account remote is unavailable', {
+    timeout: 15000,
+  });
+  await expect(page.locator('#cart .total')).toContainText('$160.00');
+  await Promise.all(stalled.map(route => route.continue()));
+  await page.locator('#account').getByRole('button', { name: 'Retry' }).click();
+  await expect(page.locator('#account')).toContainText('Release channels');
 });
 
 for (const region of ['catalog', 'account', 'product']) {

@@ -317,6 +317,13 @@ test('inspector and catalog stay inside the viewport', async ({ page }) => {
   }
 });
 
+test('a remote that does not answer does not block the page', async ({ page }) => {
+  await page.route(host.builds.account.url + '/remoteEntry.js*', () => {});
+  await page.goto(host.url, { waitUntil: 'commit' });
+  await expect(page.locator('#account')).toContainText('account remote is unavailable');
+  await expect(page.locator('#products .card')).toHaveCount(6);
+});
+
 for (const key of names) {
   test(`isolates a failed ${key} entry`, async ({ page }) => {
     await page.route(host.builds[key].url + '/remoteEntry.js*', route => route.abort());

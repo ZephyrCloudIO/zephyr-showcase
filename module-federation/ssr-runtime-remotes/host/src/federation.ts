@@ -35,6 +35,7 @@ export type Modules = {
 
 /** Name of this host's federation runtime, on the server and in the browser. */
 const HOST_NAME = 'ssr_runtime_remotes_host';
+const LOAD_TIMEOUT_MS = 10_000;
 
 /**
  * The host's React, shared as a singleton: remote components render with this
@@ -80,6 +81,22 @@ export async function loadContainer<K extends RemoteName>(
     return result.value;
   });
   return Object.fromEntries(exports) as Modules[K];
+}
+
+/** Rejects if a remote does not answer in time. A stalled connection reports no error. */
+export async function withTimeout<T>(load: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error(`Timed out after ${LOAD_TIMEOUT_MS}ms`)),
+      LOAD_TIMEOUT_MS
+    );
+  });
+  try {
+    return await Promise.race([load, deadline]);
+  } finally {
+    clearTimeout(timer!);
+  }
 }
 
 export function describeConfig(info: RenderInfo, browserDemo: boolean) {

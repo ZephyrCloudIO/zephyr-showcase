@@ -10,13 +10,12 @@ import { randomInt } from 'node:crypto';
 import host from './zephyr-deployment.json';
 import { fixedNames, fixedOrigins, type FixedName } from '../../shared/remotes';
 import { cohortFor, rolloutPercent, type Cohort } from '../src/rollout';
-import { createStoreRuntime, loadContainer, type Modules } from '../src/federation';
+import { createStoreRuntime, loadContainer, withTimeout, type Modules } from '../src/federation';
 import { StaleCache } from './stale-cache';
 import { resolveSelector } from './zephyr-resolver';
 
 const { product: stable, candidate } = host.builds;
 const RESOLVE_TTL_MS = 15_000;
-const LOAD_TIMEOUT_MS = 10_000;
 const MAX_LOADED_BUILDS = 4;
 
 const {
@@ -172,20 +171,5 @@ function assertAllowedOrigin(origin: string) {
     !allowed.some(host => hostname === host || hostname.endsWith(`.${host}`))
   ) {
     throw new Error(`Refusing to load remote code from ${origin}: not in ALLOWED_REMOTE_HOSTS`);
-  }
-}
-
-async function withTimeout<T>(load: Promise<T>): Promise<T> {
-  let timer: NodeJS.Timeout;
-  const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error(`Timed out after ${LOAD_TIMEOUT_MS}ms`)),
-      LOAD_TIMEOUT_MS
-    );
-  });
-  try {
-    return await Promise.race([load, deadline]);
-  } finally {
-    clearTimeout(timer!);
   }
 }

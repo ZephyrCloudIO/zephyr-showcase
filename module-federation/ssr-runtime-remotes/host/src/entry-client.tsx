@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { fixedOrigins, names, type RemoteName } from '../../shared/remotes';
 import { App } from './App';
-import { createStoreRuntime, loadContainer, type Modules } from './federation';
+import { createStoreRuntime, loadContainer, withTimeout, type Modules } from './federation';
 import { RENDER_INFO_ID, type RenderInfo } from './render-info';
 import { cohortFor, rolloutPercent } from './rollout';
 import '../../shared/store.css';
@@ -42,7 +42,7 @@ async function start() {
       const origin = key === 'product' ? info.remoteOrigin : info.origins[key];
       if (!origin || info.unavailable.includes(key)) return [key, undefined];
       try {
-        return [key, await loadContainer(runtime, key, origin)];
+        return [key, await withTimeout(loadContainer(runtime, key, origin))];
       } catch (error) {
         console.warn(`Cannot load ${key}:`, error);
         return [key, undefined];

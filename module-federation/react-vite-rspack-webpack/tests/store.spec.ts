@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type Route } from '@playwright/test';
 import { remotes } from '../host/src/federation';
 
 test.beforeAll(async ({ request }) => {
@@ -106,6 +106,21 @@ test('checkout failure leaves the catalog and account available', async ({ page 
   await page.getByRole('button', { name: 'Accessories' }).click();
   await expect(page.locator('#products .card')).toHaveCount(2);
   await expect(page.locator('#account')).toContainText('Release channels');
+});
+
+test('a remote that does not answer shows a message, and a late answer replaces it', async ({
+  page,
+}) => {
+  const stalled: Route[] = [];
+  await page.route(remotes.vite_webpack.entry + '*', route => void stalled.push(route));
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('#cart')).toContainText('Loading checkout');
+  await expect(page.locator('#cart')).toContainText('checkout remote is unavailable', {
+    timeout: 15000,
+  });
+  await expect(page.locator('#products .card')).toHaveCount(6);
+  await Promise.all(stalled.map(route => route.continue()));
+  await expect(page.locator('#cart .total')).toContainText('$160.00');
 });
 
 test('design system failure keeps the built-in cards and checkout usable', async ({ page }) => {

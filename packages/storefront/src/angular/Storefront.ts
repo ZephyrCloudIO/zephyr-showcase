@@ -15,6 +15,7 @@ import { Store } from './store.js';
 import { RemoteComponent } from './remote.component.js';
 
 import { STOREFRONT } from './options.js';
+import { withLimit } from '../limit.js';
 
 const exposes = {
   catalog: ['Hero', 'Catalog', 'Campaign'],
@@ -65,7 +66,7 @@ export class Storefront {
   readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('productDialog');
 
   constructor() {
-    Promise.all([this.options.load.v1(), this.options.load.v2()])
+    withLimit(Promise.all([this.options.load.v1(), this.options.load.v2()]))
       .then(([v1, v2]) => {
         this.record('design', v1.entry);
         this.kits.set({ v1: v1.kit, v2: v2.kit });

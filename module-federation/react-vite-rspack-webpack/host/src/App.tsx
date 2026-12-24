@@ -6,6 +6,7 @@ import type { Kit, Product, Region, Version } from '../../shared/contracts';
 import { products, campaign } from '../../shared/products';
 import logo from '../../shared/zephyr.svg';
 import { mfConfig } from './federation';
+import { withLimit } from './limit';
 import { Remote, Tag } from './Remote';
 
 const Hero = lazy(() => import('vite_rspack/Hero'));
@@ -42,7 +43,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('vite_design/v1'), import('vite_design/v2')])
+    withLimit(Promise.all([import('vite_design/v1'), import('vite_design/v2')]))
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);
