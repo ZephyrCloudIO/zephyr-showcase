@@ -14,7 +14,7 @@ export default defineConfig({
     ssr: 'server/fastify.ts',
     outDir: 'dist-server',
     target: 'node22',
-    rollupOptions: {
+    rolldownOptions: {
       output: { entryFileNames: 'server.mjs' },
     },
   },
