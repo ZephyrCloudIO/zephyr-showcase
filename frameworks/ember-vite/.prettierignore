@@ -12,5 +12,5 @@
 ember-cli-update.json
 *.html
 
-# generated copy, checked by `pnpm -C scripts sync-starter-page --check`
-/app/zephyr-welcome.js
+# generated copies, checked by `pnpm -C scripts sync-starter-page --check`
+/app/starter-page/

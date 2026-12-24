@@ -3,3 +3,6 @@
 
 # compiled output
 /dist/
+
+# generated copies, checked by `pnpm -C scripts sync-starter-page --check`
+/app/starter-page/
