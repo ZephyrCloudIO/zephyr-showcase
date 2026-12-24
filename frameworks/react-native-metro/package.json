@@ -1,34 +1,25 @@
 {
   "name": "zephyr-metro-example",
+  "private": true,
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "prepare": "pnpm build",
-    "build": "turbo build",
-    "dev:example": "turbo dev --filter=example-host --filter=MFTextEditor --filter=MFNotesList --ui=tui",
-    "build:ios": "turbo build:ios --filter=MFTextEditor --filter=MFNotesList",
-    "build:ios:zephyr": "turbo build:ios:zephyr --filter=MFTextEditor --filter=MFNotesList",
-    "ios:release:zephyr": "turbo ios:release:zephyr --filter=example-host",
-    "ios:release": "turbo ios:release --filter=example-host",
-    "serve:ios": "turbo serve:ios --filter=MFTextEditor --filter=MFNotesList --ui=tui",
-    "release:ios": "cd apps/example-host && pnpm ios:release",
-    "ios": "cd apps/example-host && pnpm ios",
-    "release:ios:zephyr": "cd apps/example-host && pnpm ios:release:zephyr",
-    "pods": "pnpm --filter example-host run pods",
-    "lint": "biome check --write",
-    "lint:ci": "biome check",
-    "typecheck": "pnpm -r --no-bail typecheck",
-    "clean:ios": "rm -rf apps/example-host/.rnef/cache/*"
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm bundle:ios && pnpm bundle:android",
+    "bundle:ios": "pnpm --filter MFTextEditor bundle:ios && pnpm --filter MFNotesList bundle:ios && pnpm --filter example-host bundle:ios",
+    "bundle:android": "pnpm --filter MFTextEditor bundle:android && pnpm --filter MFNotesList bundle:android && pnpm --filter example-host bundle:android",
+    "ios": "pnpm --filter example-host ios",
+    "android": "pnpm --filter example-host android",
+    "ios:release": "pnpm --filter example-host ios:release",
+    "android:release": "pnpm --filter example-host android:release",
+    "pods": "pnpm --filter example-host pods",
+    "adbreverse": "pnpm -r adbreverse",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
-    "turbo": "^2.11.17"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion": ">=1.1.13",
-      "js-yaml": ">=4.1.1",
-      "fast-xml-parser": "5.12.1"
-    }
+    "@biomejs/biome": "^2.6.12"
   }
 }

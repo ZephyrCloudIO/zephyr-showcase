@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  type Note,
-  type NoteChangeEvent,
   addNoteChangeListener,
   createNote,
   deleteNote,
+  type Note,
+  type NoteChangeEvent,
   updateNote,
 } from './NoteStorageManager';
 

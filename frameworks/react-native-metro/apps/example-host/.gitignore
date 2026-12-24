@@ -76,5 +76,5 @@ yarn-error.log
 # build artifacts
 dist/
 
-# RNEF
-.rnef
+# Rock
+.rock

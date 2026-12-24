@@ -7,19 +7,10 @@
 
 import React, { Suspense, useRef, useState } from 'react';
 
-import {
-  Dimensions,
-  Platform,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-  useColorScheme,
-} from 'react-native';
+import { Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { FloatingAction } from 'react-native-floating-action';
 
 import type { RichEditor } from 'react-native-pell-rich-editor';
-// import {Note, useNotes} from '@database';
 import AddIcon from './components/AddIcon';
 import { useNotes } from './database/useNotes.ts';
 
@@ -31,9 +22,9 @@ const actions = [
   },
 ];
 
-// @ts-ignore
+// @ts-expect-error
 const TextEditor = React.lazy(() => import('MFTextEditor/text-editor'));
-// @ts-ignore
+// @ts-expect-error
 const NotesList = React.lazy(() => import('MFNotesList/notes-list'));
 
 // Card component with medium border radius, 16px padding, and shadows
@@ -41,19 +32,10 @@ const Card = ({ children }: { children: React.ReactNode }) => {
   return <View style={styles.card}>{children}</View>;
 };
 
-const _BORDER_WIDTH = 8;
-
 function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
   const { createNote, notes, updateNote } = useNotes();
 
-  const backgroundStyle = {
-    backgroundColor: '#F3F3F3',
-  };
   const richtext = useRef<RichEditor | null>(null);
-
-  const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
   const [selectedNote, setSelectedNote] = useState<any | null>(null);
 
@@ -74,24 +56,8 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <View
-      style={[
-        backgroundStyle,
-        {
-          width: screenWidth,
-          height: screenHeight,
-          paddingTop:
-            Platform.OS === 'ios' ? 60 : StatusBar.currentHeight || 20,
-          paddingLeft: 0,
-          paddingBottom: 0,
-          paddingRight: 0,
-        },
-      ]}
-    >
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
+    <View style={styles.screen}>
+      <StatusBar barStyle="dark-content" />
       <View
         style={{
           flex: 1,
@@ -124,33 +90,30 @@ function App(): React.JSX.Element {
           </Suspense>
         </Card>
       </View>
-      <FloatingAction
-        position="right"
-        listenKeyboard
-        overrideWithAction
-        actions={actions}
-        onPressItem={handleAddNote}
-      />
+      <View style={styles.actions} pointerEvents="box-none">
+        <FloatingAction
+          position="right"
+          listenKeyboard
+          overrideWithAction
+          actions={actions}
+          onPressItem={handleAddNote}
+        />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
+  screen: {
+    flex: 1,
+    backgroundColor: '#F3F3F3',
+    paddingTop: Platform.OS === 'ios' ? 60 : StatusBar.currentHeight,
+    paddingBottom: 16,
   },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
+  // On Android, the elevation keeps the button above the cards.
+  actions: {
+    ...StyleSheet.absoluteFill,
+    elevation: 6,
   },
   card: {
     backgroundColor: '#ffffff',
@@ -167,10 +130,6 @@ const styles = StyleSheet.create({
     height: '50%', // 50% of screen height
     flex: 1,
     justifyContent: 'center',
-  },
-  cardText: {
-    fontSize: 16,
-    textAlign: 'center',
   },
 });
 

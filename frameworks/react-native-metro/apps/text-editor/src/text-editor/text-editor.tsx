@@ -9,9 +9,9 @@ import {
   View,
 } from 'react-native';
 import {
+  actions,
   RichEditor,
   RichToolbar,
-  actions,
 } from 'react-native-pell-rich-editor';
 
 export type TextEditorProps = {

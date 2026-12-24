@@ -1,5 +1,4 @@
 packages:
-  - packages/*
   - apps/*
 
 # Fails if trusted package stops being trusted
@@ -13,16 +12,38 @@ blockExoticSubdeps: true
 
 autoInstallPeers: false
 
-onlyBuiltDependencies:
-  - "@biomejs/biome"
-  - core-js
+allowBuilds:
+  "@biomejs/biome": true
 
 publicHoistPattern:
   - "@babel/runtime"
   - "@react-native/gradle-plugin"
   - "@react-native/codegen"
+  - hermes-compiler
 
 updateNotifier: false
 minimumReleaseAgeExclude:
   # Renovate security update: @babel/core@7.29.6
   - "@babel/core@7.29.6"
+
+# React Native 0.88 uses Metro 0.87. The code of @module-federation/metro 2.9.7 works with it,
+# but its peer range accepts only Metro 0.82. Upstream widened the range in
+# https://github.com/module-federation/core/pull/5335.
+# Remove this block when you update to a release that contains that change.
+peerDependencyRules:
+  allowedVersions:
+    "@module-federation/metro@2.9.7>metro": 0.87.4
+    "@module-federation/metro@2.9.7>metro-config": 0.87.4
+    "@module-federation/metro@2.9.7>metro-file-map": 0.87.4
+    "@module-federation/metro@2.9.7>metro-resolver": 0.87.4
+    "@module-federation/metro@2.9.7>metro-source-map": 0.87.4
+
+overrides:
+  # Security fix for the version that Rock uses.
+  "fast-xml-parser@<5.12.1": 5.12.1
+  # Rock 0.15 depends on Metro 0.85. The dev server must use the Metro version of React Native.
+  # Remove these lines when @rock-js/plugin-metro depends on Metro 0.87.
+  "@rock-js/plugin-metro>metro": 0.87.4
+  "@rock-js/plugin-metro>metro-config": 0.87.4
+  "@rock-js/plugin-metro>metro-core": 0.87.4
+  "@rock-js/plugin-metro>metro-resolver": 0.87.4
