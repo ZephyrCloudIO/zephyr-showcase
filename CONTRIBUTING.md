@@ -111,7 +111,7 @@ Starters do not have this field, because a new user gets the newest pnpm. `check
   Update the root file also.
 - Put pnpm settings in `pnpm-workspace.yaml`. pnpm ignores the `pnpm` field in `package.json`.
 - A starter with `pnpm-workspace.yaml` is its own workspace. When you run pnpm in that folder, pnpm installs the starter alone and writes a `pnpm-lock.yaml`.
-  Git ignores that lockfile. To use the root install, run `pnpm --filter ./bundlers/react-vite <script>` at the root.
+  Git ignores that lockfile. To use the root install, run `pnpm --filter ./bundlers/parcel-react <script>` at the root.
 
 Renovate groups updates by stack in `renovate.json`. When you change a range manually, change it in all examples on that major version.
 Then run `pnpm install` at the root and in each changed example that has its own `pnpm-lock.yaml`.
