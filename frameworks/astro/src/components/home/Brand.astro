@@ -1,0 +1,10 @@
+---
+import { LINKS } from '../../starter-page/content';
+import ZephyrLogo from '../../starter-page/logos/zephyr.svg';
+import ExternalLink from './ExternalLink.astro';
+---
+
+<ExternalLink href={LINKS.site} class="zw-brand">
+	<ZephyrLogo class="zw-mark" aria-hidden="true" />
+	Zephyr Cloud
+</ExternalLink>

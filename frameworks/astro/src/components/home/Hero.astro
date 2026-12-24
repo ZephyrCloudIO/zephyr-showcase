@@ -1,0 +1,47 @@
+---
+import { degitCommand, LINKS } from '../../starter-page/content';
+import AstroLogo from '../../starter-page/logos/astro.svg';
+import TypeScriptLogo from '../../starter-page/logos/typescript.svg';
+import ZephyrLogo from '../../starter-page/logos/zephyr.svg';
+import CopyButton from './CopyButton.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const command = degitCommand(slug);
+---
+
+<section class="zw-hero">
+	<div class="zw-lockup">
+		<ExternalLink href="https://astro.build">
+			<span class="zw-logo"><AstroLogo aria-hidden="true" /></span>
+			<span class="zw-sr">Astro</span>
+		</ExternalLink>
+		<i aria-hidden="true">+</i>
+		<ExternalLink href={LINKS.site}>
+			<span class="zw-logo"><ZephyrLogo aria-hidden="true" /></span>
+			<span class="zw-sr">Zephyr Cloud</span>
+		</ExternalLink>
+	</div>
+	<p class="zw-slug"><code>{slug}</code> · Standalone starter</p>
+	<h1>Ship Astro to the Edge in Seconds</h1>
+	<p class="zw-tagline">
+		Add one plugin. Every build becomes an immutable, versioned edge deployment with instant
+		rollback. You keep your Astro config and your pipeline.
+	</p>
+	<ul class="zw-pills">
+		<li><span class="zw-logo"><AstroLogo aria-hidden="true" /></span>Astro</li>
+		<li><span class="zw-logo"><TypeScriptLogo aria-hidden="true" /></span>TypeScript</li>
+		<li><span class="zw-logo"><ZephyrLogo aria-hidden="true" /></span>Zephyr Cloud</li>
+	</ul>
+	<div class="zw-cli">
+		<code><b>$</b> {command}</code>
+		<CopyButton value={command} />
+	</div>
+	<p class="zw-hint">
+		Then run <code>pnpm install && pnpm build</code> and open the live Zephyr URL from your terminal.
+	</p>
+</section>

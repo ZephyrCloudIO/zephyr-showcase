@@ -1,0 +1,35 @@
+---
+import { FOOTER_COLUMNS, LINKS } from '../../starter-page/content';
+import Brand from './Brand.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<footer class="zw-footer">
+	<div class="zw-footer-top">
+		<div>
+			<Brand />
+			<p>The fastest way from a build to the edge. It works with the bundler you use today.</p>
+		</div>
+		{
+			FOOTER_COLUMNS.map(({ title, links }) => (
+				<div>
+					<h2>{title}</h2>
+					{links.map(({ label, href }) => (
+						<ExternalLink href={href}>{label}</ExternalLink>
+					))}
+				</div>
+			))
+		}
+	</div>
+	<div class="zw-footer-end">
+		<span>© {new Date().getFullYear()} Zephyr Cloud, Inc.</span>
+		<code>{slug}</code>
+		<ExternalLink href={LINKS.status} class="zw-badge">System status</ExternalLink>
+	</div>
+</footer>
