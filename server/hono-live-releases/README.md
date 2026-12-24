@@ -40,7 +40,7 @@ On Node.js 24 or later without `clearCache()`, `pnpm dev` prints a warning. Rele
 To use a nightly for one command, run:
 
 ```bash
-pnpm --config.use-node-version=nightly/28.0.0-nightly202612231083142e48 dev
+pnpm dlx node@runtime:28.0.0-nightly202612231083142e48 --run dev
 ```
 
 ## What's Inside

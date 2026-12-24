@@ -28,7 +28,7 @@ complexity: advanced
 npx degit ZephyrCloudIO/zephyr-showcase/server/node-clear-cache my-app
 cd my-app
 pnpm install
-pnpm --config.use-node-version=nightly/28.0.0-nightly202612231083142e48 dev
+pnpm dlx node@runtime:28.0.0-nightly202612231083142e48 --run dev
 ```
 
 pnpm downloads that nightly and uses it only for this command. Your installed Node.js does not change.
@@ -38,7 +38,7 @@ By default, the server downloads and runs the release that we deployed for this 
 
 ### Node.js versions without clearCache
 
-`pnpm dev` also works on Node.js 24 or later without the nightly option. The server prints a warning at startup. New releases and rollbacks load in the same way, but every old release stays in memory until you restart the server.
+`pnpm dev` also works on Node.js 24 or later without the nightly. The server prints a warning at startup. New releases and rollbacks load in the same way, but every old release stays in memory until you restart the server.
 
 ## What's Inside
 
