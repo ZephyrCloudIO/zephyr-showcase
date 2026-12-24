@@ -31,6 +31,7 @@ const COMPONENT_STARTERS: {
     logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
   },
   { directory: "frameworks/solid-vite/src/starter-page", logos: ["solid.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
+  { directory: "frameworks/svelte-vite/src/starter-page", logos: ["svelte.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
   { directory: "server/ssr-html-shell/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-html-shell/public" },
   { directory: "server/ssr-release-pinning/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-release-pinning/public" },
   { directory: "server/ssr-snapshot-assets/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-snapshot-assets/public" },
@@ -40,7 +41,6 @@ const COMPONENT_STARTERS: {
 const PAGE = "zephyr-welcome.ts";
 const HTML_STARTERS = [
   "frameworks/astro/src",
-  "frameworks/svelte-vite/src",
   "server/nitro-elysia/src",
   "server/nitro-hello-world/src",
   "server/nitro-hono/src",
