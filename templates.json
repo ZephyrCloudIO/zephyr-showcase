@@ -60,17 +60,17 @@
     "path": "bundlers/tsdown"
   },
   {
-    "name": "Angular + Rsbuild Module Federation",
-    "slug": "module-federation/angular-rsbuild",
-    "description": "Angular micro-frontends using Rsbuild Module Federation, deployed with Zephyr Cloud",
+    "name": "Angular + Rspack Module Federation",
+    "slug": "module-federation/angular-rspack",
+    "description": "Angular micro-frontends using Rspack Module Federation, deployed with Zephyr Cloud",
     "framework": "angular",
-    "bundler": "rsbuild",
+    "bundler": "rspack",
     "features": [
       "module-federation",
       "typescript"
     ],
     "complexity": "intermediate",
-    "path": "module-federation/angular-rsbuild"
+    "path": "module-federation/angular-rspack"
   },
   {
     "name": "Angular + Vite Module Federation",

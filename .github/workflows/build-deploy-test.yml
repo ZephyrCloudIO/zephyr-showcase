@@ -83,7 +83,7 @@ jobs:
             build-systems/nx-rspack-mf
             build-systems/turborepo-rspack-mf
             build-systems/vite-plus
-            module-federation/angular-rsbuild
+            module-federation/angular-rspack
             module-federation/angular-vite
             module-federation/react-rsbuild
             module-federation/react-vite-rspack-webpack
@@ -99,13 +99,6 @@ jobs:
               cd "$GITHUB_WORKSPACE"
             fi
           done
-
-      - name: Patch Angular Rspack compiler dependencies
-        run: |
-          find module-federation/angular-rsbuild/node_modules/.pnpm \
-            -path "*/@nx/angular-rspack-compiler/patch/patch-angular-build.js" \
-            -print \
-            -exec node {} \;
 
       - name: Clean zephyr cache before build
         run: |
