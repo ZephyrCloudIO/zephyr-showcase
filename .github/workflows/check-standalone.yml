@@ -42,6 +42,8 @@ jobs:
     env:
       EXAMPLE: ${{ matrix.example }}
       PNPM: ${{ matrix.pnpm }}
+      # Without this, pnpm switches to the `packageManager` version of the example.
+      pnpm_config_pm_on_fail: ignore
       APP: /tmp/my-app
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -56,6 +58,9 @@ jobs:
           mkdir "$APP"
           git archive "HEAD:$EXAMPLE" | tar -x -C "$APP"
           npm install --global "$PNPM"
+      - name: Show the pnpm version under test
+        working-directory: /tmp/my-app
+        run: test "$(pnpm --version)" = "$(npm list --global --json pnpm | jq -r .dependencies.pnpm.version)" && pnpm --version
       - name: Install
         id: install
         working-directory: /tmp/my-app

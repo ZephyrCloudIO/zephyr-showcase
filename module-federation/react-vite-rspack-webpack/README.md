@@ -23,7 +23,7 @@ This React 19 storefront uses Module Federation to load five remotes. Each remot
 
 ## Run the storefront
 
-Use Node.js 24 and pnpm 10. Run these commands in this directory. Sign in to Zephyr when prompted.
+Use Node.js 24 and pnpm 12. Run these commands in this directory. Sign in to Zephyr when prompted.
 The Rspack and Webpack development servers can upload builds to Zephyr.
 
 ```sh

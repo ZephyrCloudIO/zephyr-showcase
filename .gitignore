@@ -32,5 +32,11 @@ scripts/playwright-report/
 test-results/
 playwright-report/
 
+# A starter is its own pnpm workspace, but the root lockfile covers it in this repository.
+/bundlers/*/pnpm-lock.yaml
+/frameworks/*/pnpm-lock.yaml
+/server/*/pnpm-lock.yaml
+!/frameworks/react-native-*/pnpm-lock.yaml
+
 # Local design review settings
 .impeccable/

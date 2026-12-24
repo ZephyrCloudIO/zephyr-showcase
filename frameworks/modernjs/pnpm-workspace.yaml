@@ -1,0 +1,6 @@
+# These dependencies can run their install scripts. pnpm blocks all others.
+allowBuilds:
+  "@swc/core": true
+  core-js: true
+  core-js-pure: true
+  esbuild: true

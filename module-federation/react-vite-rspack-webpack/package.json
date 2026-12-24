@@ -2,6 +2,7 @@
   "name": "mf-react-vite-rspack-webpack",
   "version": "1.0.0",
   "description": "Zephyr Store with Vite, Rspack and Webpack",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "typecheck": "tsc -p tsconfig.json && pnpm --filter vite-host exec tsc -p tsconfig.node.json && pnpm --filter vite_remote exec tsc -p tsconfig.node.json",

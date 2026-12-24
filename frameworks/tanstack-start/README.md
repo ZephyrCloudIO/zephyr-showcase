@@ -14,7 +14,7 @@ A server-rendered React app built with TanStack Start, Vite and Tailwind CSS.
 
 ## Quick start
 
-Use Node.js 24 and pnpm 10.
+Use Node.js 24 and pnpm 12.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/frameworks/tanstack-start my-app

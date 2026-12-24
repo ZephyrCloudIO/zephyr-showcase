@@ -14,7 +14,7 @@ An Ember app built with Vite and Embroider.
 
 ## Quick start
 
-Use Node.js 24 and pnpm 10.
+Use Node.js 24 and pnpm 12.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/frameworks/ember-vite my-app
