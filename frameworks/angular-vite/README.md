@@ -15,7 +15,7 @@ An Angular application built with Vite bundler, showcasing fast development expe
 
 ## Technology Stack
 
-- **Framework**: Angular 21
+- **Framework**: Angular 22
 - **Bundler**: Vite 8
 - **Language**: TypeScript
 - **Development**: Hot Module Replacement (HMR)
