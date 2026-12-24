@@ -782,7 +782,7 @@ importers:
     dependencies:
       '@cloudflare/vite-plugin':
         specifier: ^1.13.8
-        version: 1.30.1(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(workerd@1.20261217.1)(wrangler@4.151.0(@cloudflare/workers-types@5.20261217.1)(@types/node@24.19.5))
+        version: 1.30.1(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(workerd@1.20261012.1)(wrangler@4.151.0(@cloudflare/workers-types@5.20261217.1)(@types/node@24.19.5))
       '@tailwindcss/vite':
         specifier: ^4.0.6
         version: 4.2.2(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))
@@ -1072,6 +1072,9 @@ importers:
       vite-plugin-zephyr:
         specifier: ^1.11.1
         version: 1.11.1(@module-federation/vite@1.15.1(rollup@4.70.0)(typescript@5.9.3)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)))(rollup@4.70.0)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@24.19.5)(happy-dom@21.0.4)(jsdom@27.4.0(@noble/hashes@1.8.0))(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))
       wrangler:
         specifier: ^4.151.0
         version: 4.151.0(@cloudflare/workers-types@5.20261217.1)(@types/node@24.19.5)
@@ -20680,11 +20683,11 @@ snapshots:
 
   '@cloudflare/kv-asset-handler@0.5.0': {}
 
-  '@cloudflare/unenv-preset@2.16.0(unenv@2.0.0-rc.24)(workerd@1.20261217.1)':
+  '@cloudflare/unenv-preset@2.16.0(unenv@2.0.0-rc.24)(workerd@1.20261012.1)':
     dependencies:
       unenv: 2.0.0-rc.24
     optionalDependencies:
-      workerd: 1.20261217.1
+      workerd: 1.20261012.1
 
   '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261012.1)':
     dependencies:
@@ -20692,9 +20695,9 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261012.1
 
-  '@cloudflare/vite-plugin@1.30.1(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(workerd@1.20261217.1)(wrangler@4.151.0(@cloudflare/workers-types@5.20261217.1)(@types/node@24.19.5))':
+  '@cloudflare/vite-plugin@1.30.1(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(workerd@1.20261012.1)(wrangler@4.151.0(@cloudflare/workers-types@5.20261217.1)(@types/node@24.19.5))':
     dependencies:
-      '@cloudflare/unenv-preset': 2.16.0(unenv@2.0.0-rc.24)(workerd@1.20261217.1)
+      '@cloudflare/unenv-preset': 2.16.0(unenv@2.0.0-rc.24)(workerd@1.20261012.1)
       miniflare: 4.20260317.2
       unenv: 2.0.0-rc.24
       vite: 7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -38318,7 +38321,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.1.0
       tinybench: 2.9.0
-      tinyexec: 1.0.2
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
       vite: rolldown-vite@7.3.1(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@types/node@24.19.5)(esbuild@0.27.3)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -38347,7 +38350,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.1.0
       tinybench: 2.9.0
-      tinyexec: 1.0.2
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
       vite: 7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -38376,7 +38379,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.1.0
       tinybench: 2.9.0
-      tinyexec: 1.0.2
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
       vite: 8.4.5(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)
@@ -38405,7 +38408,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.1.0
       tinybench: 2.9.0
-      tinyexec: 1.0.2
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
       vite: 8.4.5(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1)

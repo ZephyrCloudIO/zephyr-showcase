@@ -47,7 +47,7 @@ GET https://api.zephyr-cloud.io/v2/builder-public-api/resolve
 
 This public endpoint is the same one the bundler plugins use for `zephyr:dependencies`. `url_mode=version` returns the immutable version URL behind the environment, rather than the environment's own mutable URL, so the result can be compared to the pinned build. The answer is refreshed every 15 seconds by [`server/stale-cache.ts`](server/stale-cache.ts). If the API can't be reached, the server keeps serving the last build it resolved, and the HTML shell is cached the same way, as described in [When Zephyr is unreachable](../ssr-html-shell#when-zephyr-is-unreachable).
 
-> **Private apps:** this server sends no token. Without a token, the resolver returns 404 for each environment, tag or version range of a private app, and the server returns HTTP 502. Leave `ZEPHYR_SELECTOR` empty if your app is private.
+A private app also needs a token. See [Private apps](#private-apps).
 
 **3. The server renders only what it matches.** When the resolved build is the pinned one, the page is server-rendered as usual. When Zephyr has moved on, for example right after a release or rollback and before the server redeploys, the server returns the shell untouched and the browser renders it. Users get a working page from the new release immediately, and server rendering resumes once a matching server is deployed. Every response says which path it took:
 
@@ -66,6 +66,28 @@ filter msg = "page rendered"
 Setting `ZEPHYR_ALLOW_OVERRIDE=true` lets `?zephyr=<tag>` preview any tag or environment through the same server. That's handy for QA on a staging deployment.
 
 The comparison is deliberately strict: it uses whole builds, not markup. Two builds from identical source still count as different, which costs a client render but never a broken hydration.
+
+### Private apps
+
+Zephyr apps are private by default. The resolver returns 404 for a private app unless the request has a token that can read it. Without a selector, the server does not use the resolver and needs no token.
+
+To use a selector with a private app, set `ZEPHYR_API_TOKEN` on the server, or make the app public in Zephyr.
+
+| Server | Where to put the token |
+| --- | --- |
+| Fastify, local | `.env` |
+| `pnpm dev:worker` | `.dev.vars` |
+| AWS | A secret in Secrets Manager, passed to the container as `ZEPHYR_API_TOKEN` |
+| Cloudflare Workers | `pnpm wrangler secret put ZEPHYR_API_TOKEN` |
+
+**Token type:** use a personal token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project. A personal token can do everything that its account can do, so do not use the token of an admin. A server token gives access to the whole organization. `ZE_CI_TOKEN` is for deployments from CI.
+
+- [`server/zephyr-resolver.ts`](server/zephyr-resolver.ts) sends the token only to `https://api.zephyr-cloud.io` and does not follow redirects. The token is not in the browser bundle, the HTML or the logs.
+- Zephyr marks answers for private apps as `Cache-Control: private, no-store`. The server puts the same header on each page and redirect that uses such an answer, so a CDN does not store it. The server keeps the resolved URL in its own memory for 15 seconds.
+- Do not set `ZEPHYR_ALLOW_OVERRIDE=true` on a public server that has a token. Each visitor could then open any tag or environment of the private app.
+- The token protects the resolver answer only. The deployed files stay readable for each person who has their URL.
+
+Run `pnpm test` to test the resolver and its token. It deploys nothing.
 
 ## Deploy
 

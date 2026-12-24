@@ -137,13 +137,30 @@ GET https://api.zephyr-cloud.io/v2/builder-public-api/resolve
     ?name=<remote application_uid>&version=<selector>&url_mode=version
 ```
 
-> **Private apps:** Fastify sends no token. Without a token, the resolver returns 404 for each environment, tag or version range of a private app.
-> Leave both selectors empty if your remote is private.
+A private remote also needs a token. See [Private remotes](#private-remotes).
 
 After 15 seconds, the next request starts a background refresh.
 Move a tag or environment to another version to release or roll back without a restart.
 [The cache](host/server/stale-cache.ts) keeps the last working build if a refresh fails.
 If the candidate fails on first load, Fastify tries stable. If both fail, the catalog uses basic cards and the product region shows an error.
+
+### Private remotes
+
+Zephyr apps are private by default. The resolver returns 404 for a private app unless the request has a token that can read it.
+Without selectors, Fastify does not use the resolver and needs no token.
+To use a selector with a private remote, set `ZEPHYR_API_TOKEN` for Fastify, or make the remote public in Zephyr.
+Locally, put the token in `host/.env`. In AWS, pass it to the container from Secrets Manager.
+
+Use a personal token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project.
+A personal token can do everything that its account can do, so do not use the token of an admin.
+A server token gives access to the whole organization. `ZE_CI_TOKEN` is for deployments from CI.
+
+[The resolver module](host/server/zephyr-resolver.ts) sends the token only to `https://api.zephyr-cloud.io` and does not follow redirects.
+The token is not in the browser bundle, the HTML or the logs.
+Remote code runs in the Fastify process, so the server removes the token from `process.env` before it loads a remote.
+This is not a sandbox. Load only code that you trust.
+Fastify sends `cache-control: private, no-store` with every page, so shared caches do not store private results.
+The token protects the resolver answer only. The deployed files stay readable for each person who has their URL.
 
 ### Load remote code safely
 
@@ -158,6 +175,7 @@ Keep lazy imports out of server-rendered cards. A later import could use the nex
 ## Tests
 
 Run `pnpm typecheck` to check the host, remotes and tests without deploying.
+Run `pnpm test:unit` to test the resolver and its token. It deploys nothing.
 On a clean checkout, `pnpm test` builds and deploys the examples before Playwright starts.
 Run `pnpm test:deployed` to reuse an existing build and its deployment record.
 

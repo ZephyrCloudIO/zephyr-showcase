@@ -6,6 +6,7 @@
   "vars": {
     // Empty: render against the client build this Worker was built with.
     // Set to an environment or tag (e.g. "production") to let Zephyr decide.
+    // A private app also needs the secret ZEPHYR_API_TOKEN. Do not put it in this file.
     "ZEPHYR_SELECTOR": "",
     "ZEPHYR_ALLOW_OVERRIDE": "false"
   }
