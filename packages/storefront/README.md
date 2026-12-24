@@ -52,3 +52,9 @@ The host supplies the remote loaders, app prefix, source URL, logo and bundler n
 
 For browser tests, import the shopping checks from `zephyr-examples-storefront/testing`.
 Pass the page and expect function from the project's Playwright test runner.
+
+## Remote limit in 0.3.2
+
+If a remote does not answer in 10 seconds, the React and Angular hosts show the "unavailable"
+message with a reload button. If the remote answers later, its view replaces the message.
+For a browser test, pass the entry URL of the checkout remote to `checkStalledCheckout`.

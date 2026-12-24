@@ -1,9 +1,10 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, input, type Type } from '@angular/core';
+import { Component, DestroyRef, input, signal, type Type } from '@angular/core';
 import type { Region } from './contracts.js';
 import { StoreRegion } from './region.js';
 import { inject } from '@angular/core';
 import { STOREFRONT } from './options.js';
+import { REMOTE_LIMIT_MS } from '../limit.js';
 
 @Component({
   selector: 'section[storeRemote]',
@@ -22,7 +23,7 @@ import { STOREFRONT } from './options.js';
     >
     @if (storeRemote(); as view) {
       <ng-container *ngComponentOutlet="view; inputs: { store: store(), ui: ui() }" />
-    } @else if (storeRemote() === null) {
+    } @else if (storeRemote() === null || late()) {
       <div class="none" role="alert">
         The {{ region() }} remote is unavailable. <button (click)="reload()">Reload page</button>
       </div>
@@ -35,6 +36,15 @@ export class RemoteComponent extends StoreRegion {
   readonly options = inject(STOREFRONT);
   readonly region = input.required<Region>();
   readonly storeRemote = input.required<Type<unknown> | null | undefined>();
+
+  // If the remote answers after the limit, it replaces the message.
+  readonly late = signal(false);
+
+  constructor() {
+    super();
+    const timer = setTimeout(() => this.late.set(true), REMOTE_LIMIT_MS);
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+  }
 
   reload() {
     location.reload();

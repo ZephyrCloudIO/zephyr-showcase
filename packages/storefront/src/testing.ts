@@ -1,4 +1,4 @@
-import type { Page, expect as assertion } from '@playwright/test';
+import type { Page, Route, expect as assertion } from '@playwright/test';
 
 export async function checkCatalog(page: Page, expect: typeof assertion) {
   const photo = page.locator('.photo');
@@ -37,6 +37,24 @@ export async function checkCheckout(page: Page, expect: typeof assertion) {
   await page.locator('.recs').getByText('Snapshot Ceramic Mug').click();
   await dialog.getByText('Add to cart', { exact: false }).click();
   await expect(page.locator('#cart .total')).toContainText('$19.20');
+}
+
+/** Pass the entry URL of the checkout remote. Its server must answer when the check ends. */
+export async function checkStalledCheckout(
+  page: Page,
+  expect: typeof assertion,
+  entry: string,
+  host = '/'
+) {
+  const stalled: Route[] = [];
+  await page.route(entry + '*', route => void stalled.push(route));
+  await page.goto(host, { waitUntil: 'commit' });
+  const cart = page.locator('#cart');
+  await expect(cart).toContainText('Loading checkout');
+  await expect(cart).toContainText('checkout remote is unavailable', { timeout: 15000 });
+  await expect(page.locator('#products .card')).toHaveCount(6);
+  await Promise.all(stalled.map(route => route.continue()));
+  await expect(cart.locator('.total')).toContainText('$160.00');
 }
 
 export async function checkAngularShopping(page: Page, expect: typeof assertion, bundler: string) {

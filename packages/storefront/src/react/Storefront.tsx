@@ -13,6 +13,7 @@ import { Dialog } from './components.js';
 import { StoreLogo, StoreToolbar } from './StoreToolbar.js';
 import { StoreFooter } from './StoreFooter.js';
 import { emerald } from './themes.js';
+import { REMOTE_LIMIT_MS, withLimit } from '../limit.js';
 import type { DesignMode } from '../state.js';
 import type {
   Kit,
@@ -61,21 +62,34 @@ type RemoteProps = {
   className?: string;
 };
 
+function Unavailable({ name }: { name: Region }) {
+  return (
+    <div className="none" role="alert">
+      The {name} remote is unavailable.{' '}
+      <button type="button" onClick={() => window.location.reload()}>
+        Reload page
+      </button>
+    </div>
+  );
+}
+
+// If the remote answers after the limit, it replaces the message.
+function Loading({ name }: { name: Region }) {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLate(true), REMOTE_LIMIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  return late ? <Unavailable name={name} /> : <p role="status">Loading {name}…</p>;
+}
+
 class Boundary extends Component<Pick<RemoteProps, 'name' | 'children'>> {
   override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   override render() {
-    if (this.state.failed)
-      return (
-        <div className="none" role="alert">
-          The {this.props.name} remote is unavailable.{' '}
-          <button type="button" onClick={() => window.location.reload()}>
-            Reload page
-          </button>
-        </div>
-      );
+    if (this.state.failed) return <Unavailable name={this.props.name} />;
     return this.props.children;
   }
 }
@@ -96,7 +110,7 @@ function Remote({ name, ui, id, className = '', children }: RemoteProps) {
     <section id={id} data-region={name} data-ds={ui.version} className={'remote ' + className}>
       <Tag name={name} version={ui.version} />
       <Boundary name={name}>
-        <Suspense fallback={<p role="status">Loading {name}…</p>}>{children}</Suspense>
+        <Suspense fallback={<Loading name={name} />}>{children}</Suspense>
       </Boundary>
     </section>
   );
@@ -107,7 +121,7 @@ function useProvider(version: Version, load: Props['providers'][Version], enable
   useEffect(() => {
     if (!enabled || kit !== undefined) return;
     let active = true;
-    load()
+    withLimit(load())
       .then(result => {
         if (result.default.version !== version) throw new Error('Unexpected provider version');
         if (active) setKit(result.default);

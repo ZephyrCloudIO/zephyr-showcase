@@ -1,4 +1,4 @@
-import { retryable } from './remote';
+import { retryable, withLimit } from './remote';
 import { createContext, use, useEffect, useState } from 'react';
 import {
   Dialog,
@@ -59,7 +59,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('router_design/v1'), import('router_design/v2')])
+    withLimit(Promise.all([import('router_design/v1'), import('router_design/v2')]))
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);
@@ -228,7 +228,13 @@ export function Home() {
           >
             <Checkout {...cart} ui={checkout} />
           </Remote>
-          <Remote name="account" id="account" className="panel" version={account.version}>
+          <Remote
+            retry={Account.preload}
+            name="account"
+            id="account"
+            className="panel"
+            version={account.version}
+          >
             <Account channels={channels} ui={account} release={release} />
           </Remote>
         </aside>
