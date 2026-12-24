@@ -1,0 +1,13 @@
+{
+  "name": "angular_rspack_account",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspack dev",
+    "build": "rspack build"
+  },
+  "dependencies": {
+    "zephyr-examples-storefront": "0.3.1"
+  }
+}

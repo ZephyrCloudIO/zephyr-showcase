@@ -285,7 +285,7 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     uniqueText: ["Design system · Vite", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
     required: true,
   },
-  "angular-rsbuild-store-host": {
+  "angular-rspack-store-host": {
     uniqueText: [
       "Zephyr Store",
       "NEVER LOCALHOST",
@@ -297,24 +297,24 @@ export const APP_VALIDATIONS: Record<string, AppValidation> = {
     ],
     required: true,
   },
-  "angular-rsbuild-catalog": {
-    uniqueText: ["Catalog · Rsbuild", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
+  "angular-rspack-catalog": {
+    uniqueText: ["Catalog · Rspack", "Edge Hoodie", "Sub-ms Mechanical Keyboard"],
     required: true,
   },
-  "angular-rsbuild-product": {
-    uniqueText: ["Product · Rsbuild", "Edge Hoodie", "Frequently Federated Together"],
+  "angular-rspack-product": {
+    uniqueText: ["Product · Rspack", "Edge Hoodie", "Frequently Federated Together"],
     required: true,
   },
-  "angular-rsbuild-checkout": {
-    uniqueText: ["Checkout · Rsbuild", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
+  "angular-rspack-checkout": {
+    uniqueText: ["Checkout · Rspack", "Your Cart", "ZEPHYR20", "Proceed to Checkout"],
     required: true,
   },
-  "angular-rsbuild-account": {
-    uniqueText: ["Account · Rsbuild", "Ada Park", "Release channels", "Manage channels"],
+  "angular-rspack-account": {
+    uniqueText: ["Account · Rspack", "Ada Park", "Release channels", "Manage channels"],
     required: true,
   },
-  "angular-rsbuild-design": {
-    uniqueText: ["Design system · Rsbuild", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
+  "angular-rspack-design": {
+    uniqueText: ["Design system · Rspack", "Obsidian Emerald v1.4", "Aurora Precision v2.0"],
     required: true,
   },
   "tanstack-store-rsbuild-host": {

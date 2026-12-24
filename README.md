@@ -25,7 +25,7 @@ Micro-frontend architecture with Module Federation, Zephyr's core value proposit
 
 | Example | Framework | Bundler | Complexity |
 |---------|-----------|---------|------------|
-| [Angular + Rsbuild Module Federation](module-federation/angular-rsbuild) | angular | rsbuild | intermediate |
+| [Angular + Rspack Module Federation](module-federation/angular-rspack) | angular | rspack | intermediate |
 | [Angular + Vite Module Federation](module-federation/angular-vite) | angular | vite | intermediate |
 | [React + Rsbuild Module Federation](module-federation/react-rsbuild) | react | rsbuild | intermediate |
 | [React Multi-Bundler Module Federation](module-federation/react-vite-rspack-webpack) | react | webpack | advanced |

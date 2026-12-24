@@ -44,7 +44,7 @@ runs:
           build-systems/nx-rspack-mf
           build-systems/turborepo-rspack-mf
           build-systems/vite-plus
-          module-federation/angular-rsbuild
+          module-federation/angular-rspack
           module-federation/angular-vite
           module-federation/react-rsbuild
           module-federation/react-vite-rspack-webpack
