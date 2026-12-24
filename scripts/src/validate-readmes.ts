@@ -7,7 +7,7 @@ const CATEGORIES = ["bundlers", "module-federation", "frameworks", "server", "bu
 const ROOT_PATH = join(__dirname, "../..");
 
 const ALLOWED = {
-  framework: ["react", "angular", "solid", "svelte", "ember", "astro", "tanstack", "nitro", "qwik", "vue"],
+  framework: ["react", "angular", "solid", "svelte", "ember", "astro", "tanstack", "nitro", "node", "qwik", "vue"],
   bundler: ["vite", "webpack", "rspack", "rsbuild", "rollup", "rolldown", "metro", "repack", "turbopack", "parcel", "tsdown", "nitro"],
   features: ["module-federation", "ssr", "ssg", "edge", "monorepo", "typescript"],
   complexity: ["beginner", "intermediate", "advanced"],

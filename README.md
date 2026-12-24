@@ -59,6 +59,7 @@ Server-side and edge runtime examples.
 | [Nitro + Elysia](server/nitro-elysia) | nitro | nitro | beginner |
 | [Nitro Hello World](server/nitro-hello-world) | nitro | nitro | beginner |
 | [Nitro + Hono](server/nitro-hono) | nitro | nitro | beginner |
+| [Live Releases in Node.js with clearCache](server/node-clear-cache) | node | rolldown | advanced |
 | [SSR with a Zephyr HTML Shell](server/ssr-html-shell) | react | vite | beginner |
 | [SSR Release Pinning](server/ssr-release-pinning) | react | vite | intermediate |
 | [Streaming SSR from Zephyr Snapshot Assets](server/ssr-snapshot-assets) | react | vite | advanced |

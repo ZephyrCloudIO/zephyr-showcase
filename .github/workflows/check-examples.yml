@@ -57,6 +57,25 @@ jobs:
         run: |
           pnpm -C bundlers/tsdown exec vitest run
           pnpm -C frameworks/tanstack-start test
+          pnpm -C server/node-clear-cache test
+
+  # module.clearCache() is only in Node.js nightly builds. The job above tests Node.js without it.
+  node-nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "28.0.0-nightly202612231083142e48"
+          package-manager-cache: false
+      - name: Test clearCache
+        working-directory: server/node-clear-cache
+        run: |
+          node -e "if (!require('node:module').clearCache) throw new Error('no clearCache')"
+          node --run test
+          node --run memory
 
   # Examples with their own lockfile: the storefronts and React Native.
   list-workspaces:
@@ -102,7 +121,7 @@ jobs:
   # One stable name for the branch rules. The matrix names change with the examples.
   all-examples:
     if: always()
-    needs: [examples, starters, list-workspaces, workspaces]
+    needs: [examples, starters, node-nightly, list-workspaces, workspaces]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job passed
