@@ -137,6 +137,9 @@ GET https://api.zephyr-cloud.io/v2/builder-public-api/resolve
     ?name=<remote application_uid>&version=<selector>&url_mode=version
 ```
 
+> **Private apps:** Fastify sends no token. Without a token, the resolver returns 404 for each environment, tag or version range of a private app.
+> Leave both selectors empty if your remote is private.
+
 After 15 seconds, the next request starts a background refresh.
 Move a tag or environment to another version to release or roll back without a restart.
 [The cache](host/server/stale-cache.ts) keeps the last working build if a refresh fails.
