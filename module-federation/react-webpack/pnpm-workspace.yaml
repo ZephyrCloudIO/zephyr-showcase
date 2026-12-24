@@ -17,7 +17,3 @@ blockExoticSubdeps: true
 
 allowBuilds:
   esbuild: true
-
-# This version is from this repository. Remove this block after 2026-12-24 16:33 UTC.
-minimumReleaseAgeExclude:
-  - zephyr-examples-storefront@0.3.1
