@@ -916,6 +916,9 @@ importers:
         specifier: ^0.2.9
         version: 0.2.9(@sinclair/typebox@0.34.48)
     devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
       nitro:
         specifier: ^3.0.260311-beta
         version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(rollup@4.70.0)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(zephyr-agent@1.11.1(supports-color@10.2.2))
@@ -931,6 +934,9 @@ importers:
 
   server/nitro-hello-world:
     devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
       nitro:
         specifier: ^3.0.260311-beta
         version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(rollup@4.70.0)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(zephyr-agent@1.11.1(supports-color@10.2.2))
@@ -950,6 +956,9 @@ importers:
         specifier: ^4.13.27
         version: 4.13.27
     devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
       nitro:
         specifier: ^3.0.260311-beta
         version: 3.0.260311-beta(chokidar@5.0.0)(dotenv@17.3.1)(giget@2.0.0)(jiti@2.7.0)(lru-cache@11.5.3)(rollup@4.70.0)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.1))(zephyr-agent@1.11.1(supports-color@10.2.2))
