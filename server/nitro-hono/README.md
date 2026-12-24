@@ -16,7 +16,7 @@ Hono running on Nitro server entry. Based on the upstream Nitro `hono` example a
 ## Stack
 
 - Nitro
-- Hono
+- Hono 5
 - Vite + `nitro/vite`
 - Zephyr Cloud via Nitro preset
 
