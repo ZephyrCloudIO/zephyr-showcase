@@ -4,7 +4,7 @@ slug: frameworks/modernjs
 description: React application with Modern.js framework and Rspack, deployed with Zephyr Cloud
 framework: react
 bundler: rspack
-features: [ssr]
+features: []
 complexity: intermediate
 productionUrl: https://production-modernjs-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
@@ -15,13 +15,13 @@ A React application built with Modern.js framework and Rspack, providing a full-
 
 ## Technology Stack
 
-- **Framework**: Modern.js with React
-- **Bundler**: Rspack (built-in)
+- **Framework**: Modern.js 3 with React
+- **Bundler**: Rspack 2 (built-in)
 - **Language**: TypeScript
 - **Routing**: File-based routing
-- **Linting**: Biome
+- **Linting**: Biome 2
 - **Deployment**: Zephyr Cloud
-- **Features**: SSR, File-based routing, Plugin system
+- **Rendering**: In the browser. This example does not use the Modern.js server.
 
 ## Prerequisites
 
@@ -42,19 +42,12 @@ A React application built with Modern.js framework and Rspack, providing a full-
    
    The application will be available at `http://localhost:8080`
 
-3. **Add new features or entries**
-   ```bash
-   pnpm new
-   ```
-   
-   Interactive CLI to enable optional features or add new entries
-
-4. **Build for production**
+3. **Build for production**
    ```bash
    pnpm build
    ```
 
-5. **Preview production build**
+4. **Preview production build**
    ```bash
    pnpm serve
    ```
@@ -91,8 +84,8 @@ Modern.js is a meta-framework for building web applications that provides:
 - `pnpm dev` - Start development server
 - `pnpm build` - Build for production
 - `pnpm serve` - Preview production build
-- `pnpm new` - Interactive CLI for adding features
-- `pnpm lint` - Run Biome linter
+- `pnpm lint` - Check the code with Biome
+- `pnpm typecheck` - Check the types
 
 ## About Zephyr Cloud
 

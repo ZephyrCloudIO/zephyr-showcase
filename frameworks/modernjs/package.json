@@ -6,26 +6,21 @@
     "dev": "modern dev",
     "build": "modern build",
     "typecheck": "tsrs --noEmit",
-    "start": "modern start",
     "serve": "modern serve",
-    "new": "modern new",
-    "lint": "biome check",
-    "upgrade": "modern upgrade"
+    "lint": "biome check"
   },
   "engines": {
     "node": ">=22.12"
   },
   "dependencies": {
-    "@modern-js/plugin-ssg": "^2.65.0",
-    "@modern-js/runtime": "^2.65.0",
+    "@modern-js/runtime": "^3.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@modern-js/app-tools": "^2.65.0",
-    "@modern-js/tsconfig": "^2.65.0",
-    "@types/jest": "^30.0.0",
+    "@modern-js/app-tools": "^3.17.0",
+    "@modern-js/tsconfig": "^3.17.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

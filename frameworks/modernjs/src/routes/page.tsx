@@ -1,4 +1,4 @@
-import { pluginSteps, type BundlerConfig } from '../starter-page/content';
+import { type BundlerConfig, pluginSteps } from '../starter-page/content';
 import modernjsLogo from '../starter-page/logos/modernjs.svg';
 import reactLogo from '../starter-page/logos/react.svg';
 import { StarterPage } from '../starter-page/StarterPage';
@@ -13,8 +13,8 @@ const MODERNJS: BundlerConfig = {
     "+import { withZephyr } from 'zephyr-modernjs-plugin'",
     ' ',
     ' export default defineConfig({',
-    "-  plugins: [appTools({ bundler: 'rspack' })],",
-    "+  plugins: [appTools({ bundler: 'rspack' }), withZephyr()],",
+    '-  plugins: [appTools()],',
+    '+  plugins: [appTools(), withZephyr()],',
     ' })',
   ],
   steps: pluginSteps('zephyr-modernjs-plugin', 'withZephyr() in plugins'),
