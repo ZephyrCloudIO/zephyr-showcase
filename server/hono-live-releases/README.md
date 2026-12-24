@@ -19,7 +19,7 @@ productionUrl: https://production-hono-live-releases-zephyr-showcase-zephyrcloud
 
 ## Tech Stack
 
-- Hono for the release and for both hosts
+- Hono 5 for the release and for both hosts
 - Rolldown builds the release. `zephyr-rolldown-plugin` deploys it.
 - The Node.js host uses `@hono/node-server` and `module.clearCache()`
 - The Workers host uses [Dynamic Workers](https://developers.cloudflare.com/dynamic-workers/)
