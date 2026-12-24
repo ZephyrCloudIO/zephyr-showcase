@@ -17,6 +17,9 @@ const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] 
   { directory: "bundlers/rolldown-react/src/starter-page", react: true, logos: ["react.svg", "rolldown.svg"] },
   { directory: "bundlers/rollup-react/src/starter-page", react: true, logos: ["react.svg", "rollup.svg"] },
   { directory: "bundlers/tsdown/src/starter-page", react: true, logos: ["react.svg", "tsdown.svg"] },
+  { directory: "frameworks/modernjs/src/starter-page", react: true, logos: ["modernjs.svg", "react.svg"] },
+  { directory: "frameworks/rspress/src/starter-page", react: true, logos: [] },
+  { directory: "frameworks/tanstack-start/src/starter-page", react: true, logos: ["react.svg", "tanstack.svg"] },
   {
     directory: "frameworks/angular-vite/src/starter-page",
     logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
@@ -25,12 +28,6 @@ const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] 
 
 // These starters still insert the HTML string from zephyr-welcome.ts.
 const PAGE = "zephyr-welcome.ts";
-const REACT = "ZephyrWelcome.tsx";
-const REACT_STARTERS = [
-  "frameworks/modernjs/src",
-  "frameworks/rspress/src",
-  "frameworks/tanstack-start/src/components",
-];
 const HTML_STARTERS = [
   "frameworks/astro/src",
   "frameworks/solid-vite/src",
@@ -48,7 +45,7 @@ const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file));
 const copies = new Map<string, string | Buffer>();
 const obsolete: string[] = [];
 
-const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) }).filter((file) => file !== REACT);
+const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
 for (const { directory, react, logos } of COMPONENT_STARTERS) {
   const files = [
     "content.ts",
@@ -68,8 +65,7 @@ const page = read(PAGE).toString();
 const javascript = `// @ts-nocheck\n${ts.transpileModule(page, {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
 }).outputText}`;
-for (const directory of [...REACT_STARTERS, ...HTML_STARTERS]) copies.set(join(directory, PAGE), page);
-for (const directory of REACT_STARTERS) copies.set(join(directory, REACT), read(REACT));
+for (const directory of HTML_STARTERS) copies.set(join(directory, PAGE), page);
 for (const directory of JAVASCRIPT_STARTERS) copies.set(join(directory, "zephyr-welcome.js"), javascript);
 
 const check = process.argv.includes("--check");

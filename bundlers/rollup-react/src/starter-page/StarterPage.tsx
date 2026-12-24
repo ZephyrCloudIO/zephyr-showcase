@@ -15,6 +15,8 @@ interface StarterPageProps {
   bundler: BundlerId | BundlerConfig;
   /** One or two items for the row of logos. The page adds Zephyr last. */
   stack: StackItem[];
+  /** Set to false when the framework draws its own navigation bar. */
+  header?: boolean;
 }
 
 const CONFIGS = bundlerConfigs({
@@ -22,14 +24,20 @@ const CONFIGS = bundlerConfigs({
   call: 'react()',
 });
 
-export function StarterPage({ title, slug, bundler, stack }: StarterPageProps) {
+export function StarterPage({
+  title,
+  slug,
+  bundler,
+  stack,
+  header = true,
+}: StarterPageProps) {
   const first =
     typeof bundler === 'string' ? CONFIGS.find(({ id }) => id === bundler)! : bundler;
   const configs = [first, ...CONFIGS.filter((config) => config !== first)];
 
   return (
     <div className="zw">
-      <SiteHeader />
+      {header && <SiteHeader />}
       <Hero title={title} slug={slug} tool={first.label} stack={stack} />
       <ConfigInspector configs={configs} />
       <DeployPipeline />

@@ -128,7 +128,7 @@ Each starter builds the page from its own framework's components:
 - Add a new starter to `COMPONENT_STARTERS` in `scripts/src/sync-starter-page.ts`
 - CI fails when a copy does not match the source, or when `src/starter-page` has a file that is not in the source
 
-Most starters still use the previous page from `zephyr-welcome.ts` and `ZephyrWelcome.tsx`.
+Some starters still use the previous page from `zephyr-welcome.ts`.
 Until the last one changes, put each text change in `content.ts` and in `zephyr-welcome.ts`.
 
 ### 9. Automated checks
