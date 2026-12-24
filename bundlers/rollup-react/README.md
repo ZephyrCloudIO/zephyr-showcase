@@ -32,17 +32,17 @@ A React application built with Rollup bundler and TypeScript, showcasing efficie
    pnpm install
    ```
 
-2. **Build for production**
+2. **Build again after each change**
+   ```bash
+   pnpm dev
+   ```
+
+   This is a watch build. It does not start a server. Each rebuild deploys a new version to Zephyr Cloud and prints its URL.
+
+3. **Build for production**
    ```bash
    pnpm build
    ```
-
-3. **Build again after each change**
-   ```bash
-   pnpm build:watch
-   ```
-
-   Each rebuild deploys a new version to Zephyr Cloud.
 
 ## What's Inside
 
