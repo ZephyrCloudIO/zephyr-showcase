@@ -16,3 +16,7 @@ allowBuilds:
 
 # Nx patches @angular/build during postinstall. Cached Nx files omit that change.
 sideEffectsCache: false
+
+# This version is from this repository. Remove this block after 2026-12-24 16:33 UTC.
+minimumReleaseAgeExclude:
+  - zephyr-examples-storefront@0.3.1
