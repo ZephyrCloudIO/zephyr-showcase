@@ -8,6 +8,7 @@ export default defineConfig({
     },
   },
   html: {
+    title: 'Modern.js | Zephyr Cloud',
     outputStructure: 'flat',
   },
   source: {

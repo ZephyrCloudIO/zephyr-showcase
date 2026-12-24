@@ -19,6 +19,12 @@ const BUNDLERS_WITHOUT_WEB_PAGE = ["metro", "repack"];
 // A version URL changes with each build, so only a `production` environment URL is stable.
 const PRODUCTION_URL = /^https:\/\/production-[a-z0-9-]+\.zephyrcloud\.app$/;
 
+// An `npx degit` copy does not get the root .gitignore, so each example must have these rules.
+const REQUIRED_IGNORES = [
+  { name: "node_modules", rule: /^\/?node_modules\/?$/m },
+  { name: ".env", rule: /^\.env\*?$/m },
+];
+
 const REQUIRED_FIELDS = ["name", "slug", "description", "framework", "bundler", "complexity"] as const;
 
 interface FrontMatter {
@@ -68,6 +74,15 @@ for (const category of CATEGORIES) {
     if (!existsSync(readmePath)) {
       error(examplePath, "missing README.md");
       continue;
+    }
+
+    // Check .gitignore
+    const gitignorePath = join(categoryPath, example, ".gitignore");
+    const gitignore = existsSync(gitignorePath) ? readFileSync(gitignorePath, "utf-8") : "";
+    for (const { name, rule } of REQUIRED_IGNORES) {
+      if (!rule.test(gitignore)) {
+        error(examplePath, `.gitignore does not ignore ${name}`);
+      }
     }
 
     // Check front matter

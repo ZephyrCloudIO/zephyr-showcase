@@ -29,3 +29,7 @@ apps/*/.rock
 /apps/.DS_Store
 # Zephyr writes this file in the bundle commands
 apps/*/assets/zephyr-manifest.json
+
+# Environment variables
+.env
+*.local
