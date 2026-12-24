@@ -3,9 +3,9 @@
   "version": "0.0.1",
   "main": "./dist/index.js",
   "scripts": {
+    "dev": "rollup -c --watch",
     "build": "rollup -c --environment NODE_ENV:production",
-    "typecheck": "tsc --noEmit",
-    "build:watch": "rollup -c --watch"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.3.1",

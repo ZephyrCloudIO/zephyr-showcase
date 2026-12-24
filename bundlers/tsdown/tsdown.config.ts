@@ -19,7 +19,7 @@ export default defineConfig([
   {
     entry: ['./src/index.ts'],
     platform: 'neutral',
-    dts: true
+    dts: { generator: 'tsrs' },
   },
   {
     entry: ['./src/main.tsx'],
@@ -27,6 +27,8 @@ export default defineConfig([
     dts: false,
     loader: { '.svg': 'dataurl' },
     clean: false,
+    // The demo page has no import map, so it must include React.
+    deps: { alwaysBundle: [/./], onlyBundle: false },
     env: {
       NODE_ENV: 'production'
     },
@@ -41,7 +43,7 @@ export default defineConfig([
                 <meta charset="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <title>React + tsdown | Zephyr Cloud</title>
-                <link rel="stylesheet" href="./main.css" />
+                <link rel="stylesheet" href="./style.css" />
               </head>
               <body>
                 <div id="root"></div>
