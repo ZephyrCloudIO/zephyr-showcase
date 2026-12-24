@@ -1,26 +1,26 @@
 // Webpack loads these modules from the remotes at runtime.
-declare module 'webpack_store_design/*' {
+declare module 'remote_design/*' {
   export { emerald as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_catalog/Catalog' {
+declare module 'remote_catalog/Catalog' {
   export { Catalog as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_catalog/Hero' {
+declare module 'remote_catalog/Hero' {
   export { Hero as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_catalog/Campaign' {
+declare module 'remote_catalog/Campaign' {
   export { Campaign as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_product/ProductDetail' {
+declare module 'remote_product/ProductDetail' {
   export { ProductDetail as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_product/Recommendations' {
+declare module 'remote_product/Recommendations' {
   export { Recommendations as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_checkout/Checkout' {
+declare module 'remote_checkout/Checkout' {
   export { Checkout as default } from 'zephyr-examples-storefront/react';
 }
-declare module 'webpack_store_account/Account' {
+declare module 'remote_account/Account' {
   export { Account as default } from 'zephyr-examples-storefront/react';
 }
 

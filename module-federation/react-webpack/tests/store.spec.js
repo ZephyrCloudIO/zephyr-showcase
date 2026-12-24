@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { host, remotes } = require('../federation');
+const { alias, host, remotes } = require('../federation');
 const { localEntry } = require('../dev');
 
 const entries = {};
@@ -12,7 +12,7 @@ test.beforeAll(async ({ request }) => {
     : {};
   await Promise.all(
     remotes.map(async remote => {
-      const entry = deployed ? dependencies[remote.name].remote_entry_url : localEntry(remote);
+      const entry = deployed ? dependencies[alias(remote)].remote_entry_url : localEntry(remote);
       if (deployed) expect(new URL(entry).protocol).toBe('https:');
       entries[remote.name] = entry;
       await expect

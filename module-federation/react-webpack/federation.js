@@ -8,6 +8,11 @@ const remotes = [
 ];
 
 const host = 'webpack_store_host';
+
+// The host imports each remote by an alias. The alias must not be the name of a Zephyr application:
+// Zephyr looks up each import name, also in development, and replaces the local entry if it finds one.
+const alias = ({ name }) => name.replace('webpack_store_', 'remote_');
+
 const shared = { react: { singleton: true }, 'react-dom': { singleton: true } };
 
-module.exports = { host, remotes, shared };
+module.exports = { alias, host, remotes, shared };

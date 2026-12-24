@@ -4,17 +4,17 @@ import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
 import { Config } from './Config';
 
-const Hero = lazy(() => import('webpack_store_catalog/Hero'));
-const Catalog = lazy(() => import('webpack_store_catalog/Catalog'));
-const Campaign = lazy(() => import('webpack_store_catalog/Campaign'));
-const ProductDetail = lazy(() => import('webpack_store_product/ProductDetail'));
-const Recommendations = lazy(() => import('webpack_store_product/Recommendations'));
-const Checkout = lazy(() => import('webpack_store_checkout/Checkout'));
-const Account = lazy(() => import('webpack_store_account/Account'));
+const Hero = lazy(() => import('remote_catalog/Hero'));
+const Catalog = lazy(() => import('remote_catalog/Catalog'));
+const Campaign = lazy(() => import('remote_catalog/Campaign'));
+const ProductDetail = lazy(() => import('remote_product/ProductDetail'));
+const Recommendations = lazy(() => import('remote_product/Recommendations'));
+const Checkout = lazy(() => import('remote_checkout/Checkout'));
+const Account = lazy(() => import('remote_account/Account'));
 
 const providers = {
-  v1: () => import('webpack_store_design/v1'),
-  v2: () => import('webpack_store_design/v2'),
+  v1: () => import('remote_design/v1'),
+  v2: () => import('remote_design/v2'),
 };
 
 export default function App() {
