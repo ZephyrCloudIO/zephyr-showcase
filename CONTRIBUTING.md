@@ -148,6 +148,8 @@ Until the last one changes, put each text change in `content.ts` and in `zephyr-
   `typecheck` must use the correct tool for the stack, for example `astro check` or `ngc`
 - `Check standalone installs` runs each day. It copies each example out of the repository,
   installs it with fresh versions, checks types and builds it
+- The standalone check runs with the pnpm version of this repository and with the newest pnpm.
+  It sets `pnpm_config_pm_on_fail: ignore`, so that pnpm does not switch to the `packageManager` version
 - The standalone check uses no secrets. Zephyr stays enabled but cannot sign in, so nothing deploys
 - Add an example that cannot build without a deployment to the `if` of the `Build` step in
   `.github/workflows/check-standalone.yml`
