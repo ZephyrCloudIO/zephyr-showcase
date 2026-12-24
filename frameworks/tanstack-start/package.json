@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
     "deploy": "npm run build && wrangler deploy"
@@ -30,7 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "^5.9.3",
+    "tsrs": "^7.1.0",
     "vite": "^8.4.5",
     "vitest": "^4.1.12",
     "wrangler": "^4.177.0"

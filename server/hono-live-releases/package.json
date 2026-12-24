@@ -11,7 +11,7 @@
     "test": "pnpm test:release && pnpm test:hosts",
     "test:release": "vitest run",
     "test:hosts": "node --test 'test/*-host.test.ts'",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
@@ -21,7 +21,7 @@
     "@cloudflare/vitest-plugin": "^1.13.1",
     "@types/node": "^26.6.12",
     "rolldown": "1.0.0-beta.46",
-    "typescript": "^5.9.3",
+    "tsrs": "^7.1.0",
     "vitest": "^4.1.12",
     "wrangler": "^4.177.0",
     "zephyr-rolldown-plugin": "^1.11.1"

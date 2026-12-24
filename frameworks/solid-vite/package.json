@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "pnpm typecheck && vite build",
-    "typecheck": "tsc -b",
+    "typecheck": "tsrs -b",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -14,7 +14,7 @@
     "vite-plugin-zephyr": "^1.11.1"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
+    "tsrs": "^7.1.0",
     "vite": "^8.4.5",
     "vite-plugin-solid": "^2.11.10"
   }

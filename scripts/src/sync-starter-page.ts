@@ -1,8 +1,9 @@
 // Copies packages/starter-page into each starter, so that each starter installs on its own.
 // Run with --check to fail when a copy is out of date.
-import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import ts from "typescript";
 import { green, red } from "./utils.js";
 
 const ROOT_PATH = join(__dirname, "../..");
@@ -53,9 +54,11 @@ const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file));
 const copies = new Map<string, string | Buffer>();
 const obsolete: string[] = [];
 
-const contentJavaScript = ts.transpileModule(read("content.ts").toString(), {
-  compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
-}).outputText;
+const outDir = mkdtempSync(join(tmpdir(), "starter-page-"));
+const compilerOptions = ["--ignoreConfig", "--noCheck", "--target", "esnext", "--module", "esnext", "--outDir", outDir];
+execFileSync("tsrs", [...compilerOptions, join(ROOT_PATH, SOURCE, "content.ts")], { stdio: "inherit" });
+const contentJavaScript = readFileSync(join(outDir, "content.js"));
+rmSync(outDir, { recursive: true });
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
 for (const { directory, react, javascript, staticPage, htmlString, logos, publicDirectory } of STARTERS) {
   for (const logo of logos) copies.set(join(publicDirectory ?? join(directory, "logos"), logo), read(`logos/${logo}`));

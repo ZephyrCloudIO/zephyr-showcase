@@ -222,21 +222,21 @@ importers:
       html-webpack-plugin:
         specifier: ^5.6.8
         version: 5.6.8(@rspack/core@2.3.7(@module-federation/runtime-tools@2.9.7))(webpack@5.114.2)
-      typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       webpack:
         specifier: ~5.114.2
-        version: 5.114.2(webpack-cli@7.3.3)
+        version: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
       webpack-cli:
         specifier: ^7.3.3
         version: 7.3.3(json5@2.2.3)(webpack-dev-server@6.4.1)(webpack@5.114.2)
       webpack-dev-server:
         specifier: ^6.4.1
-        version: 6.4.1(webpack-cli@7.3.3)(webpack@5.114.2)
+        version: 6.4.1(supports-color@8.1.1)(webpack-cli@7.3.3)(webpack@5.114.2)
       zephyr-webpack-plugin:
         specifier: ^1.11.1
-        version: 1.11.1(webpack@5.114.2)
+        version: 1.11.1(supports-color@8.1.1)(webpack@5.114.2)
 
   account:
     dependencies:
@@ -812,6 +812,58 @@ packages:
 
   '@toon-format/toon@4.4.0':
     resolution: {integrity: sha512-A6UcsVoWbNdhdLNhJbe6JpRlocmf/DZGG57fur3bd8oQtsjBaKWo2hHbOU2zTuy+byUmLIOyP1xJeitopCZzpQ==}
+
+  '@tsrs/darwin-arm64@7.1.0':
+    resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@tsrs/darwin-x64@7.1.0':
+    resolution: {integrity: sha512-wN2Rc18yxrbfIg6GEultdmr7pGNlQYFUElk/5vpqJ0lhfjgb0oUhKHlucjLkDlhP85KoNuU6ZhSBTAyi5qQB4g==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    resolution: {integrity: sha512-/Ej76GLto1RIHJsQIKnkCqis0aIVi6BK0Y5WE+ZOAXCTlHiOOZFoQJP4BelIF5hM3wcO430xw/SkemjiuILPJw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    resolution: {integrity: sha512-ZK48+7ARSUJUQyEXZIPZb0lEYJa8sBkKOMzQybIxZg64yjFTvGomKb66n8dOJ+lywCm74J7SpJ3YxeZ5JTdqxA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    resolution: {integrity: sha512-V7kG7ZCcySzxBL5pGMbUhJjCkKvWqWLsnLijMHaaXMxTRl233RS2uezDWQEQPfn+fBtPSXDMCDmifLVh9G0Tvg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    resolution: {integrity: sha512-dWMDccdQ+/IRiwZ11dveCcTPSxAD+p97y8cYwa8gzolhITRUonSZeiHSZV5mTaCZ80yimL3BWWPjnAyMctFTrA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/win32-arm64@7.1.0':
+    resolution: {integrity: sha512-FNWE/8OiAMT/319tn12G2hPGETL9oVcJcK7E6KZg2JcQIntRaqrlhWgcSB3TRlYNN2WVqcTZPzKT3LCF/qfYPg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@tsrs/win32-x64@7.1.0':
+    resolution: {integrity: sha512-t8CVwCVu05ytGwcYdUv488VlPK/bOIiyO/6M/HCXVrW6vB/g8Yu2V82tpiqDzrOwb3C3BcCkEHTcIUFJfvgnKQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -1989,6 +2041,11 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  tsrs@7.1.0:
+    resolution: {integrity: sha512-6jCusprYTL125HEU/mbIkbNgGSz7WUCS5Hc6hWdRMffyNhJLOp/C0g83wl6To6woL+zIc7PKpHbMWSkQU+1DFA==}
+    engines: {node: '>=16.20.0'}
+    hasBin: true
+
   type-is@2.1.0:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
@@ -2459,7 +2516,7 @@ snapshots:
       tapable: 2.3.0
     optionalDependencies:
       typescript: 7.1.2
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@rspack/core'
       - bufferutil
@@ -2609,6 +2666,30 @@ snapshots:
       '@module-federation/runtime-tools': 2.9.7
 
   '@toon-format/toon@4.4.0': {}
+
+  '@tsrs/darwin-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/darwin-x64@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/win32-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/win32-x64@7.1.0':
+    optional: true
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
@@ -2840,16 +2921,16 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  agent-base@6.0.2:
+  agent-base@6.0.2(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
   agent-base@9.0.0: {}
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv-keywords@5.1.0(ajv@8.20.0):
@@ -2868,11 +2949,11 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios@1.22.0(debug@4.4.3):
+  axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
-      follow-redirects: 1.16.3(debug@4.4.3)
+      follow-redirects: 1.16.3(debug@4.4.3(supports-color@8.1.1))
       form-data: 4.0.7
-      https-proxy-agent: 5.0.1
+      https-proxy-agent: 5.0.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -2883,11 +2964,11 @@ snapshots:
 
   big.js@5.2.2: {}
 
-  body-parser@2.4.0:
+  body-parser@2.4.0(supports-color@8.1.1):
     dependencies:
       bytes: 3.1.2
       content-type: 2.1.0
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       on-finished: 2.4.2
@@ -2971,11 +3052,11 @@ snapshots:
     dependencies:
       mime-db: 1.54.0
 
-  compression@1.8.2:
+  compression@1.8.2(supports-color@8.1.1):
     dependencies:
       bytes: 3.1.2
       compressible: 2.0.18
-      debug: 2.6.9
+      debug: 2.6.9(supports-color@8.1.1)
       destroy: 1.2.0
       negotiator: 0.6.5
       on-headers: 1.1.0
@@ -3006,13 +3087,17 @@ snapshots:
 
   csstype@3.2.4: {}
 
-  debug@2.6.9:
+  debug@2.6.9(supports-color@8.1.1):
     dependencies:
       ms: 2.0.0
+    optionalDependencies:
+      supports-color: 8.1.1
 
-  debug@4.4.3:
+  debug@4.4.3(supports-color@8.1.1):
     dependencies:
       ms: 2.1.3
+    optionalDependencies:
+      supports-color: 8.1.1
 
   default-browser-id@5.0.1: {}
 
@@ -3105,7 +3190,7 @@ snapshots:
       esbuild: 0.28.2
       get-tsconfig: 4.14.8
       loader-utils: 2.0.4
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
       webpack-sources: 3.8.1
 
   esbuild@0.28.2:
@@ -3151,20 +3236,20 @@ snapshots:
     dependencies:
       eventsource-parser: 4.1.3
 
-  express@5.3.0:
+  express@5.3.0(supports-color@8.1.1):
     dependencies:
       accepts: 2.0.0
-      body-parser: 2.4.0
+      body-parser: 2.4.0(supports-color@8.1.1)
       content-disposition: 2.0.1
       content-type: 2.1.0
       cookie: 0.7.2
       cookie-signature: 1.2.2
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       depd: 2.0.0
       encodeurl: 2.0.3
       escape-html: 1.0.3
       etag: 1.8.1
-      finalhandler: 2.1.1
+      finalhandler: 2.1.1(supports-color@8.1.1)
       fresh: 2.0.0
       http-errors: 2.0.1
       merge-descriptors: 2.0.0
@@ -3175,9 +3260,9 @@ snapshots:
       proxy-addr: 2.0.8
       qs: 6.16.3
       range-parser: 1.3.0
-      router: 2.3.0
-      send: 1.2.1
-      serve-static: 2.2.1
+      router: 2.3.0(supports-color@8.1.1)
+      send: 1.2.1(supports-color@8.1.1)
+      serve-static: 2.2.1(supports-color@8.1.1)
       statuses: 2.0.2
       type-is: 2.1.0
       vary: 1.1.2
@@ -3192,9 +3277,9 @@ snapshots:
     dependencies:
       to-regex-range: 5.0.1
 
-  finalhandler@2.1.1:
+  finalhandler@2.1.1(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       encodeurl: 2.0.3
       escape-html: 1.0.3
       on-finished: 2.4.2
@@ -3205,9 +3290,9 @@ snapshots:
 
   flat@5.0.2: {}
 
-  follow-redirects@1.16.3(debug@4.4.3):
+  follow-redirects@1.16.3(debug@4.4.3(supports-color@8.1.1)):
     optionalDependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
 
   form-data@4.0.7:
     dependencies:
@@ -3286,7 +3371,7 @@ snapshots:
       tapable: 2.3.6
     optionalDependencies:
       '@rspack/core': 2.3.7(@module-federation/runtime-tools@2.9.7)
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
 
   htmlparser2@6.1.0:
     dependencies:
@@ -3311,9 +3396,9 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
-  http-proxy-middleware@4.2.2:
+  http-proxy-middleware@4.2.2(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       httpxy: 0.5.6
       is-glob: 4.0.3
       is-plain-obj: 4.1.0
@@ -3321,17 +3406,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  https-proxy-agent@5.0.1:
+  https-proxy-agent@5.0.1(supports-color@8.1.1):
     dependencies:
-      agent-base: 6.0.2
-      debug: 4.4.3
+      agent-base: 6.0.2(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  https-proxy-agent@9.1.0:
+  https-proxy-agent@9.1.0(supports-color@8.1.1):
     dependencies:
       agent-base: 9.0.0
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       proxy-agent-negotiate: 1.1.0
     transitivePeerDependencies:
       - kerberos
@@ -3462,12 +3547,16 @@ snapshots:
     dependencies:
       mime-db: 1.54.0
 
-  minimizer-webpack-plugin@5.16.2(webpack@5.114.2):
+  minimizer-webpack-plugin@5.16.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack@5.114.2):
     dependencies:
       jest-worker: 27.5.1
       schema-utils: 4.8.7(webpack@5.114.2)
       terser: 5.51.4
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
+    optionalDependencies:
+      clean-css: 5.3.3
+      esbuild: 0.28.2
+      html-minifier-terser: 6.1.0
 
   ms@2.0.0: {}
 
@@ -3595,9 +3684,9 @@ snapshots:
 
   retry@0.13.1: {}
 
-  router@2.3.0:
+  router@2.3.0(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       depd: 2.0.0
       is-promise: 4.0.0
       parseurl: 1.3.3
@@ -3617,21 +3706,21 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
 
   schema-utils@4.8.7(webpack@5.114.2):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
 
-  send@1.2.1:
+  send@1.2.1(supports-color@8.1.1):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       encodeurl: 2.0.3
       escape-html: 1.0.3
       etag: 1.8.1
@@ -3645,11 +3734,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  serve-index@1.9.2:
+  serve-index@1.9.2(supports-color@8.1.1):
     dependencies:
       accepts: 1.3.9
       batch: 0.6.1
-      debug: 2.6.9
+      debug: 2.6.9(supports-color@8.1.1)
       escape-html: 1.0.3
       http-errors: 1.8.1
       mime-types: 2.1.35
@@ -3657,12 +3746,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  serve-static@2.2.1:
+  serve-static@2.2.1(supports-color@8.1.1):
     dependencies:
       encodeurl: 2.0.3
       escape-html: 1.0.3
       parseurl: 1.3.3
-      send: 1.2.1
+      send: 1.2.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -3752,6 +3841,17 @@ snapshots:
 
   tslib@2.9.1: {}
 
+  tsrs@7.1.0:
+    optionalDependencies:
+      '@tsrs/darwin-arm64': 7.1.0
+      '@tsrs/darwin-x64': 7.1.0
+      '@tsrs/linux-arm64-gnu': 7.1.0
+      '@tsrs/linux-arm64-musl': 7.1.0
+      '@tsrs/linux-x64-gnu': 7.1.0
+      '@tsrs/linux-x64-musl': 7.1.0
+      '@tsrs/win32-arm64': 7.1.0
+      '@tsrs/win32-x64': 7.1.0
+
   type-is@2.1.0:
     dependencies:
       content-type: 2.1.0
@@ -3809,11 +3909,11 @@ snapshots:
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
       webpack-merge: 6.0.1
     optionalDependencies:
       json5: 2.2.3
-      webpack-dev-server: 6.4.1(webpack-cli@7.3.3)(webpack@5.114.2)
+      webpack-dev-server: 6.4.1(supports-color@8.1.1)(webpack-cli@7.3.3)(webpack@5.114.2)
 
   webpack-dev-middleware@8.9.1(webpack@5.114.2):
     dependencies:
@@ -3821,13 +3921,13 @@ snapshots:
       mime-db: 1.54.0
       schema-utils: 4.8.7(webpack@5.114.2)
     optionalDependencies:
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  webpack-dev-server@6.4.1(webpack-cli@7.3.3)(webpack@5.114.2):
+  webpack-dev-server@6.4.1(supports-color@8.1.1)(webpack-cli@7.3.3)(webpack@5.114.2):
     dependencies:
       '@types/connect-history-api-fallback': 1.5.4
       '@types/express': 5.0.6
@@ -3836,21 +3936,21 @@ snapshots:
       '@types/serve-static': 2.2.0
       '@types/ws': 8.18.2
       bonjour-service: 1.4.4
-      compression: 1.8.2
+      compression: 1.8.2(supports-color@8.1.1)
       connect-history-api-fallback: 2.0.0
-      express: 5.3.0
-      http-proxy-middleware: 4.2.2
+      express: 5.3.0(supports-color@8.1.1)
+      http-proxy-middleware: 4.2.2(supports-color@8.1.1)
       launch-editor: 2.14.2
       open: 11.0.4
       parseurl: 1.3.3
       picomatch: 4.0.7
       schema-utils: 4.8.7(webpack@5.114.2)
-      serve-index: 1.9.2
+      serve-index: 1.9.2(supports-color@8.1.1)
       watchpack: 2.8.1
       webpack-dev-middleware: 8.9.1(webpack@5.114.2)
       ws: 8.23.4
     optionalDependencies:
-      webpack: 5.114.2(webpack-cli@7.3.3)
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
       webpack-cli: 7.3.3(json5@2.2.3)(webpack-dev-server@6.4.1)(webpack@5.114.2)
     transitivePeerDependencies:
       - bufferutil
@@ -3865,7 +3965,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.2(webpack-cli@7.3.3):
+  webpack@5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -3878,7 +3978,7 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(webpack@5.114.2)
+      minimizer-webpack-plugin: 5.16.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack@5.114.2)
       schema-utils: 4.8.7(webpack@5.114.2)
       tapable: 2.3.6
       watchpack: 2.8.1
@@ -3916,15 +4016,15 @@ snapshots:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
 
-  zephyr-agent@1.11.1:
+  zephyr-agent@1.11.1(supports-color@8.1.1):
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.4.0
-      axios: 1.22.0(debug@4.4.3)
+      axios: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       ci-info: 4.5.0
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@8.1.1)
       eventsource: 5.1.7
-      https-proxy-agent: 9.1.0
+      https-proxy-agent: 9.1.0(supports-color@8.1.1)
       jiti: 2.7.0
       jose: 6.3.1
       open: 11.0.4
@@ -3939,18 +4039,18 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
-  zephyr-webpack-plugin@1.11.1(webpack@5.114.2):
+  zephyr-webpack-plugin@1.11.1(supports-color@8.1.1)(webpack@5.114.2):
     dependencies:
-      webpack: 5.114.2(webpack-cli@7.3.3)
-      zephyr-agent: 1.11.1
-      zephyr-xpack-internal: 1.11.1
+      webpack: 5.114.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(webpack-cli@7.3.3)
+      zephyr-agent: 1.11.1(supports-color@8.1.1)
+      zephyr-xpack-internal: 1.11.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-xpack-internal@1.11.1:
+  zephyr-xpack-internal@1.11.1(supports-color@8.1.1):
     dependencies:
-      zephyr-agent: 1.11.1
+      zephyr-agent: 1.11.1(supports-color@8.1.1)
       zephyr-edge-contract: 1.11.1
     transitivePeerDependencies:
       - kerberos

@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2022",
     "lib": ["esnext", "dom"],
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
@@ -8,9 +8,9 @@
     "skipLibCheck": true,
     "jsx": "react-jsx",
     "module": "ESNext",
+    "rootDir": "src",
     "outDir": "dist",
-    "baseUrl": "src",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowUmdGlobalAccess": true,
     "allowSyntheticDefaultImports": true,
   },

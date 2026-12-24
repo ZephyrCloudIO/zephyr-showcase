@@ -1,5 +1,6 @@
 {
   "extends": "./host/tsconfig.app.json",
+  "compilerOptions": { "types": ["node"] },
   "include": [
     "shared",
     "*/src",

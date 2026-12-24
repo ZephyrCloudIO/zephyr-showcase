@@ -215,9 +215,9 @@ importers:
       process:
         specifier: ^0.11.10
         version: 0.11.10
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
 
   bundlers/react-rspack:
     dependencies:
@@ -249,9 +249,9 @@ importers:
       react-refresh:
         specifier: ^0.18.0
         version: 0.18.0
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       zephyr-rspack-plugin:
         specifier: ^1.11.1
         version: 1.11.1(@rspack/core@1.7.12(@swc/helpers@0.5.21))(supports-color@10.2.2)
@@ -280,9 +280,9 @@ importers:
       oxlint:
         specifier: ^1.98.0
         version: 1.99.0
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -308,9 +308,9 @@ importers:
       rolldown:
         specifier: 1.0.0-beta.46
         version: 1.0.0-beta.46(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       zephyr-rolldown-plugin:
         specifier: ^1.11.1
         version: 1.11.1(rolldown@1.0.0-beta.46(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3))(supports-color@10.2.2)
@@ -341,10 +341,10 @@ importers:
         version: 6.0.3(rollup@4.60.0)
       '@rollup/plugin-typescript':
         specifier: ^12.3.0
-        version: 12.3.0(rollup@4.60.0)(tslib@2.9.1)(typescript@5.9.3)
+        version: 12.3.0(rollup@4.60.0)(tslib@2.9.1)(typescript@6.0.3)
       '@svgr/rollup':
         specifier: ^8.1.0
-        version: 8.1.0(rollup@4.60.0)(supports-color@10.2.2)(typescript@5.9.3)
+        version: 8.1.0(rollup@4.60.0)(supports-color@10.2.2)(typescript@6.0.3)
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -358,8 +358,8 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2(postcss@8.5.35)
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   bundlers/tsdown:
     devDependencies:
@@ -478,10 +478,10 @@ importers:
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
-        version: 0.9.12(prettier@3.8.1)(typescript@5.9.3)
+        version: 0.9.12(prettier@3.8.1)(typescript@6.0.3)
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
       zephyr-astro-integration:
         specifier: ^1.11.1
         version: 1.11.1(astro@7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(supports-color@10.2.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
@@ -687,9 +687,9 @@ importers:
       rimraf:
         specifier: ^6.1.0
         version: 6.1.3
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       zephyr-modernjs-plugin:
         specifier: ^1.11.1
         version: 1.11.1(@modern-js/app-tools@2.70.8(@rspack/core@1.7.12(@swc/helpers@0.5.21))(@swc/core@1.15.8(@swc/helpers@0.5.21))(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.70.0)(styled-components@5.3.11(@babel/core@7.29.21(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1))(supports-color@10.2.2)(tsconfig-paths@4.2.0)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)(webpack-dev-server@5.2.2(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.105.1(@swc/core@1.15.8(@swc/helpers@0.5.21))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.25.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))))(supports-color@10.2.2)(zephyr-rspack-plugin@1.11.1(@rspack/core@1.7.12(@swc/helpers@0.5.21))(supports-color@10.2.2))
@@ -733,9 +733,9 @@ importers:
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
 
   frameworks/solid-vite:
     dependencies:
@@ -746,9 +746,9 @@ importers:
         specifier: ^1.11.1
         version: 1.11.1(rollup@4.70.0)(supports-color@10.2.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
     devDependencies:
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -772,11 +772,11 @@ importers:
         specifier: ^5.63.0
         version: 5.63.0
       svelte-check:
-        specifier: ^4.3.3
-        version: 4.4.5(picomatch@4.0.7)(svelte@5.63.0)(typescript@5.9.3)
+        specifier: ^4.8.2
+        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3)
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -832,9 +832,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.4.0(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -869,12 +869,12 @@ importers:
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       tsx:
         specifier: ^4.21.0
         version: 4.23.16
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
 
   server/hono-live-releases:
     dependencies:
@@ -894,9 +894,9 @@ importers:
       rolldown:
         specifier: 1.0.0-beta.46
         version: 1.0.0-beta.46(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@26.6.12)(happy-dom@21.0.4)(jsdom@26.1.0(supports-color@10.2.2))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
@@ -919,9 +919,9 @@ importers:
       nitro:
         specifier: ^3.0.261221-rc
         version: 3.0.261221-rc
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -934,9 +934,9 @@ importers:
       nitro:
         specifier: ^3.0.261221-rc
         version: 3.0.261221-rc
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -953,9 +953,9 @@ importers:
       nitro:
         specifier: ^3.0.261221-rc
         version: 3.0.261221-rc
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -971,9 +971,9 @@ importers:
       rolldown:
         specifier: 1.0.0-beta.46
         version: 1.0.0-beta.46(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       zephyr-rolldown-plugin:
         specifier: ^1.11.1
         version: 1.11.1(rolldown@1.0.0-beta.46(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3))(supports-color@10.2.2)
@@ -1002,12 +1002,12 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.4.0(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       tsx:
         specifier: ^4.21.0
         version: 4.23.16
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -1042,12 +1042,12 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.4.0(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       tsx:
         specifier: ^4.21.0
         version: 4.23.16
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -1085,12 +1085,12 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.4.0(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       tsx:
         specifier: ^4.21.0
         version: 4.23.16
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -6762,6 +6762,10 @@ packages:
     peerDependencies:
       acorn: ^8.9.0
 
+  '@sveltejs/load-config@0.2.4':
+    resolution: {integrity: sha512-7DhNT+Yc8xTaWsMpTRokkpr1WBuI/LGK2EI+s5m2f/5YkfP2IhRP6e6fzf3Q5CeuwFmBD64rNWxPPVdtCpcybQ==}
+    engines: {node: '>= 18.0.0'}
+
   '@sveltejs/vite-plugin-svelte@7.4.0':
     resolution: {integrity: sha512-axdrLTE4UTT2j7DNJpinwn/ltwKsnwCd+16Bpk1QDrECqbnijL9PBxe4yBduXldJ8PmToGsp1lne+7gFMI+O8g==}
     engines: {node: ^20.19 || ^22.12 || >=24}
@@ -7330,6 +7334,58 @@ packages:
 
   '@tsconfig/svelte@5.0.8':
     resolution: {integrity: sha512-UkNnw1/oFEfecR8ypyHIQuWYdkPvHiwcQ78sh+ymIiYoF+uc5H1UBetbjyqT+vgGJ3qQN6nhucJviX6HesWtKQ==}
+
+  '@tsrs/darwin-arm64@7.1.0':
+    resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@tsrs/darwin-x64@7.1.0':
+    resolution: {integrity: sha512-wN2Rc18yxrbfIg6GEultdmr7pGNlQYFUElk/5vpqJ0lhfjgb0oUhKHlucjLkDlhP85KoNuU6ZhSBTAyi5qQB4g==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    resolution: {integrity: sha512-/Ej76GLto1RIHJsQIKnkCqis0aIVi6BK0Y5WE+ZOAXCTlHiOOZFoQJP4BelIF5hM3wcO430xw/SkemjiuILPJw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    resolution: {integrity: sha512-ZK48+7ARSUJUQyEXZIPZb0lEYJa8sBkKOMzQybIxZg64yjFTvGomKb66n8dOJ+lywCm74J7SpJ3YxeZ5JTdqxA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    resolution: {integrity: sha512-V7kG7ZCcySzxBL5pGMbUhJjCkKvWqWLsnLijMHaaXMxTRl233RS2uezDWQEQPfn+fBtPSXDMCDmifLVh9G0Tvg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    resolution: {integrity: sha512-dWMDccdQ+/IRiwZ11dveCcTPSxAD+p97y8cYwa8gzolhITRUonSZeiHSZV5mTaCZ80yimL3BWWPjnAyMctFTrA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/win32-arm64@7.1.0':
+    resolution: {integrity: sha512-FNWE/8OiAMT/319tn12G2hPGETL9oVcJcK7E6KZg2JcQIntRaqrlhWgcSB3TRlYNN2WVqcTZPzKT3LCF/qfYPg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@tsrs/win32-x64@7.1.0':
+    resolution: {integrity: sha512-t8CVwCVu05ytGwcYdUv488VlPK/bOIiyO/6M/HCXVrW6vB/g8Yu2V82tpiqDzrOwb3C3BcCkEHTcIUFJfvgnKQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -15716,13 +15772,13 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  svelte-check@4.4.5:
-    resolution: {integrity: sha512-1bSwIRCvvmSHrlK52fOlZmVtUZgil43jNL/2H18pRpa+eQjzGt6e3zayxhp1S7GajPFKNM/2PMCG+DZFHlG9fw==}
+  svelte-check@4.8.2:
+    resolution: {integrity: sha512-4r+Oc1KGMGNdlZxOADANFc53Mlqp0mMqo4JCpgAN512EQQ/5HeCZYJLKpFFOc+lBTkBWSJ/zTJ/PhdciMXM2ZQ==}
     engines: {node: '>= 18.0.0'}
     hasBin: true
     peerDependencies:
-      svelte: ^4.0.0 || ^5.0.0-next.0
-      typescript: '>=5.0.0'
+      svelte: ^4.0.0 || ^5.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
 
   svelte@5.63.0:
     resolution: {integrity: sha512-tCXMsu5zRW6DY8VEoHUhC+FQrrq9zNWW0/TijEaP4RJVYildSl2M5MwWtYyE+NPBS45/sI571jeT6OGDH5Ts5Q==}
@@ -16112,6 +16168,11 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  tsrs@7.1.0:
+    resolution: {integrity: sha512-6jCusprYTL125HEU/mbIkbNgGSz7WUCS5Hc6hWdRMffyNhJLOp/C0g83wl6To6woL+zIc7PKpHbMWSkQU+1DFA==}
+    engines: {node: '>=16.20.0'}
+    hasBin: true
+
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
@@ -16177,6 +16238,11 @@ packages:
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -17429,12 +17495,12 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.3
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
-  '@astrojs/check@0.9.12(prettier@3.8.1)(typescript@5.9.3)':
+  '@astrojs/check@0.9.12(prettier@3.8.1)(typescript@6.0.3)':
     dependencies:
-      '@astrojs/language-server': 2.17.5(prettier@3.8.1)(typescript@5.9.3)
+      '@astrojs/language-server': 2.17.5(prettier@3.8.1)(typescript@6.0.3)
       chokidar: 5.0.0
       kleur: 4.1.5
-      typescript: 5.9.3
+      typescript: 6.0.3
       yargs: 18.2.1
     transitivePeerDependencies:
       - prettier
@@ -17505,23 +17571,23 @@ snapshots:
       unified: 11.0.5
       yaml: 2.9.1
 
-  '@astrojs/language-server@2.17.5(prettier@3.8.1)(typescript@5.9.3)':
+  '@astrojs/language-server@2.17.5(prettier@3.8.1)(typescript@6.0.3)':
     dependencies:
       '@astrojs/astro2tsx': 0.1.6
       '@astrojs/yaml2ts': 0.2.4
-      '@volar/kit': 2.4.36(typescript@5.9.3)
+      '@volar/kit': 2.4.36(typescript@6.0.3)
       '@volar/language-core': 2.4.36
-      '@volar/language-server': 2.4.36(typescript@5.9.3)
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
+      '@volar/language-server': 2.4.36(typescript@6.0.3)
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
       muggle-string: 1.0.6
       tinyglobby: 0.2.17
-      volar-service-css: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))
-      volar-service-emmet: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))
-      volar-service-html: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))
-      volar-service-prettier: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(prettier@3.8.1)
-      volar-service-typescript: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(typescript@5.9.3)
-      volar-service-typescript-twoslash-queries: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(typescript@5.9.3)
-      volar-service-yaml: 0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))
+      volar-service-css: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))
+      volar-service-emmet: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))
+      volar-service-html: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))
+      volar-service-prettier: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(prettier@3.8.1)
+      volar-service-typescript: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(typescript@6.0.3)
+      volar-service-typescript-twoslash-queries: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(typescript@6.0.3)
+      volar-service-yaml: 0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))
       vscode-html-languageservice: 5.6.2
       vscode-uri: 3.2.0
     optionalDependencies:
@@ -20755,7 +20821,7 @@ snapshots:
       '@rsbuild/plugin-sass': 1.5.0(@rsbuild/core@1.7.3)
       '@rsbuild/plugin-source-build': 1.0.4(@rsbuild/core@1.7.3)
       '@rsbuild/plugin-styled-components': 1.6.0(@rsbuild/core@1.7.3)
-      '@rsbuild/plugin-svgr': 1.3.0(@rsbuild/core@1.7.3)(supports-color@10.2.2)(typescript@5.9.3)
+      '@rsbuild/plugin-svgr': 1.3.0(@rsbuild/core@1.7.3)(supports-color@10.2.2)(typescript@6.0.3)
       '@rsbuild/plugin-toml': 1.1.2(@rsbuild/core@1.7.3)
       '@rsbuild/plugin-type-check': 1.3.4(@rsbuild/core@1.7.3)(@rspack/core@1.7.12(@swc/helpers@0.5.21))(typescript@5.9.3)
       '@rsbuild/plugin-typed-css-modules': 1.2.1(@rsbuild/core@1.7.3)
@@ -22363,11 +22429,11 @@ snapshots:
     optionalDependencies:
       rollup: 4.60.0
 
-  '@rollup/plugin-typescript@12.3.0(rollup@4.60.0)(tslib@2.9.1)(typescript@5.9.3)':
+  '@rollup/plugin-typescript@12.3.0(rollup@4.60.0)(tslib@2.9.1)(typescript@6.0.3)':
     dependencies:
       '@rollup/pluginutils': 5.3.0(rollup@4.60.0)
       resolve: 1.22.11
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       rollup: 4.60.0
       tslib: 2.9.1
@@ -22713,13 +22779,13 @@ snapshots:
     optionalDependencies:
       '@rsbuild/core': 1.7.3
 
-  '@rsbuild/plugin-svgr@1.3.0(@rsbuild/core@1.7.3)(supports-color@10.2.2)(typescript@5.9.3)':
+  '@rsbuild/plugin-svgr@1.3.0(@rsbuild/core@1.7.3)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@rsbuild/core': 1.7.3
       '@rsbuild/plugin-react': 1.4.5(@rsbuild/core@1.7.3)
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@5.9.3)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(supports-color@10.2.2)
-      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(typescript@5.9.3)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)
+      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
       deepmerge: 4.3.1
       loader-utils: 3.3.1
     transitivePeerDependencies:
@@ -23285,6 +23351,8 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
+  '@sveltejs/load-config@0.2.4': {}
+
   '@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.97.3)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       obug: 3.0.0
@@ -23336,12 +23404,12 @@ snapshots:
       '@svgr/babel-plugin-transform-react-native-svg': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
       '@svgr/babel-plugin-transform-svg-component': 8.0.0(@babel/core@7.29.21(supports-color@10.2.2))
 
-  '@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3)':
+  '@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
       camelcase: 6.3.0
-      cosmiconfig: 8.3.6(typescript@5.9.3)
+      cosmiconfig: 8.3.6(typescript@6.0.3)
       snake-case: 3.0.4
     transitivePeerDependencies:
       - supports-color
@@ -23352,26 +23420,26 @@ snapshots:
       '@babel/types': 7.29.8
       entities: 4.5.0
 
-  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(supports-color@10.2.2)':
+  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.21(supports-color@10.2.2))
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@5.9.3)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
       '@svgr/hast-util-to-babel-ast': 8.0.0
       svg-parser: 2.0.4
     transitivePeerDependencies:
       - supports-color
 
-  '@svgr/plugin-svgo@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(typescript@5.9.3)':
+  '@svgr/plugin-svgo@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@5.9.3)
-      cosmiconfig: 8.3.6(typescript@5.9.3)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
+      cosmiconfig: 8.3.6(typescript@6.0.3)
       deepmerge: 4.3.1
       svgo: 3.3.5
     transitivePeerDependencies:
       - typescript
 
-  '@svgr/rollup@8.1.0(rollup@4.60.0)(supports-color@10.2.2)(typescript@5.9.3)':
+  '@svgr/rollup@8.1.0(rollup@4.60.0)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@babel/plugin-transform-react-constant-elements': 7.27.1(@babel/core@7.29.21(supports-color@10.2.2))
@@ -23379,9 +23447,9 @@ snapshots:
       '@babel/preset-react': 7.28.5(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
       '@babel/preset-typescript': 7.28.5(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
       '@rollup/pluginutils': 5.3.0(rollup@4.60.0)
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@5.9.3)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(supports-color@10.2.2)
-      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(typescript@5.9.3)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)
+      '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
     transitivePeerDependencies:
       - rollup
       - supports-color
@@ -23914,6 +23982,30 @@ snapshots:
 
   '@tsconfig/svelte@5.0.8': {}
 
+  '@tsrs/darwin-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/darwin-x64@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/win32-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/win32-x64@7.1.0':
+    optional: true
+
   '@tybys/wasm-util@0.10.5':
     dependencies:
       tslib: 2.9.1
@@ -24315,6 +24407,15 @@ snapshots:
       vscode-languageserver-textdocument: 1.0.16
       vscode-uri: 3.2.0
 
+  '@volar/kit@2.4.36(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+      '@volar/typescript': 2.4.36(typescript@6.0.3)
+      typesafe-path: 0.2.2
+      typescript: 6.0.3
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+
   '@volar/language-core@2.4.36':
     dependencies:
       '@volar/source-map': 2.4.36
@@ -24333,6 +24434,20 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
+  '@volar/language-server@2.4.36(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-core': 2.4.36
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+      '@volar/typescript': 2.4.36(typescript@6.0.3)
+      path-browserify: 1.0.1
+      request-light: 0.7.0
+      vscode-languageserver: 9.0.1
+      vscode-languageserver-protocol: 3.18.7
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3
+
   '@volar/language-service@2.4.36(typescript@5.9.3)':
     dependencies:
       '@volar/language-core': 2.4.36
@@ -24341,6 +24456,15 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       typescript: 5.9.3
+
+  '@volar/language-service@2.4.36(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-core': 2.4.36
+      vscode-languageserver-protocol: 3.18.7
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3
 
   '@volar/source-map@2.4.36': {}
 
@@ -24361,6 +24485,15 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       typescript: 5.9.3
+
+  '@volar/typescript@2.4.36(typescript@6.0.3)':
+    dependencies:
+      '@volar/language-core': 2.4.36
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+      path-browserify: 1.0.1
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      typescript: 6.0.3
 
   '@vscode/emmet-helper@2.11.0':
     dependencies:
@@ -26202,14 +26335,14 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cosmiconfig@8.3.6(typescript@5.9.3):
+  cosmiconfig@8.3.6(typescript@6.0.3):
     dependencies:
       import-fresh: 3.3.1
       js-yaml: 4.3.3
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   cosmiconfig@9.0.0(typescript@5.9.3):
     dependencies:
@@ -34228,15 +34361,16 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte-check@4.4.5(picomatch@4.0.7)(svelte@5.63.0)(typescript@5.9.3):
+  svelte-check@4.8.2(picomatch@4.0.7)(svelte@5.63.0)(typescript@6.0.3):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
+      '@sveltejs/load-config': 0.2.4
       chokidar: 4.0.3
       fdir: 6.5.0(picomatch@4.0.7)
       picocolors: 1.1.1
       sade: 1.8.1
       svelte: 5.63.0
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - picomatch
 
@@ -34766,6 +34900,17 @@ snapshots:
 
   tslib@2.9.1: {}
 
+  tsrs@7.1.0:
+    optionalDependencies:
+      '@tsrs/darwin-arm64': 7.1.0
+      '@tsrs/darwin-x64': 7.1.0
+      '@tsrs/linux-arm64-gnu': 7.1.0
+      '@tsrs/linux-arm64-musl': 7.1.0
+      '@tsrs/linux-x64-gnu': 7.1.0
+      '@tsrs/linux-x64-musl': 7.1.0
+      '@tsrs/win32-arm64': 7.1.0
+      '@tsrs/win32-x64': 7.1.0
+
   tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
@@ -34839,6 +34984,8 @@ snapshots:
   typescript-memoize@1.1.1: {}
 
   typescript@5.9.3: {}
+
+  typescript@6.0.3: {}
 
   uc.micro@2.1.0: {}
 
@@ -35313,22 +35460,22 @@ snapshots:
 
   void-elements@3.1.0: {}
 
-  volar-service-css@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3)):
+  volar-service-css@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3)):
     dependencies:
       vscode-css-languageservice: 6.3.10
       vscode-languageserver-textdocument: 1.0.16
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
 
-  volar-service-emmet@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3)):
+  volar-service-emmet@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3)):
     dependencies:
       '@emmetio/css-parser': 0.4.1
       '@emmetio/html-matcher': 1.3.0
       '@vscode/emmet-helper': 2.11.0
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
 
   volar-service-html@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3)):
     dependencies:
@@ -35338,19 +35485,27 @@ snapshots:
     optionalDependencies:
       '@volar/language-service': 2.4.36(typescript@5.9.3)
 
-  volar-service-prettier@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(prettier@3.8.1):
+  volar-service-html@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3)):
+    dependencies:
+      vscode-html-languageservice: 5.6.2
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+
+  volar-service-prettier@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(prettier@3.8.1):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
       prettier: 3.8.1
 
-  volar-service-typescript-twoslash-queries@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(typescript@5.9.3):
+  volar-service-typescript-twoslash-queries@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(typescript@6.0.3):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
-      typescript: 5.9.3
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+      typescript: 6.0.3
 
   volar-service-typescript@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
@@ -35364,12 +35519,24 @@ snapshots:
       '@volar/language-service': 2.4.36(typescript@5.9.3)
       typescript: 5.9.3
 
-  volar-service-yaml@0.0.72(@volar/language-service@2.4.36(typescript@5.9.3)):
+  volar-service-typescript@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3))(typescript@6.0.3):
+    dependencies:
+      path-browserify: 1.0.1
+      semver: 7.8.6
+      typescript-auto-import-cache: 0.3.6
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-nls: 5.2.0
+      vscode-uri: 3.2.0
+    optionalDependencies:
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
+      typescript: 6.0.3
+
+  volar-service-yaml@0.0.72(@volar/language-service@2.4.36(typescript@6.0.3)):
     dependencies:
       vscode-uri: 3.2.0
       yaml-language-server: 1.24.0
     optionalDependencies:
-      '@volar/language-service': 2.4.36(typescript@5.9.3)
+      '@volar/language-service': 2.4.36(typescript@6.0.3)
 
   vscode-css-languageservice@6.3.10:
     dependencies:

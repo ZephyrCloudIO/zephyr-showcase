@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm typecheck && pnpm -r --filter './*' --filter '!./host' --workspace-concurrency=1 run build && pnpm -C host build",
-    "typecheck": "tsc",
+    "typecheck": "tsrs",
     "test": "playwright test"
   },
   "keywords": [
@@ -32,7 +32,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2",
+    "tsrs": "^7.1.0",
     "zephyr-rsbuild-plugin": "^1.11.1"
   },
   "packageManager": "pnpm@12.30.1"

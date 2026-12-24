@@ -6,7 +6,7 @@
   "scripts": {
     "build": "pnpm typecheck && pnpm -r --filter \"nl-rsbuild-*\" --filter \"!nl-rsbuild-host\" --workspace-concurrency=1 run build && pnpm --filter nl-rsbuild-host build",
     "dev": "pnpm -r --parallel run dev",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "test": "playwright test"
   },
   "keywords": [
@@ -28,7 +28,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2",
+    "tsrs": "^7.1.0",
     "@module-federation/rsbuild-plugin": "^2.9.7",
     "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",

@@ -82,6 +82,8 @@ pnpm build    # Builds and deploys to Zephyr Cloud
 ### 6. Code standards
 
 - TypeScript preferred over JavaScript
+- Check types with `tsrs`, the Rust port of the TypeScript 7 compiler. Use the `typescript` package only when a tool imports it.
+  Examples are Angular, `svelte-check`, `astro check`, `ember-tsc`, `typescript-eslint` and `@rollup/plugin-typescript`.
 - Use the Zephyr bundler plugin for your bundler
 - Keep examples minimal — demonstrate one concept clearly
 - No custom CSS frameworks — vanilla CSS or Tailwind only
@@ -91,7 +93,7 @@ pnpm build    # Builds and deploys to Zephyr Cloud
 
 Examples use the same version range for the same tool. CI runs `pnpm -C scripts check-versions` to find differences.
 
-- **One range for each major version.** All examples on Vite 7 use the same Vite 7 range. An example can stay on an older major version.
+- **One range for each major version.** All examples on Vite 8 use the same Vite 8 range. An example can stay on an older major version.
   Before 1.0.0, a minor version counts as a major version.
 - **Use a caret range**, such as `^19.3.1`. Use `~` or an exact version only when the tool needs it.
   Angular, for example, needs the same version for all its packages.
