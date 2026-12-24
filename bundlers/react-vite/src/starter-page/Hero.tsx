@@ -11,16 +11,15 @@ export interface StackItem {
 }
 
 interface HeroProps {
-  title: string;
+  headline: string;
+  tagline: string;
   slug: string;
-  /** The tool whose config the reader keeps. */
-  tool: string;
   stack: StackItem[];
 }
 
 const ZEPHYR: StackItem = { name: 'Zephyr Cloud', href: LINKS.site, logo: <ZephyrLogo /> };
 
-export function Hero({ title, slug, tool, stack }: HeroProps) {
+export function Hero({ headline, tagline, slug, stack }: HeroProps) {
   const command = degitCommand(slug);
 
   return (
@@ -39,11 +38,8 @@ export function Hero({ title, slug, tool, stack }: HeroProps) {
       <p className="zw-slug">
         <code>{slug}</code> · Standalone starter
       </p>
-      <h1>Ship {title} to the Edge in Seconds</h1>
-      <p className="zw-tagline">
-        Add one plugin. Every build becomes an immutable, versioned edge deployment with instant
-        rollback. You keep your {tool} config and your pipeline.
-      </p>
+      <h1>{headline}</h1>
+      <p className="zw-tagline">{tagline}</p>
       <ul className="zw-pills">
         {[...stack, { name: 'TypeScript', logo: <TypeScriptLogo /> }, ZEPHYR].map(
           ({ name, logo }) => (

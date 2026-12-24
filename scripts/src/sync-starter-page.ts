@@ -10,7 +10,13 @@ const SOURCE = "packages/starter-page";
 
 // These starters build the page from their own components. The script owns every file in
 // src/starter-page: the content, the CSS, the logos and, for React, the components.
-const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] }[] = [
+const COMPONENT_STARTERS: {
+  directory: string;
+  react?: boolean;
+  logos: string[];
+  /** Set this when the server code cannot import SVG files. The logos then go here. */
+  publicDirectory?: string;
+}[] = [
   { directory: "bundlers/parcel-react/src/starter-page", react: true, logos: ["parcel.png", "react.svg"] },
   { directory: "bundlers/react-rspack/src/starter-page", react: true, logos: ["react.svg", "rspack.svg"] },
   { directory: "bundlers/react-vite/src/starter-page", react: true, logos: ["react.svg", "vite.svg"] },
@@ -24,6 +30,9 @@ const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] 
     directory: "frameworks/angular-vite/src/starter-page",
     logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
   },
+  { directory: "server/ssr-html-shell/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-html-shell/public" },
+  { directory: "server/ssr-release-pinning/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-release-pinning/public" },
+  { directory: "server/ssr-snapshot-assets/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-snapshot-assets/public" },
 ];
 
 // These starters still insert the HTML string from zephyr-welcome.ts.
@@ -35,9 +44,6 @@ const HTML_STARTERS = [
   "server/nitro-elysia/src",
   "server/nitro-hello-world/src",
   "server/nitro-hono/src",
-  "server/ssr-html-shell/src",
-  "server/ssr-release-pinning/src",
-  "server/ssr-snapshot-assets/src",
 ];
 const JAVASCRIPT_STARTERS = ["frameworks/ember-vite/app"];
 
@@ -46,13 +52,9 @@ const copies = new Map<string, string | Buffer>();
 const obsolete: string[] = [];
 
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
-for (const { directory, react, logos } of COMPONENT_STARTERS) {
-  const files = [
-    "content.ts",
-    "starter-page.css",
-    ...logos.map((logo) => `logos/${logo}`),
-    ...(react ? components : []),
-  ];
+for (const { directory, react, logos, publicDirectory } of COMPONENT_STARTERS) {
+  for (const logo of logos) copies.set(join(publicDirectory ?? join(directory, "logos"), logo), read(`logos/${logo}`));
+  const files = ["content.ts", "starter-page.css", ...(react ? components : [])];
   for (const file of files) copies.set(join(directory, file), read(file));
   for (const entry of globSync("**/*", { cwd: join(ROOT_PATH, directory), withFileTypes: true })) {
     const file = join(entry.parentPath, entry.name).slice(ROOT_PATH.length + 1);

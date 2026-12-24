@@ -123,6 +123,7 @@ Each starter builds the page from its own framework's components:
 
 - The copies are in `src/starter-page`. Do not edit or add files there. Change the source, then run `pnpm -C scripts sync-starter-page`
 - Import the CSS and the logos in the starter, not in the shared React components. Bundlers load these files in different ways
+- If the server code cannot import SVG files, set `publicDirectory`. The script then copies the logos there, as in `server/ssr-html-shell`
 - Put components for other frameworks in the starter itself, for example `frameworks/angular-vite/src/app`
 - Do not insert the page as an HTML string
 - Add a new starter to `COMPONENT_STARTERS` in `scripts/src/sync-starter-page.ts`
