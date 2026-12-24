@@ -18,6 +18,10 @@ const config = defineConfig({
   module: {
     rules: [
       {
+        test: /\.css$/,
+        type: "css"
+      },
+      {
         test: /\.svg$/,
         type: "asset"
       },
@@ -60,9 +64,6 @@ const config = defineConfig({
         minimizerOptions: { targets }
       })
     ]
-  },
-  experiments: {
-    css: true
   }
 })
 
