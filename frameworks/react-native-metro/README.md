@@ -94,6 +94,8 @@ React Native 0.88 uses Metro 0.87. Two packages do not accept that version yet. 
 
 Keep the `metro` packages in each `package.json` on the same version as the exception.
 
+This example stays on React Native 0.88 because React Native 0.89 needs Metro 0.88. With `@module-federation/metro` 2.9.7 and Metro 0.88, a release remote requests its exposed module at the wrong URL and cannot load it. You can update when a stable `@module-federation/metro` release contains [pull request 5420](https://github.com/module-federation/core/pull/5420) and accepts Metro 0.88.
+
 ## Learn more
 
 - [Zephyr Cloud documentation](https://docs.zephyr-cloud.io)
