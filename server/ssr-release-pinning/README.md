@@ -47,6 +47,8 @@ GET https://api.zephyr-cloud.io/v2/builder-public-api/resolve
 
 This public endpoint is the same one the bundler plugins use for `zephyr:dependencies`. `url_mode=version` returns the immutable version URL behind the environment, rather than the environment's own mutable URL, so the result can be compared to the pinned build. The answer is refreshed every 15 seconds by [`server/stale-cache.ts`](server/stale-cache.ts). If the API can't be reached, the server keeps serving the last build it resolved, and the HTML shell is cached the same way, as described in [When Zephyr is unreachable](../ssr-html-shell#when-zephyr-is-unreachable).
 
+> **Private apps:** this server sends no token. Without a token, the resolver returns 404 for each environment, tag or version range of a private app, and the server returns HTTP 502. Leave `ZEPHYR_SELECTOR` empty if your app is private.
+
 **3. The server renders only what it matches.** When the resolved build is the pinned one, the page is server-rendered as usual. When Zephyr has moved on, for example right after a release or rollback and before the server redeploys, the server returns the shell untouched and the browser renders it. Users get a working page from the new release immediately, and server rendering resumes once a matching server is deployed. Every response says which path it took:
 
 ```text

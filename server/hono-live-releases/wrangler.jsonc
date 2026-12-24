@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hono-live-releases",
+  "main": "hosts/worker.ts",
+  "compatibility_date": "2026-10-01",
+  // Dynamic Workers. A deployed Worker needs the Workers Paid plan to use this binding.
+  "worker_loaders": [{ "binding": "LOADER" }],
+  "vars": {
+    // The production environment of this example. Set your own environment URL to run your own code.
+    "RELEASE_URL": "https://production-hono-live-releases-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app",
+    "ALLOWED_RELEASE_HOSTS": "zephyrcloud.app",
+    "CHECK_MS": "2000"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "hono-live-releases",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env hosts/node.ts",
+    "dev:worker": "wrangler dev",
+    "build": "rolldown --config rolldown.config.ts",
+    "deploy:cloudflare": "wrangler deploy",
+    "test": "pnpm test:release && pnpm test:hosts",
+    "test:release": "vitest run",
+    "test:hosts": "node --test 'test/*-host.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^4.13.27"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.1",
+    "@types/node": "^24.19.5",
+    "rolldown": "1.0.0-beta.46",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.151.0",
+    "zephyr-rolldown-plugin": "^1.11.1"
+  }
+}

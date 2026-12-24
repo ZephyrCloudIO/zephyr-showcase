@@ -45,7 +45,7 @@ complexity: beginner              # beginner | intermediate | advanced
 ```
 
 **Allowed values:**
-- `framework`: react, angular, solid, svelte, ember, astro, tanstack, nitro, node, qwik, vue
+- `framework`: react, angular, solid, svelte, ember, astro, tanstack, nitro, node, hono, qwik, vue
 - `bundler`: vite, webpack, rspack, rsbuild, rollup, rolldown, metro, repack, turbopack, parcel, tsdown, nitro
 - `features`: module-federation, ssr, ssg, edge, monorepo, typescript
 
