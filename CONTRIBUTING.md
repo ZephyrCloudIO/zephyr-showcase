@@ -154,7 +154,15 @@ Each starter builds the page from its own framework's components:
 - Add an example that cannot build without a deployment to the `if` of the `Build` step in
   `.github/workflows/check-standalone.yml`
 
-### 10. What NOT to do
+### 10. Make the Zephyr app public
+
+A new Zephyr app is private, also in our public `zephyrcloudio/zephyr-showcase` project.
+The public resolver returns 404 for a private app, so other people cannot use its environments and tags.
+
+After the first deployment of a new example, a maintainer must set each of its apps in `zephyrcloudio/zephyr-showcase` to public.
+An example with Module Federation has one app for the host and one for each remote.
+
+### 11. What NOT to do
 
 - Create a new top-level category without discussion
 - Add examples that don't integrate with Zephyr Cloud
@@ -164,7 +172,7 @@ Each starter builds the page from its own framework's components:
 - Skip README front matter — CI will reject your PR
 - Manually edit `templates.json` or root `README.md` — both are auto-generated
 
-### 11. PR checklist
+### 12. PR checklist
 
 - [ ] Example is in the correct category folder
 - [ ] Directory name follows `{framework}-{bundler}` convention
@@ -173,6 +181,7 @@ Each starter builds the page from its own framework's components:
 - [ ] `pnpm install && pnpm dev` works locally
 - [ ] `pnpm typecheck` succeeds
 - [ ] `pnpm build` succeeds
+- [ ] Each new app in `zephyrcloudio/zephyr-showcase` is public
 - [ ] `pnpm -C scripts check-versions` passes
 - [ ] No secrets or tokens in committed files
 - [ ] CI passes (lint, build, README validation)

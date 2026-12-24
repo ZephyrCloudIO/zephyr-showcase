@@ -10,6 +10,8 @@ export interface RenderConfig {
   /** Allow `?zephyr=<selector>` to preview another tag or environment. */
   ZEPHYR_ALLOW_OVERRIDE?: string;
   ZEPHYR_API?: string;
+  /** Secret. Zephyr needs it to resolve a selector of a private app. */
+  ZEPHYR_API_TOKEN?: string;
   /** Shown on the page, e.g. "Node.js v24.11.0" or "Cloudflare Workers". */
   RUNTIME: string;
 }
@@ -23,8 +25,13 @@ export async function renderPage(url: URL, config: RenderConfig): Promise<Respon
   try {
     const override =
       config.ZEPHYR_ALLOW_OVERRIDE === 'true' ? url.searchParams.get('zephyr') : null;
-    const release = await resolveRelease(override || config.ZEPHYR_SELECTOR, config.ZEPHYR_API);
+    const release = await resolveRelease(override || config.ZEPHYR_SELECTOR, {
+      api: config.ZEPHYR_API,
+      token: config.ZEPHYR_API_TOKEN,
+    });
     headers.set('x-zephyr-origin', release.origin);
+    // A CDN in front of this server must not store what Zephyr marked as private.
+    if (release.isPrivate) headers.set('cache-control', 'private, no-store');
 
     // Files live on Zephyr: send any path with an extension to the selected build.
     if (/\.[a-z0-9]+$/i.test(url.pathname)) {

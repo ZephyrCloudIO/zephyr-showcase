@@ -14,6 +14,7 @@
     "dev:ssr": "pnpm build && pnpm start",
     "test": "pnpm build && pnpm test:deployed",
     "test:deployed": "playwright test",
+    "test:unit": "node --test host/server/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

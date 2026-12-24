@@ -63,6 +63,7 @@ jobs:
           pnpm -C frameworks/tanstack-start test
           pnpm -C server/node-clear-cache test
           pnpm -C server/hono-live-releases test
+          pnpm -C server/ssr-release-pinning test
 
   # module.clearCache() is only in Node.js nightly builds. The `starters` job tests Node.js without it.
   node-nightly:
@@ -136,6 +137,7 @@ jobs:
       # `lint` rewrites files in react-native-repack. `lint:check` does not.
       - run: pnpm run --if-present ${{ matrix.example == 'frameworks/react-native-repack' && 'lint:check' || 'lint' }}
       - run: pnpm run --if-present boundaries
+      - run: pnpm run --if-present test:unit
 
   # One stable name for the branch rules. The matrix names change with the examples.
   all-examples:

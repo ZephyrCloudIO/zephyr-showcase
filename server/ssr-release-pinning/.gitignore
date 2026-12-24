@@ -27,4 +27,5 @@ dist-ssr
 dist-server
 .wrangler
 .env
+.dev.vars
 server/zephyr-deployment.json

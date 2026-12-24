@@ -9,6 +9,7 @@
     "dev:worker": "wrangler dev",
     "build": "pnpm build:client && pnpm typecheck && pnpm build:server",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "build:client": "vite build",
     "build:server": "vite build --config vite.server.config.ts",
     "start": "node --env-file-if-exists=.env dist-server/server.mjs",
@@ -28,6 +29,7 @@
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vite-plugin-zephyr": "^1.11.1",
+    "vitest": "^4.1.12",
     "wrangler": "^4.177.0"
   }
 }

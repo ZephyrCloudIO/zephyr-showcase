@@ -6,6 +6,7 @@ const config: RenderConfig = {
   ZEPHYR_SELECTOR: process.env.ZEPHYR_SELECTOR,
   ZEPHYR_ALLOW_OVERRIDE: process.env.ZEPHYR_ALLOW_OVERRIDE,
   ZEPHYR_API: process.env.ZEPHYR_API,
+  ZEPHYR_API_TOKEN: process.env.ZEPHYR_API_TOKEN,
   RUNTIME: process.env.RUNTIME_LABEL ?? `Fastify on Node.js ${process.version}`,
 };
 
