@@ -13,6 +13,8 @@ const SOURCE = "packages/starter-page";
 const COMPONENT_STARTERS: {
   directory: string;
   react?: boolean;
+  /** Set this when the starter has no TypeScript source files. */
+  javascript?: boolean;
   logos: string[];
   /** Set this when the server code cannot import SVG files. The logos then go here. */
   publicDirectory?: string;
@@ -30,6 +32,7 @@ const COMPONENT_STARTERS: {
     directory: "frameworks/angular-vite/src/starter-page",
     logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
   },
+  { directory: "frameworks/ember-vite/app/starter-page", javascript: true, logos: ["ember.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/solid-vite/src/starter-page", logos: ["solid.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/svelte-vite/src/starter-page", logos: ["svelte.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
   { directory: "server/ssr-html-shell/src/starter-page", react: true, logos: ["react.svg", "vite.svg"], publicDirectory: "server/ssr-html-shell/public" },
@@ -45,16 +48,19 @@ const HTML_STARTERS = [
   "server/nitro-hello-world/src",
   "server/nitro-hono/src",
 ];
-const JAVASCRIPT_STARTERS = ["frameworks/ember-vite/app"];
 
 const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file));
 const copies = new Map<string, string | Buffer>();
 const obsolete: string[] = [];
 
+const contentJavaScript = ts.transpileModule(read("content.ts").toString(), {
+  compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
+}).outputText;
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
-for (const { directory, react, logos, publicDirectory } of COMPONENT_STARTERS) {
+for (const { directory, react, javascript, logos, publicDirectory } of COMPONENT_STARTERS) {
   for (const logo of logos) copies.set(join(publicDirectory ?? join(directory, "logos"), logo), read(`logos/${logo}`));
-  const files = ["content.ts", "starter-page.css", ...(react ? components : [])];
+  if (javascript) copies.set(join(directory, "content.js"), contentJavaScript);
+  const files = ["starter-page.css", ...(javascript ? [] : ["content.ts"]), ...(react ? components : [])];
   for (const file of files) copies.set(join(directory, file), read(file));
   for (const entry of globSync("**/*", { cwd: join(ROOT_PATH, directory), withFileTypes: true })) {
     const file = join(entry.parentPath, entry.name).slice(ROOT_PATH.length + 1);
@@ -63,12 +69,7 @@ for (const { directory, react, logos, publicDirectory } of COMPONENT_STARTERS) {
 }
 
 const page = read(PAGE).toString();
-// The JavaScript copy has no type annotations. The TypeScript copies are checked instead.
-const javascript = `// @ts-nocheck\n${ts.transpileModule(page, {
-  compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
-}).outputText}`;
 for (const directory of HTML_STARTERS) copies.set(join(directory, PAGE), page);
-for (const directory of JAVASCRIPT_STARTERS) copies.set(join(directory, "zephyr-welcome.js"), javascript);
 
 const check = process.argv.includes("--check");
 let stale = 0;
