@@ -21,7 +21,7 @@ Use Node.js 26 and pnpm 12.
 npx degit ZephyrCloudIO/zephyr-showcase/frameworks/ember-vite my-app
 cd my-app
 pnpm install
-pnpm start
+pnpm dev
 ```
 
 The dev server prints its local URL.
@@ -35,13 +35,13 @@ The dev server prints its local URL.
 
 ## Commands
 
-| Command | Result |
-| --- | --- |
-| `pnpm start` | Starts the dev server |
-| `pnpm build` | Builds the app and deploys it |
-| `pnpm lint` | Checks JavaScript, templates, CSS and formatting |
+| Command         | Result                                                           |
+| --------------- | ---------------------------------------------------------------- |
+| `pnpm dev`      | Starts the dev server                                            |
+| `pnpm build`    | Builds the app and deploys it                                    |
+| `pnpm lint`     | Checks JavaScript, templates, CSS and formatting                 |
 | `pnpm lint:fix` | Fixes the lint and formatting problems that have automatic fixes |
-| `pnpm test` | Runs the lint checks and the tests in Chrome. Its Vite build also deploys the app. |
+| `pnpm test`     | Runs the tests in Chrome. Its Vite build also deploys the app.   |
 
 ## Deploy
 

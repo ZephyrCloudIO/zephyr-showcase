@@ -41,3 +41,6 @@ minimumReleaseAgeExclude:
 overrides:
   # @rspress/runtime 1 uses 6.x. Remove when frameworks/rspress moves to Rspress 2.
   "react-router-dom@>=6 <6.30.6": "6.30.6"
+  # tiny-lr 2 (from ember-cli) uses faye-websocket 0.11, which needs a websocket-driver with a critical alert.
+  # Only `ember serve` loads it. Remove when ember-cli no longer brings faye-websocket 0.11.
+  "faye-websocket@<0.12": "0.12.0"
