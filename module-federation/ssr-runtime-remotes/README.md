@@ -31,7 +31,7 @@ The channel controls simulate design changes in this tab. They do not change Zep
 
 ## Quick Start
 
-Use Node.js 24 and pnpm 12. Sign in to Zephyr before you deploy.
+Use Node.js 26 and pnpm 12. Sign in to Zephyr before you deploy.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/module-federation/ssr-runtime-remotes my-app

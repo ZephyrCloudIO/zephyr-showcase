@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: "24"
+  NODE_VERSION: "26"
   # The root install covers the starters. Without this, `pnpm -C <starter>` installs that starter again.
   pnpm_config_verify_deps_before_run: "false"
   ZE_FAIL_BUILD: true

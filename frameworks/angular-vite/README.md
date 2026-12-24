@@ -23,7 +23,7 @@ An Angular application built with Vite bundler, showcasing fast development expe
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm (recommended) or npm
 
 ## Getting Started

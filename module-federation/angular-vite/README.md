@@ -19,7 +19,7 @@ The Zephyr runtime resolves deployed URLs. Development uses the local servers.
 
 ## Run the store
 
-Use Node.js 24 and pnpm 12. Sign in to Zephyr when prompted.
+Use Node.js 26 and pnpm 12. Sign in to Zephyr when prompted.
 The [storefront package](https://www.npmjs.com/package/zephyr-examples-storefront) supplies the views, catalog, styles and photos.
 [The host](host/src/app.component.ts) passes its Vite remote loaders to the shared Angular storefront through `STOREFRONT`.
 

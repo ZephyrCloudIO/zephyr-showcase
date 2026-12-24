@@ -87,7 +87,7 @@
     "vite-plugin-zephyr": "^1.11.1"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22.12"
   },
   "ember": {
     "edition": "octane"
