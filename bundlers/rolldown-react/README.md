@@ -22,7 +22,7 @@ A React application built with Rolldown, a fast Rust-based bundler compatible wi
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm
 
 ## Getting Started

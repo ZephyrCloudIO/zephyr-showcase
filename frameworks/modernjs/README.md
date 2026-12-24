@@ -24,7 +24,7 @@ A React application built with Modern.js framework and Rspack, providing a full-
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm (required for Modern.js)
 
 ## Getting Started

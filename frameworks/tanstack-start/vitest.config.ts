@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config'
-import viteTsConfigPaths from 'vite-tsconfig-paths'
 import { withZephyrTanstackStart } from 'vite-plugin-tanstack-start-zephyr'
 
 export default defineConfig({
-  plugins: [viteTsConfigPaths({ projects: ['./tsconfig.json'] }), withZephyrTanstackStart()],
+  resolve: { tsconfigPaths: true },
+  plugins: [withZephyrTanstackStart()],
   test: { environment: 'node' },
 })

@@ -21,7 +21,7 @@ A React application built with Rollup bundler and TypeScript, showcasing efficie
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm (recommended) or npm
 
 ## Getting Started

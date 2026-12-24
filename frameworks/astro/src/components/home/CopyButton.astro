@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'button'> {
+	/** The text that the button copies. */
+	value: string;
+	label?: string;
+}
+
+const { value, label = 'Copy', ...attributes } = Astro.props;
+---
+
+<button type="button" class="zw-button" data-copy={value} {...attributes}>
+	<Icon name="copy" />
+	<span aria-live="polite">{label}</span>
+</button>
+
+<script>
+	// Astro adds this script to the page one time, so it connects every copy button.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+		const status = button.querySelector('span')!;
+		const label = status.textContent;
+		let timer: number | undefined;
+
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.copy!);
+				status.textContent = 'Copied';
+			} catch {
+				status.textContent = 'Copy failed';
+			}
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => (status.textContent = label), 2000);
+		});
+	}
+</script>

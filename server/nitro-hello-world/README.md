@@ -39,7 +39,7 @@ Minimal Nitro server with the web-standard `fetch` handler. Based on the upstrea
 
 ## Routes
 
-- `/` returns the starter page as HTML (`src/page.ts`).
+- `/` returns the starter page as HTML (`src/page.ts`). `src/starter-page/` renders it, and `public/` holds its CSS and logos.
 - `/hello` returns the text `Hello Zephyr from Nitro!`.
 
 ## Zephyr Cloud

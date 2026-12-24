@@ -31,7 +31,7 @@ The channel controls simulate design changes in this tab. They do not change Zep
 
 ## Quick Start
 
-Use Node.js 24 and pnpm 12. Sign in to Zephyr before you deploy.
+Use Node.js 26 and pnpm 12. Sign in to Zephyr before you deploy.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/module-federation/ssr-runtime-remotes my-app
@@ -151,7 +151,9 @@ Without selectors, Fastify does not use the resolver and needs no token.
 To use a selector with a private remote, set `ZEPHYR_API_TOKEN` for Fastify, or make the remote public in Zephyr.
 Locally, put the token in `host/.env`. In AWS, pass it to the container from Secrets Manager.
 
-Use a personal token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project.
+Zephyr supports [personal tokens for API calls](https://zephyr-cloud.io/changelog/2026-04-21-programmatic-api-access-faster-permissions-audit-logs) (beta).
+We tested the resolver module with a mock of a private app, not with a real personal token.
+Use a token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project.
 A personal token can do everything that its account can do, so do not use the token of an admin.
 A server token gives access to the whole organization. `ZE_CI_TOKEN` is for deployments from CI.
 

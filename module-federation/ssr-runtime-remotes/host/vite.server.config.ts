@@ -8,7 +8,7 @@ export default defineConfig({
   build: {
     ssr: 'server/fastify.tsx',
     outDir: 'dist-server',
-    target: 'node24',
+    target: 'node26',
     rolldownOptions: { output: { entryFileNames: 'server.mjs' } },
   },
   ssr: { noExternal: true },

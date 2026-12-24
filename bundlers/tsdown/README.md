@@ -14,7 +14,7 @@ A React component library built with tsdown, and a demo page that deploys to Zep
 
 ## Quick start
 
-Use Node.js 24 and pnpm 12.
+Use Node.js 26 and pnpm 12.
 
 ```bash
 npx degit ZephyrCloudIO/zephyr-showcase/bundlers/tsdown my-app

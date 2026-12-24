@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "rolldown": "1.0.0-beta.46",
     "typescript": "^5.9.3",
     "zephyr-rolldown-plugin": "^1.11.1"

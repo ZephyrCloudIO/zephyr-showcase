@@ -1,0 +1,47 @@
+---
+import type { BundlerConfig } from '../../starter-page/content';
+import Icon from './Icon.astro';
+
+interface Props {
+	config: BundlerConfig;
+	side: 'before' | 'after';
+}
+
+const { config, side } = Astro.props;
+const isBefore = side === 'before';
+const lines = config.lines.filter((line) => !line.startsWith(isBefore ? '+' : '-'));
+const added = config.lines.filter((line) => line.startsWith('+')).length;
+---
+
+<div class={`zw-pane zw-pane-${side}`}>
+	<div class="zw-pane-head">
+		<Icon name="file" size={14} />
+		<code>{config.file}</code>
+		{
+			isBefore ? (
+				<span class="zw-badge">Before</span>
+			) : (
+				<span class="zw-badge zw-green">With Zephyr · +{added} lines</span>
+			)
+		}
+	</div>
+	<div
+		class="zw-code"
+		tabindex="0"
+		role="region"
+		aria-label={`${config.file}, ${isBefore ? 'before' : 'with Zephyr'}`}
+	>
+		{
+			lines.map((line, index) => {
+				const changed = !line.startsWith(' ');
+				return (
+					<span class:list={['zw-line', changed && `zw-${side}`]}>
+						<i>{index + 1}</i>
+						<b>{changed && (isBefore ? '−' : '+')}</b>
+						<code>{line.slice(1) || ' '}</code>
+					</span>
+				);
+			})
+		}
+	</div>
+</div>

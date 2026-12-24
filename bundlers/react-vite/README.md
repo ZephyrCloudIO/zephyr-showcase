@@ -23,7 +23,7 @@ A React application built with Vite bundler and TypeScript, providing fast devel
 
 ## Prerequisites
 
-- Node.js 24
+- Node.js 26
 - pnpm (recommended) or npm
 
 ## Getting Started

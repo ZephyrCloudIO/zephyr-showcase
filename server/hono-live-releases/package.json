@@ -19,11 +19,11 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.1",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "rolldown": "1.0.0-beta.46",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
-    "wrangler": "^4.151.0",
+    "wrangler": "^4.177.0",
     "zephyr-rolldown-plugin": "^1.11.1"
   }
 }

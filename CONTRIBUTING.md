@@ -127,8 +127,10 @@ Each starter holds its own copy, so that it installs without this repository.
 |--------|---------------|
 | `content.ts` | Text, links, config samples and icon paths. It has no markup |
 | `starter-page.css` | All styles |
+| `static-page.css` | Extra styles for a page with no client state, for example Astro |
 | `logos/` | One SVG file per tool |
 | `*.tsx` | The React components, which all React starters share |
+| `render-page.ts` | The HTML string renderer for servers with no component framework, for example Nitro |
 
 Each starter builds the page from its own framework's components:
 
@@ -136,12 +138,9 @@ Each starter builds the page from its own framework's components:
 - Import the CSS and the logos in the starter, not in the shared React components. Bundlers load these files in different ways
 - If the server code cannot import SVG files, set `publicDirectory`. The script then copies the logos there, as in `server/ssr-html-shell`
 - Put components for other frameworks in the starter itself, for example `frameworks/angular-vite/src/app`
-- Do not insert the page as an HTML string
-- Add a new starter to `COMPONENT_STARTERS` in `scripts/src/sync-starter-page.ts`
+- Do not insert the page as an HTML string when the starter has a component framework
+- Add a new starter to `STARTERS` in `scripts/src/sync-starter-page.ts`
 - CI fails when a copy does not match the source, or when `src/starter-page` has a file that is not in the source
-
-Some starters still use the previous page from `zephyr-welcome.ts`.
-Until the last one changes, put each text change in `content.ts` and in `zephyr-welcome.ts`.
 
 ### 9. Automated checks
 
@@ -155,7 +154,15 @@ Until the last one changes, put each text change in `content.ts` and in `zephyr-
 - Add an example that cannot build without a deployment to the `if` of the `Build` step in
   `.github/workflows/check-standalone.yml`
 
-### 10. What NOT to do
+### 10. Make the Zephyr app public
+
+A new Zephyr app is private, also in our public `zephyrcloudio/zephyr-showcase` project.
+The public resolver returns 404 for a private app, so other people cannot use its environments and tags.
+
+After the first deployment of a new example, a maintainer must set each of its apps in `zephyrcloudio/zephyr-showcase` to public.
+An example with Module Federation has one app for the host and one for each remote.
+
+### 11. What NOT to do
 
 - Create a new top-level category without discussion
 - Add examples that don't integrate with Zephyr Cloud
@@ -165,7 +172,7 @@ Until the last one changes, put each text change in `content.ts` and in `zephyr-
 - Skip README front matter — CI will reject your PR
 - Manually edit `templates.json` or root `README.md` — both are auto-generated
 
-### 11. PR checklist
+### 12. PR checklist
 
 - [ ] Example is in the correct category folder
 - [ ] Directory name follows `{framework}-{bundler}` convention
@@ -174,6 +181,7 @@ Until the last one changes, put each text change in `content.ts` and in `zephyr-
 - [ ] `pnpm install && pnpm dev` works locally
 - [ ] `pnpm typecheck` succeeds
 - [ ] `pnpm build` succeeds
+- [ ] Each new app in `zephyrcloudio/zephyr-showcase` is public
 - [ ] `pnpm -C scripts check-versions` passes
 - [ ] No secrets or tokens in committed files
 - [ ] CI passes (lint, build, README validation)

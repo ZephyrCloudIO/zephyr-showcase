@@ -80,7 +80,7 @@ To use a selector with a private app, set `ZEPHYR_API_TOKEN` on the server, or m
 | AWS | A secret in Secrets Manager, passed to the container as `ZEPHYR_API_TOKEN` |
 | Cloudflare Workers | `pnpm wrangler secret put ZEPHYR_API_TOKEN` |
 
-**Token type:** use a personal token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project. A personal token can do everything that its account can do, so do not use the token of an admin. A server token gives access to the whole organization. `ZE_CI_TOKEN` is for deployments from CI.
+**Token type:** Zephyr supports [personal tokens for API calls](https://zephyr-cloud.io/changelog/2026-04-21-programmatic-api-access-faster-permissions-audit-logs) (beta). We tested this example with a mock of a private app, not with a real personal token. Use a token from an account that has only the [Viewer role](https://docs.zephyr-cloud.io/features/teams-members) in this project. A personal token can do everything that its account can do, so do not use the token of an admin. A server token gives access to the whole organization. `ZE_CI_TOKEN` is for deployments from CI.
 
 - [`server/zephyr-resolver.ts`](server/zephyr-resolver.ts) sends the token only to `https://api.zephyr-cloud.io` and does not follow redirects. The token is not in the browser bundle, the HTML or the logs.
 - Zephyr marks answers for private apps as `Cache-Control: private, no-store`. The server puts the same header on each page and redirect that uses such an answer, so a CDN does not store it. The server keeps the resolved URL in its own memory for 15 seconds.
