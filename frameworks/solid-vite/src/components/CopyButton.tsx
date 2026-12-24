@@ -1,24 +1,19 @@
-import { createEffect, createSignal, on, onCleanup } from 'solid-js';
+import { createEffect, createSignal } from 'solid-js';
 import { Icon } from './Icon';
 
 /** Copies `value` to the clipboard and shows the result for two seconds. */
 export function CopyButton(props: { value: string; label?: string }) {
-  const [result, setResult] = createSignal<'Copied' | 'Copy failed'>();
-
-  createEffect(() => {
-    if (!result()) return;
-    const timer = setTimeout(() => setResult(), 2000);
-    onCleanup(() => clearTimeout(timer));
+  // The result belongs to one value, so a new value removes it.
+  const [result, setResult] = createSignal<'Copied' | 'Copy failed' | undefined>(() => {
+    void props.value;
+    return undefined;
   });
 
-  // The result belongs to the old value, so a new value removes it.
-  createEffect(
-    on(
-      () => props.value,
-      () => setResult(),
-      { defer: true }
-    )
-  );
+  createEffect(result, (shown) => {
+    if (!shown) return;
+    const timer = setTimeout(() => setResult(undefined), 2000);
+    return () => clearTimeout(timer);
+  });
 
   async function copy() {
     try {

@@ -15,11 +15,11 @@ A SolidJS application built with Vite bundler and TypeScript, providing fast dev
 
 ## Technology Stack
 
-- **Framework**: SolidJS
+- **Framework**: SolidJS 2
 - **Bundler**: Vite
 - **Language**: TypeScript
 - **Development**: Hot Module Replacement (HMR)
-- **Build Plugin**: vite-plugin-solid
+- **Build Plugin**: @solidjs/vite-plugin
 - **Deployment**: Zephyr Cloud (via vite-plugin-zephyr)
 
 ## Prerequisites

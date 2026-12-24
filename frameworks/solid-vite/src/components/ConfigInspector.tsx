@@ -1,4 +1,4 @@
-import { createSignal, For, Index, Show } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
 import {
   bundlerConfigs,
   CONFIG_VIEWS,
@@ -10,7 +10,7 @@ import { Icon } from './Icon';
 import { SectionHeading } from './SectionHeading';
 
 const CONFIGS = bundlerConfigs({
-  import: "import solid from 'vite-plugin-solid'",
+  import: "import solid from '@solidjs/vite-plugin'",
   call: 'solid()',
 });
 
@@ -77,7 +77,7 @@ export function ConfigInspector() {
           </Show>
         </div>
         <ol class="zw-steps">
-          <Index each={config().steps}>
+          <For each={config().steps} keyed={false}>
             {(step, index) => (
               <li>
                 <i>{index + 1}</i>
@@ -85,7 +85,7 @@ export function ConfigInspector() {
                 <code>{step().detail}</code>
               </li>
             )}
-          </Index>
+          </For>
         </ol>
       </div>
     </section>
@@ -115,18 +115,18 @@ function ConfigPane(props: { config: BundlerConfig; side: 'before' | 'after' }) 
         role="region"
         aria-label={`${props.config.file}, ${isBefore() ? 'before' : 'with Zephyr'}`}
       >
-        <Index each={lines()}>
+        <For each={lines()} keyed={false}>
           {(line, index) => {
             const changed = () => !line().startsWith(' ');
             return (
-              <span class="zw-line" classList={{ [`zw-${props.side}`]: changed() }}>
+              <span class={['zw-line', { [`zw-${props.side}`]: changed() }]}>
                 <i>{index + 1}</i>
                 <b>{changed() && (isBefore() ? '−' : '+')}</b>
                 <code>{line().slice(1) || ' '}</code>
               </span>
             );
           }}
-        </Index>
+        </For>
       </div>
     </div>
   );
