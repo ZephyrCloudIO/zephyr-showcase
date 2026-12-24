@@ -1,19 +1,29 @@
 // Copies packages/starter-page into each starter, so that each starter installs on its own.
 // Run with --check to fail when a copy is out of date.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import ts from "typescript";
 import { green, red } from "./utils.js";
 
 const ROOT_PATH = join(__dirname, "../..");
 const SOURCE = "packages/starter-page";
+
+// These starters build the page from their own components. The script owns every file in
+// src/starter-page: the content, the CSS, the logos and, for React, the components.
+const COMPONENT_STARTERS: { directory: string; react?: boolean; logos: string[] }[] = [
+  { directory: "bundlers/react-vite/src/starter-page", react: true, logos: ["react", "vite"] },
+  {
+    directory: "frameworks/angular-vite/src/starter-page",
+    logos: ["angular", "typescript", "vite", "zephyr"],
+  },
+];
+
+// These starters still insert the HTML string from zephyr-welcome.ts.
 const PAGE = "zephyr-welcome.ts";
 const REACT = "ZephyrWelcome.tsx";
-
 const REACT_STARTERS = [
   "bundlers/parcel-react/src",
   "bundlers/react-rspack/src",
-  "bundlers/react-vite/src",
   "bundlers/rolldown-react/src",
   "bundlers/rollup-react/src",
   "bundlers/tsdown/src",
@@ -22,7 +32,6 @@ const REACT_STARTERS = [
   "frameworks/tanstack-start/src/components",
 ];
 const HTML_STARTERS = [
-  "frameworks/angular-vite/src",
   "frameworks/astro/src",
   "frameworks/solid-vite/src",
   "frameworks/svelte-vite/src",
@@ -35,16 +44,32 @@ const HTML_STARTERS = [
 ];
 const JAVASCRIPT_STARTERS = ["frameworks/ember-vite/app"];
 
-const page = readFileSync(join(ROOT_PATH, SOURCE, PAGE), "utf8");
-const react = readFileSync(join(ROOT_PATH, SOURCE, REACT), "utf8");
+const read = (file: string) => readFileSync(join(ROOT_PATH, SOURCE, file), "utf8");
+const copies = new Map<string, string>();
+const obsolete: string[] = [];
+
+const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) }).filter((file) => file !== REACT);
+for (const { directory, react, logos } of COMPONENT_STARTERS) {
+  const files = [
+    "content.ts",
+    "starter-page.css",
+    ...logos.map((logo) => `logos/${logo}.svg`),
+    ...(react ? components : []),
+  ];
+  for (const file of files) copies.set(join(directory, file), read(file));
+  for (const entry of globSync("**/*", { cwd: join(ROOT_PATH, directory), withFileTypes: true })) {
+    const file = join(entry.parentPath, entry.name).slice(ROOT_PATH.length + 1);
+    if (entry.isFile() && !copies.has(file)) obsolete.push(file);
+  }
+}
+
+const page = read(PAGE);
 // The JavaScript copy has no type annotations. The TypeScript copies are checked instead.
 const javascript = `// @ts-nocheck\n${ts.transpileModule(page, {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
 }).outputText}`;
-
-const copies = new Map<string, string>();
 for (const directory of [...REACT_STARTERS, ...HTML_STARTERS]) copies.set(join(directory, PAGE), page);
-for (const directory of REACT_STARTERS) copies.set(join(directory, REACT), react);
+for (const directory of REACT_STARTERS) copies.set(join(directory, REACT), read(REACT));
 for (const directory of JAVASCRIPT_STARTERS) copies.set(join(directory, "zephyr-welcome.js"), javascript);
 
 const check = process.argv.includes("--check");
@@ -59,6 +84,15 @@ for (const [file, content] of copies) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
     console.log(`${green("WROTE")} ${file}`);
+  }
+}
+for (const file of obsolete) {
+  stale++;
+  if (check) {
+    console.log(`${red("NOT IN SOURCE")} ${file}`);
+  } else {
+    rmSync(join(ROOT_PATH, file));
+    console.log(`${green("REMOVED")} ${file}`);
   }
 }
 

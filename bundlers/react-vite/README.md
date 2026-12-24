@@ -50,6 +50,12 @@ A React application built with Vite bundler and TypeScript, providing fast devel
    pnpm preview
    ```
 
+## What's Inside
+
+- `src/App.tsx` is the entry component. Start your app here.
+- `src/starter-page` is the page that you see first. Delete this folder when you do not need it.
+- `vite.config.ts` calls `withZephyr()`.
+
 ## Zephyr Cloud Integration
 
 This example is configured to deploy to Zephyr Cloud automatically when built. The `vite-plugin-zephyr` handles the deployment process seamlessly.
