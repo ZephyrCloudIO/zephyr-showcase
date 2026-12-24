@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ConfigInspector } from './ConfigInspector';
 import { bundlerConfigs, type BundlerConfig, type BundlerId } from './content';
 import { DeployPipeline } from './DeployPipeline';
@@ -11,12 +12,18 @@ interface StarterPageProps {
   title: string;
   /** Path of this starter in the zephyr-showcase repository. */
   slug: string;
-  /** The bundler of this starter, or a config for a tool that has no shared tab. It opens first. */
+  /** The bundler of this starter, or its own config. It opens first and replaces the shared tab with the same id. */
   bundler: BundlerId | BundlerConfig;
   /** One or two items for the row of logos. The page adds Zephyr last. */
   stack: StackItem[];
   /** Set to false when the framework draws its own navigation bar. */
   header?: boolean;
+  /** Replaces the headline that the page makes from the title. */
+  headline?: string;
+  /** Replaces the text below the headline. */
+  tagline?: string;
+  /** A section of the starter itself. The page shows it below the hero. */
+  children?: ReactNode;
 }
 
 const CONFIGS = bundlerConfigs({
@@ -30,15 +37,27 @@ export function StarterPage({
   bundler,
   stack,
   header = true,
+  headline = `Ship ${title} to the Edge in Seconds`,
+  tagline,
+  children,
 }: StarterPageProps) {
   const first =
     typeof bundler === 'string' ? CONFIGS.find(({ id }) => id === bundler)! : bundler;
-  const configs = [first, ...CONFIGS.filter((config) => config !== first)];
+  const configs = [first, ...CONFIGS.filter(({ id }) => id !== first.id)];
 
   return (
     <div className="zw">
       {header && <SiteHeader />}
-      <Hero title={title} slug={slug} tool={first.label} stack={stack} />
+      <Hero
+        headline={headline}
+        tagline={
+          tagline ??
+          `Add one plugin. Every build becomes an immutable, versioned edge deployment with instant rollback. You keep your ${first.label} config and your pipeline.`
+        }
+        slug={slug}
+        stack={stack}
+      />
+      {children}
       <ConfigInspector configs={configs} />
       <DeployPipeline />
       <Platform />

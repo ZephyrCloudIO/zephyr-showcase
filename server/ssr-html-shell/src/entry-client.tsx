@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import { RENDER_INFO_ID, type RenderInfo } from './render-info';
 // Styles are imported here, not in App.tsx, so server code never imports CSS.
+import './starter-page/starter-page.css';
 import './index.css';
 
 const root = document.getElementById('root')!;
