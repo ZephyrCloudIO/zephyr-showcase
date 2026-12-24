@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "typecheck": "tsc -p tsconfig.json && pnpm --filter vite-host exec tsc -p tsconfig.node.json && pnpm --filter vite_remote exec tsc -p tsconfig.node.json",
+    "lint": "pnpm --filter vite-host --filter vite_remote run lint",
     "test": "playwright test",
     "build": "pnpm typecheck && pnpm build-design && pnpm build-product && pnpm build-webpack && pnpm build-rspack && pnpm build-remote && pnpm build-host",
     "build-host": "pnpm --filter=vite-host build",
@@ -19,9 +20,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@module-federation/enhanced": "^2.9.7",
     "@module-federation/vite": "^1.26.2",
     "@playwright/test": "^1.66.1",
-    "@rspack/core": "^1.6.0",
+    "@rspack/core": "^2.3.7",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

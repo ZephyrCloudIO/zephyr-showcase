@@ -6,7 +6,7 @@ module.exports = withZephyr()({
   entry: './src/index.ts',
   output: { publicPath: 'auto', uniqueName: 'vite_webpack' },
   resolve: { extensions: ['.tsx', '.ts', '.jsx', '.js', '.json'] },
-  devServer: { port: 8080, headers: { 'Access-Control-Allow-Origin': '*' } },
+  devServer: { port: 8080, allowedOrigins: 'all' },
   module: {
     rules: [
       { test: /\.(webp|svg|woff2?)$/, type: 'asset/resource' },

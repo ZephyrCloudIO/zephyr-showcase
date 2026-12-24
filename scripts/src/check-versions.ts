@@ -12,6 +12,8 @@ const OWN_VERSIONS = ["frameworks/react-native-metro", "frameworks/react-native-
 
 // "example dependency": the reason that it needs its own range.
 const EXCEPTIONS: Record<string, string> = {
+  "module-federation/angular-vite @babel/core":
+    "@angular/compiler-cli depends on one exact Babel version",
   "frameworks/tanstack-start @tanstack/react-router":
     "@tanstack/react-start depends on one exact router version",
 };
