@@ -42,3 +42,7 @@ testem.log
 Thumbs.db
 
 vite.config.ts.timestamp-*
+
+# Environment variables
+.env
+*.local

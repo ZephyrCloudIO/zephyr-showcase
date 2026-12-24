@@ -27,7 +27,7 @@ Every example MUST have:
 |------|---------|
 | `README.md` | YAML front matter + docs (see template below) |
 | `package.json` | Standard scripts: `dev`, `build` and `typecheck` at minimum |
-| `.gitignore` | At minimum: `node_modules`, `dist`, `.env` |
+| `.gitignore` | At minimum: `node_modules`, the build output (such as `dist`), `.env`. An `npx degit` copy does not get the root `.gitignore` |
 | Zephyr config | `zephyr.config.ts` or bundler plugin setup |
 
 ### 4. README front matter (required)
