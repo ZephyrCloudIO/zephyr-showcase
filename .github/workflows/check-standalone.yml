@@ -65,14 +65,15 @@ jobs:
         working-directory: /tmp/my-app
         run: pnpm typecheck
       # These examples cannot finish a build without a deployment. The manual workflow
-      # "Build, Deploy, and Test All Examples" builds them.
+      # "Build, Deploy, and Test All Examples" builds them, except react-native-metro.
       - name: Build
         id: build
         if: >-
           !cancelled() && steps.install.outcome == 'success' &&
           !startsWith(matrix.example, 'server/nitro-') &&
           matrix.example != 'server/ssr-release-pinning' &&
-          matrix.example != 'module-federation/ssr-runtime-remotes'
+          matrix.example != 'module-federation/ssr-runtime-remotes' &&
+          matrix.example != 'frameworks/react-native-metro'
         working-directory: /tmp/my-app
         run: pnpm run --if-present build
       # `rock bundle` exits with code 0 when the compilation fails, but then it writes no bundle.
@@ -89,10 +90,27 @@ jobs:
             done
           done
           exit "$missing"
+      # The dev servers bundle without Zephyr. Metro sends an error status when a bundle fails.
+      - name: Check the Metro bundles
+        id: metro
+        if: matrix.example == 'frameworks/react-native-metro'
+        working-directory: /tmp/my-app
+        run: |
+          pnpm dev &
+          # These are the parameters that the host uses to load a remote.
+          for bundle in \
+            8081/index 8082/MFTextEditor 8082/src/text-editor/text-editor 8083/MFNotesList 8083/src/notes-list/notes-list; do
+            for platform in ios android; do
+              echo "$bundle $platform"
+              curl --fail --silent --show-error --output /dev/null --max-time 180 \
+                --retry 15 --retry-delay 2 --retry-connrefused \
+                "http://localhost:$bundle.bundle?platform=$platform&dev=true&lazy=true&minify=false&modulesOnly=false&runModule=true"
+            done
+          done
       - name: Report the failure
         if: failure()
         env:
           INSTALL: ${{ steps.install.outcome }}
           TYPECHECK: ${{ steps.typecheck.outcome }}
-          BUILD: ${{ steps.bundles.outcome == 'failure' && 'failure' || steps.build.outcome }}
+          BUILD: ${{ (steps.bundles.outcome == 'failure' || steps.metro.outcome == 'failure') && 'failure' || steps.build.outcome }}
         run: echo "❌ \`$EXAMPLE\` with \`$PNPM\` · install $INSTALL · typecheck $TYPECHECK · build $BUILD" >> "$GITHUB_STEP_SUMMARY"

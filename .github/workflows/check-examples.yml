@@ -112,10 +112,8 @@ jobs:
           node-version: "24"
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      # `lint` rewrites files in the React Native examples. `lint:check` does not.
-      # react-native-metro has no lint here, because its check fails on a format error.
-      - if: matrix.example != 'frameworks/react-native-metro'
-        run: pnpm run --if-present ${{ matrix.example == 'frameworks/react-native-repack' && 'lint:check' || 'lint' }}
+      # `lint` rewrites files in react-native-repack. `lint:check` does not.
+      - run: pnpm run --if-present ${{ matrix.example == 'frameworks/react-native-repack' && 'lint:check' || 'lint' }}
       - run: pnpm run --if-present boundaries
 
   # One stable name for the branch rules. The matrix names change with the examples.

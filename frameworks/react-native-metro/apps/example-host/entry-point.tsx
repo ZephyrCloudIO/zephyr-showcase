@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
-import restart from 'react-native-restart-app';
+import RNRestart from 'react-native-restart';
 import App from './src/App.tsx';
 
 export default function EntryPoint() {
@@ -9,10 +9,10 @@ export default function EntryPoint() {
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextAppState) => {
       if (
-        appState.current.match(/inactive|background/) &&
+        appState.current?.match(/inactive|background/) &&
         nextAppState === 'active'
       ) {
-        restart();
+        RNRestart.restart();
         console.log('Restarting app');
       }
 
