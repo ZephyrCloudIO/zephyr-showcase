@@ -1,12 +1,14 @@
 import { defineConfig } from 'tsdown'
 import { withZephyr } from 'zephyr-rolldown-plugin'
 
+type WriteBundle = NonNullable<ReturnType<typeof withZephyr>['writeBundle']>
+
 function withZephyrRelativeAssetPaths() {
   const zephyr = withZephyr()
 
   return {
     ...zephyr,
-    writeBundle(options, bundle) {
+    writeBundle(...[options, bundle]: Parameters<WriteBundle>) {
       if (!zephyr.writeBundle) return
       return zephyr.writeBundle.call(this, { ...options, dir: '' }, bundle)
     }

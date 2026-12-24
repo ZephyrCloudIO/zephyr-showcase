@@ -101,9 +101,13 @@ for (const category of CATEGORIES) {
       }
     }
 
-    // Check package.json has dev and build scripts
+    // Check package.json has typecheck, dev and build scripts
     if (existsSync(packagePath)) {
       const pkg = JSON.parse(readFileSync(packagePath, "utf-8"));
+      // CI runs this script. `pnpm -r` skips a package without it and reports no error.
+      if (!pkg.scripts?.typecheck) {
+        error(examplePath, "package.json missing 'typecheck' script");
+      }
       if (!pkg.scripts?.build) {
         warn(examplePath, "package.json missing 'build' script");
       }

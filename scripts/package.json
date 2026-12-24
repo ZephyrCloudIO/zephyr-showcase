@@ -5,6 +5,7 @@
   "description": "Build and test scripts for Zephyr examples",
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "build:watch": "tsc --watch",
     "build-packages": "tsx src/build-packages.ts",
     "build-packages:force": "tsx src/build-packages.ts --skip-cache",

@@ -37,9 +37,10 @@ const JAVASCRIPT_STARTERS = ["frameworks/ember-vite/app"];
 
 const page = readFileSync(join(ROOT_PATH, SOURCE, PAGE), "utf8");
 const react = readFileSync(join(ROOT_PATH, SOURCE, REACT), "utf8");
-const javascript = ts.transpileModule(page, {
+// The JavaScript copy has no type annotations. The TypeScript copies are checked instead.
+const javascript = `// @ts-nocheck\n${ts.transpileModule(page, {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
-}).outputText;
+}).outputText}`;
 
 const copies = new Map<string, string>();
 for (const directory of [...REACT_STARTERS, ...HTML_STARTERS]) copies.set(join(directory, PAGE), page);

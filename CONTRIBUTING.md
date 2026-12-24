@@ -26,7 +26,7 @@ Every example MUST have:
 | File | Purpose |
 |------|---------|
 | `README.md` | YAML front matter + docs (see template below) |
-| `package.json` | Standard scripts: `dev`, `build` at minimum |
+| `package.json` | Standard scripts: `dev`, `build` and `typecheck` at minimum |
 | `.gitignore` | At minimum: `node_modules`, `dist`, `.env` |
 | Zephyr config | `zephyr.config.ts` or bundler plugin setup |
 
@@ -117,7 +117,17 @@ Each starter holds its own copy, so that it installs without this repository.
 - Add a new starter to the lists in `scripts/src/sync-starter-page.ts`
 - CI fails when a copy does not match the source
 
-### 9. What NOT to do
+### 9. Automated checks
+
+- `Check examples` runs on each PR. It calls `pnpm typecheck` in every example.
+  `typecheck` must use the correct tool for the stack, for example `astro check` or `ngc`
+- `Check standalone installs` runs each day. It copies each example out of the repository,
+  installs it with fresh versions, checks types and builds it
+- The standalone check uses no secrets. Zephyr stays enabled but cannot sign in, so nothing deploys
+- Add an example that cannot build without a deployment to the `if` of the `Build` step in
+  `.github/workflows/check-standalone.yml`
+
+### 10. What NOT to do
 
 - Create a new top-level category without discussion
 - Add examples that don't integrate with Zephyr Cloud
@@ -127,13 +137,14 @@ Each starter holds its own copy, so that it installs without this repository.
 - Skip README front matter — CI will reject your PR
 - Manually edit `templates.json` or root `README.md` — both are auto-generated
 
-### 10. PR checklist
+### 11. PR checklist
 
 - [ ] Example is in the correct category folder
 - [ ] Directory name follows `{framework}-{bundler}` convention
 - [ ] `README.md` has valid YAML front matter with all required fields
 - [ ] `slug` in front matter matches actual directory path
 - [ ] `pnpm install && pnpm dev` works locally
+- [ ] `pnpm typecheck` succeeds
 - [ ] `pnpm build` succeeds
 - [ ] `pnpm -C scripts check-versions` passes
 - [ ] No secrets or tokens in committed files

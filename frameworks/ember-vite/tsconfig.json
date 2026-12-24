@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["ember-source/types", "@embroider/core/virtual", "vite/client"],
+    "paths": {
+      "vite-ember/tests/*": ["./tests/*"],
+      "vite-ember/*": ["./app/*"]
+    }
+  },
+  "include": ["app", "tests"]
+}

@@ -28,6 +28,7 @@
   "license": "MIT",
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "dev": "tsc --watch"
   },
   "devDependencies": {

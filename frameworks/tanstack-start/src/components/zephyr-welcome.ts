@@ -390,11 +390,11 @@ function inspector(options: ZephyrWelcomeOptions) {
 <div class="zw-card zw-inspector">
 <div class="zw-toolbar">
 <fieldset class="zw-tabs"><legend>Bundler</legend>${ids.map((id) => `${radio('tab', id, id === options.config)}<label for="zw-tab-${id}">${all[id].label}</label>`).join('')}</fieldset>
-<fieldset class="zw-views"><legend>Config view</legend>${[
+<fieldset class="zw-views"><legend>Config view</legend>${([
     ['before', 'Before'],
     ['after', 'With Zephyr'],
     ['split', 'Split'],
-  ]
+  ] as const)
     .map(([id, label]) => `${radio('view', id, id === 'split')}<label for="zw-view-${id}">${label}</label>`)
     .join('')}</fieldset>
 ${copies}
@@ -437,7 +437,7 @@ function platform() {
     ['undo', 'Instant Rollbacks', 'Each build is an immutable version. Roll back or roll forward with one click.', '<code>no rebuild</code>'],
     ['blocks', 'Edge Module Federation', 'The edge resolves each remote per environment. Update a remote and the host needs no rebuild.', '<code>remotes resolved at runtime</code>'],
     ['cloud', 'Bring Your Own Cloud', 'Run the same workflow on your own cloud account. Your assets stay in your infrastructure.', '<span>AWS</span><span>Cloudflare</span><span>Fastly</span><span>Akamai</span>'],
-  ];
+  ] as const;
   return `<section class="zw-section">${heading('Platform discovery', 'One plugin today. The whole platform when you need it.', 'This starter uses one capability. These are the next four.')}
 <div class="zw-grid">${cards.map(([name, title, text, foot]) => `<article class="zw-card"><span class="zw-tile">${icon(name, 20)}</span><h3>${title}</h3><p>${text}</p><div class="zw-foot">${foot}</div></article>`).join('')}</div>
 <div class="zw-next"><div><p class="zw-eyebrow">Next step</p><h2>Ready to compose more than one app?</h2><p>Move from a standalone starter to a federated storefront. Zephyr deploys every remote.</p></div>
@@ -463,8 +463,9 @@ export interface ZephyrWelcomeParts {
 /** The page in parts, for apps that put their own section after the hero inside `.zw`. */
 export function zephyrWelcomeParts(options: ZephyrWelcomeOptions): ZephyrWelcomeParts {
   const command = `npx degit ZephyrCloudIO/zephyr-showcase/${options.slug} my-app`;
-  const stack = [...options.stack, { name: 'Zephyr Cloud', href: SITE, logo: ZEPHYR }];
-  const pills = options.typescript === false ? stack : [...options.stack, { name: 'TypeScript', href: 'https://www.typescriptlang.org', logo: TYPESCRIPT }, stack[stack.length - 1]];
+  const zephyr = { name: 'Zephyr Cloud', href: SITE, logo: ZEPHYR };
+  const stack = [...options.stack, zephyr];
+  const pills = options.typescript === false ? stack : [...options.stack, { name: 'TypeScript', href: 'https://www.typescriptlang.org', logo: TYPESCRIPT }, zephyr];
   const tool = configs(options)[options.config].label;
   const nav = `<header class="zw-nav">${link(SITE, `<span class="zw-mark">${ZEPHYR}</span>Zephyr Cloud`, 'zw-brand')}<span class="zw-edge">Always on edge</span><nav aria-label="Zephyr Cloud">${link(DOCS, 'Docs')}${link(APP, 'Dashboard')}${link(REPO, 'Examples')}</nav>${link(APP, `${icon('rocket')}Deploy Free`, 'zw-button zw-primary')}</header>`;
   return {
