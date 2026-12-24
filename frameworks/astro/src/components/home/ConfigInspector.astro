@@ -1,0 +1,96 @@
+---
+import {
+	bundlerConfigs,
+	CONFIG_VIEWS,
+	pluginSteps,
+	type BundlerConfig,
+} from '../../starter-page/content';
+import ConfigPane from './ConfigPane.astro';
+import CopyButton from './CopyButton.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const ASTRO: BundlerConfig = {
+	id: 'astro',
+	label: 'Astro',
+	file: 'astro.config.mjs',
+	lines: [
+		" import { defineConfig } from 'astro/config'",
+		"+import { withZephyr } from 'zephyr-astro-integration'",
+		' ',
+		' export default defineConfig({',
+		"   site: 'https://example.com',",
+		'+  integrations: [withZephyr()],',
+		' })',
+	],
+	steps: pluginSteps('zephyr-astro-integration', 'withZephyr() in integrations'),
+};
+
+const configs = [
+	ASTRO,
+	...bundlerConfigs({ import: "import react from '@vitejs/plugin-react'", call: 'react()' }),
+];
+
+const withZephyr = ({ lines }: BundlerConfig) =>
+	lines
+		.filter((line) => !line.startsWith('-'))
+		.map((line) => line.slice(1))
+		.join('\n');
+---
+
+<section class="zw-section">
+	<SectionHeading eyebrow="Integration inspector" title="3 Lines to Edge">
+		Pick your bundler and compare the config before and after Zephyr. For most bundlers, the change
+		is one install, one import and one function call.
+	</SectionHeading>
+	<!-- The page has all configs. The CSS in static-page.css shows the selected one. -->
+	<div class="zw-card zw-inspector">
+		<div class="zw-toolbar">
+			<fieldset class="zw-tabs">
+				<legend>Bundler</legend>
+				{
+					configs.map(({ id, label }, index) => (
+						<label>
+							<input type="radio" name="zw-bundler" value={id} checked={index === 0} />
+							{label}
+						</label>
+					))
+				}
+			</fieldset>
+			<fieldset class="zw-views">
+				<legend>Config view</legend>
+				{
+					CONFIG_VIEWS.map(({ id, label }) => (
+						<label>
+							<input type="radio" name="zw-view" value={id} checked={id === 'split'} />
+							{label}
+						</label>
+					))
+				}
+			</fieldset>
+			{
+				configs.map((config, index) => (
+					<CopyButton value={withZephyr(config)} label="Copy Config" data-tab={index + 1} />
+				))
+			}
+		</div>
+		{
+			configs.map((config, index) => (
+				<div data-tab={index + 1}>
+					<div class="zw-diff">
+						<ConfigPane config={config} side="before" />
+						<ConfigPane config={config} side="after" />
+					</div>
+					<ol class="zw-steps">
+						{config.steps.map(({ title, detail }, step) => (
+							<li>
+								<i>{step + 1}</i>
+								<b>{title}</b>
+								<code>{detail}</code>
+							</li>
+						))}
+					</ol>
+				</div>
+			))
+		}
+	</div>
+</section>

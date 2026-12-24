@@ -28,7 +28,7 @@ The dev server runs at <http://localhost:4321>.
 ## What's inside
 
 - `astro.config.mjs` adds `withZephyr()` to the Astro integrations.
-- `src/pages/index.astro` is the starter page.
+- `src/pages/index.astro` is the starter page. Its components are in `src/components/home/`, and its content and styles are in `src/starter-page/`.
 - `src/content/blog/` holds the Markdown and MDX posts. `src/content.config.ts` defines their schema.
 - `src/pages/blog/` lists and renders the posts.
 - `src/pages/rss.xml.js` creates the RSS feed.

@@ -1,0 +1,64 @@
+---
+import { DEPLOY_STAGES } from '../../starter-page/content';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import VersionHistory from './VersionHistory.astro';
+---
+
+<section class="zw-section">
+	<SectionHeading
+		eyebrow="5-stage deploy pipeline"
+		title="From pnpm build to a promoted edge version"
+	>
+		Select a stage to inspect it. Then roll back to a previous version and watch the edge switch with
+		no rebuild.
+	</SectionHeading>
+	<div class="zw-card zw-stages-card">
+		<div class="zw-card-head">
+			<h3>Deploy pipeline</h3>
+			<span class="zw-badge">How each build works</span>
+		</div>
+		<fieldset class="zw-stages">
+			<legend>Pipeline stage</legend>
+			{
+				DEPLOY_STAGES.map(({ icon, name, note }, index) => (
+					<label>
+						<input type="radio" name="zw-stage" value={index} checked={index === 2} />
+						<span class="zw-stage-icon">
+							<Icon name={icon} size={20} />
+						</span>
+						<b>
+							{index + 1}. {name}
+						</b>
+						<code>{note}</code>
+					</label>
+				))
+			}
+		</fieldset>
+	</div>
+	<div class="zw-explorer">
+		{
+			DEPLOY_STAGES.map(({ name, text, facts }, index) => (
+				<div class="zw-card zw-detail" data-stage={index + 1}>
+					<div class="zw-card-head">
+						<i>{index + 1}</i>
+						<h3>{name}</h3>
+						<code>
+							stage {index + 1} of {DEPLOY_STAGES.length}
+						</code>
+					</div>
+					<p>{text}</p>
+					<dl>
+						{facts.map(({ term, value }) => (
+							<div>
+								<dt>{term}</dt>
+								<dd>{value}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			))
+		}
+		<VersionHistory />
+	</div>
+</section>

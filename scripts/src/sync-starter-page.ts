@@ -15,6 +15,8 @@ const COMPONENT_STARTERS: {
   react?: boolean;
   /** Set this when the starter has no TypeScript source files. */
   javascript?: boolean;
+  /** Set this when the page has no client state. The script then adds static-page.css. */
+  staticPage?: boolean;
   logos: string[];
   /** Set this when the server code cannot import SVG files. The logos then go here. */
   publicDirectory?: string;
@@ -32,6 +34,7 @@ const COMPONENT_STARTERS: {
     directory: "frameworks/angular-vite/src/starter-page",
     logos: ["angular.svg", "typescript.svg", "vite.svg", "zephyr.svg"],
   },
+  { directory: "frameworks/astro/src/starter-page", staticPage: true, logos: ["astro.svg", "typescript.svg", "zephyr.svg"] },
   { directory: "frameworks/ember-vite/app/starter-page", javascript: true, logos: ["ember.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/solid-vite/src/starter-page", logos: ["solid.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
   { directory: "frameworks/svelte-vite/src/starter-page", logos: ["svelte.svg", "typescript.svg", "vite.svg", "zephyr.svg"] },
@@ -43,7 +46,6 @@ const COMPONENT_STARTERS: {
 // These starters still insert the HTML string from zephyr-welcome.ts.
 const PAGE = "zephyr-welcome.ts";
 const HTML_STARTERS = [
-  "frameworks/astro/src",
   "server/nitro-elysia/src",
   "server/nitro-hello-world/src",
   "server/nitro-hono/src",
@@ -57,10 +59,15 @@ const contentJavaScript = ts.transpileModule(read("content.ts").toString(), {
   compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
 }).outputText;
 const components = globSync("*.tsx", { cwd: join(ROOT_PATH, SOURCE) });
-for (const { directory, react, javascript, logos, publicDirectory } of COMPONENT_STARTERS) {
+for (const { directory, react, javascript, staticPage, logos, publicDirectory } of COMPONENT_STARTERS) {
   for (const logo of logos) copies.set(join(publicDirectory ?? join(directory, "logos"), logo), read(`logos/${logo}`));
   if (javascript) copies.set(join(directory, "content.js"), contentJavaScript);
-  const files = ["starter-page.css", ...(javascript ? [] : ["content.ts"]), ...(react ? components : [])];
+  const files = [
+    "starter-page.css",
+    ...(javascript ? [] : ["content.ts"]),
+    ...(staticPage ? ["static-page.css"] : []),
+    ...(react ? components : []),
+  ];
   for (const file of files) copies.set(join(directory, file), read(file));
   for (const entry of globSync("**/*", { cwd: join(ROOT_PATH, directory), withFileTypes: true })) {
     const file = join(entry.parentPath, entry.name).slice(ROOT_PATH.length + 1);
