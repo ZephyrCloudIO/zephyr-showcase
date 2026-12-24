@@ -5,7 +5,7 @@
   "scripts": {
     "build": "nitro build",
     "typecheck": "tsc --noEmit",
-    "dev": "nitro dev",
+    "dev": "vite dev",
     "preview": "node .output/server/index.mjs"
   },
   "dependencies": {

@@ -1,0 +1,28 @@
+/* Add this file when the page has no client state. The HTML then holds the panel of every choice.
+   These rules hide each panel whose radio button is not checked, so the page needs no JavaScript.
+   data-tab and data-stage hold the position of the radio button, and start at 1. */
+.zw {
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(1) :checked)) [data-tab='1'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(2) :checked)) [data-tab='2'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(3) :checked)) [data-tab='3'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(4) :checked)) [data-tab='4'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(5) :checked)) [data-tab='5'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(6) :checked)) [data-tab='6'],
+  & .zw-inspector:not(:has(.zw-tabs label:nth-of-type(7) :checked)) [data-tab='7'],
+  & .zw-section:not(:has(.zw-stages label:nth-of-type(1) :checked)) [data-stage='1'],
+  & .zw-section:not(:has(.zw-stages label:nth-of-type(2) :checked)) [data-stage='2'],
+  & .zw-section:not(:has(.zw-stages label:nth-of-type(3) :checked)) [data-stage='3'],
+  & .zw-section:not(:has(.zw-stages label:nth-of-type(4) :checked)) [data-stage='4'],
+  & .zw-section:not(:has(.zw-stages label:nth-of-type(5) :checked)) [data-stage='5'],
+  & .zw-inspector:has(.zw-views [value='before']:checked) .zw-pane-after,
+  & .zw-inspector:has(.zw-views [value='after']:checked) .zw-pane-before,
+  & .zw-version:has(:checked) .zw-roll,
+  & .zw-version:not(:has(:checked)) .zw-live {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .zw .zw-inspector:has(.zw-views [value='split']:checked) .zw-pane-before {
+    display: none;
+  }
+}

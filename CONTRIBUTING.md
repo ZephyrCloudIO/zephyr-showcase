@@ -127,8 +127,10 @@ Each starter holds its own copy, so that it installs without this repository.
 |--------|---------------|
 | `content.ts` | Text, links, config samples and icon paths. It has no markup |
 | `starter-page.css` | All styles |
+| `static-page.css` | Extra styles for a page with no client state, for example Astro |
 | `logos/` | One SVG file per tool |
 | `*.tsx` | The React components, which all React starters share |
+| `render-page.ts` | The HTML string renderer for servers with no component framework, for example Nitro |
 
 Each starter builds the page from its own framework's components:
 
@@ -136,12 +138,9 @@ Each starter builds the page from its own framework's components:
 - Import the CSS and the logos in the starter, not in the shared React components. Bundlers load these files in different ways
 - If the server code cannot import SVG files, set `publicDirectory`. The script then copies the logos there, as in `server/ssr-html-shell`
 - Put components for other frameworks in the starter itself, for example `frameworks/angular-vite/src/app`
-- Do not insert the page as an HTML string
-- Add a new starter to `COMPONENT_STARTERS` in `scripts/src/sync-starter-page.ts`
+- Do not insert the page as an HTML string when the starter has a component framework
+- Add a new starter to `STARTERS` in `scripts/src/sync-starter-page.ts`
 - CI fails when a copy does not match the source, or when `src/starter-page` has a file that is not in the source
-
-Some starters still use the previous page from `zephyr-welcome.ts`.
-Until the last one changes, put each text change in `content.ts` and in `zephyr-welcome.ts`.
 
 ### 9. Automated checks
 
