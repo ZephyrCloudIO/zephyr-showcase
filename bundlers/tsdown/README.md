@@ -6,6 +6,7 @@ framework: react
 bundler: tsdown
 features: []
 complexity: beginner
+productionUrl: https://production-tsdown-react-components-zephyr-showcase-ze-811f60-ze.zephyrcloud.app
 ---
 
 # React + tsdown

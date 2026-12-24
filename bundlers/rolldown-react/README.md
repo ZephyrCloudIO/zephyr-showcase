@@ -6,6 +6,7 @@ framework: react
 bundler: rolldown
 features: []
 complexity: beginner
+productionUrl: https://production-rolldown-react-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # React + Rolldown

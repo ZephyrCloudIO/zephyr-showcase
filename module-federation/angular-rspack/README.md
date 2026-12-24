@@ -6,6 +6,7 @@ framework: angular
 bundler: rspack
 features: [module-federation, typescript]
 complexity: intermediate
+productionUrl: https://production-angular-rspack-store-host-zephyr-showcase--90930b-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Angular and Rspack

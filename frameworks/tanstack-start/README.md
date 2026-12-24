@@ -6,6 +6,7 @@ framework: tanstack
 bundler: vite
 features: [ssr]
 complexity: intermediate
+productionUrl: https://production-tanstack-start-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # TanStack Start

@@ -6,6 +6,7 @@ framework: svelte
 bundler: vite
 features: []
 complexity: beginner
+productionUrl: https://production-vite-svelte-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Svelte + TypeScript + Vite

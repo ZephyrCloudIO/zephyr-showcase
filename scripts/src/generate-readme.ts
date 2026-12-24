@@ -13,6 +13,7 @@ interface TemplateEntry {
   bundler: string;
   features: string[];
   complexity: string;
+  productionUrl?: string;
   path: string;
 }
 
@@ -58,6 +59,8 @@ function generateReadme(templates: TemplateEntry[]): string {
     "",
     "> **Quick start:** `npx degit ZephyrCloudIO/zephyr-showcase/{slug} my-app` to scaffold any example.",
     "",
+    "The **Production** column opens the live deployment of `main` on Zephyr Cloud. React Native examples have no web page. The two Live Releases examples open a pinned release that a server loads, not a web app.",
+    "",
   ];
 
   for (const category of CATEGORY_ORDER) {
@@ -69,12 +72,13 @@ function generateReadme(templates: TemplateEntry[]): string {
     lines.push("");
     lines.push(label.description);
     lines.push("");
-    lines.push("| Example | Framework | Bundler | Complexity |");
-    lines.push("|---------|-----------|---------|------------|");
+    lines.push("| Example | Production | Framework | Bundler | Complexity |");
+    lines.push("|---------|------------|-----------|---------|------------|");
 
     for (const entry of entries) {
       const link = `[${entry.name}](${entry.path})`;
-      lines.push(`| ${link} | ${entry.framework} | ${entry.bundler} | ${entry.complexity} |`);
+      const production = entry.productionUrl ? `[Open](${entry.productionUrl})` : "—";
+      lines.push(`| ${link} | ${production} | ${entry.framework} | ${entry.bundler} | ${entry.complexity} |`);
     }
 
     lines.push("");

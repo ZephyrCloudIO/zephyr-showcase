@@ -6,6 +6,7 @@ framework: ember
 bundler: vite
 features: []
 complexity: beginner
+productionUrl: https://production-vite-ember-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Ember + Vite

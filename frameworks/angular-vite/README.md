@@ -6,6 +6,7 @@ framework: angular
 bundler: vite
 features: []
 complexity: beginner
+productionUrl: https://production-vite-angular-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Angular + Vite

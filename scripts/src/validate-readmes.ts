@@ -13,6 +13,12 @@ const ALLOWED = {
   complexity: ["beginner", "intermediate", "advanced"],
 };
 
+// React Native apps have no web page to open.
+const BUNDLERS_WITHOUT_WEB_PAGE = ["metro", "repack"];
+
+// A version URL changes with each build, so only a `production` environment URL is stable.
+const PRODUCTION_URL = /^https:\/\/production-[a-z0-9-]+\.zephyrcloud\.app$/;
+
 const REQUIRED_FIELDS = ["name", "slug", "description", "framework", "bundler", "complexity"] as const;
 
 interface FrontMatter {
@@ -23,6 +29,7 @@ interface FrontMatter {
   bundler?: string;
   features?: string[];
   complexity?: string;
+  productionUrl?: string;
 }
 
 function parseFrontMatter(content: string): FrontMatter | null {
@@ -99,6 +106,14 @@ for (const category of CATEGORIES) {
           error(examplePath, `invalid feature: "${f}"`);
         }
       }
+    }
+
+    // Check production URL
+    if (fm.productionUrl && !PRODUCTION_URL.test(fm.productionUrl)) {
+      error(examplePath, `productionUrl "${fm.productionUrl}" is not a Zephyr production environment URL`);
+    }
+    if (!fm.productionUrl && !BUNDLERS_WITHOUT_WEB_PAGE.includes(fm.bundler ?? "")) {
+      warn(examplePath, "missing productionUrl. Create a production environment after the first deployment");
     }
 
     // Check package.json has typecheck, dev and build scripts

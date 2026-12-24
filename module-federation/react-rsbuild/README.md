@@ -6,6 +6,7 @@ framework: react
 bundler: rsbuild
 features: [module-federation]
 complexity: intermediate
+productionUrl: https://production-nl-rsbuild-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · React and Rsbuild

@@ -6,6 +6,7 @@ framework: react
 bundler: webpack
 features: [module-federation]
 complexity: advanced
+productionUrl: https://production-vite-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Zephyr Store
