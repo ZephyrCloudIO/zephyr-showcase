@@ -7,6 +7,7 @@ framework: react
 bundler: rspack
 features: [module-federation, monorepo]
 complexity: advanced
+productionUrl: https://production-turbo-store-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Turborepo and Rspack

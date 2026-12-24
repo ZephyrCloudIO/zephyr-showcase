@@ -6,6 +6,7 @@ framework: nitro
 bundler: nitro
 features: [edge]
 complexity: beginner
+productionUrl: https://production-nitro-hello-world-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Nitro Hello World

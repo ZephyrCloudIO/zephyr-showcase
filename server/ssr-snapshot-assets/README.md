@@ -6,6 +6,7 @@ framework: react
 bundler: vite
 features: [ssr, edge, typescript]
 complexity: advanced
+productionUrl: https://production-ssr-snapshot-assets-zephyr-showcase-zephyr-532176-ze.zephyrcloud.app
 ---
 
 # Streaming SSR from Zephyr Snapshot Assets

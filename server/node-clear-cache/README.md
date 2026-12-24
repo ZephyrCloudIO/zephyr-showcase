@@ -6,6 +6,7 @@ framework: node
 bundler: rolldown
 features: [typescript]
 complexity: advanced
+productionUrl: https://production-node-clear-cache-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Live Releases in Node.js with clearCache

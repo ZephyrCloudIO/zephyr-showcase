@@ -6,6 +6,7 @@ framework: react
 bundler: rollup
 features: []
 complexity: beginner
+productionUrl: https://production-rollup-react-ts-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # React + Rollup + TypeScript

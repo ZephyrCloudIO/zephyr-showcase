@@ -6,6 +6,7 @@ framework: react
 bundler: rsbuild
 features: [module-federation, ssr, typescript]
 complexity: advanced
+productionUrl: https://production-ssr-store-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Server-Rendered Federated Remotes with Canary Releases

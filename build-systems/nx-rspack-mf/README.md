@@ -6,6 +6,7 @@ framework: react
 bundler: rspack
 features: [module-federation, monorepo]
 complexity: advanced
+productionUrl: https://production-nx-store-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Nx and Rspack

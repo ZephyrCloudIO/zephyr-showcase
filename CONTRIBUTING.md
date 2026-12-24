@@ -41,6 +41,7 @@ framework: react                  # see allowed values below
 bundler: vite                     # see allowed values below
 features: [module-federation]     # optional, see allowed values
 complexity: beginner              # beginner | intermediate | advanced
+productionUrl: https://production-….zephyrcloud.app   # add after the first deployment, see section 10
 ---
 ```
 
@@ -156,13 +157,28 @@ Each starter builds the page from its own framework's components:
 - Add an example that cannot build without a deployment to the `if` of the `Build` step in
   `.github/workflows/check-standalone.yml`
 
-### 10. Make the Zephyr app public
+### 10. Set up the Zephyr app
+
+A maintainer does these steps after the first deployment of a new example from `main`.
+
+**Make each app public.**
 
 A new Zephyr app is private, also in our public `zephyrcloudio/zephyr-showcase` project.
 The public resolver returns 404 for a private app, so other people cannot use its environments and tags.
 
-After the first deployment of a new example, a maintainer must set each of its apps in `zephyrcloudio/zephyr-showcase` to public.
+Set each app of the example in `zephyrcloudio/zephyr-showcase` to public.
 An example with Module Federation has one app for the host and one for each remote.
+
+**Create the production environment.** A version URL changes with each build, but an environment URL does not.
+Do this only for the app that visitors open, such as the host. React Native examples have no web page, so skip them.
+
+1. Create an environment with the name `production` and the type Production.
+2. Make it follow the `web_latest_…` tag. This tag selects the newest CI build of `main`.
+3. Assign the current version of that tag. Without a version, the URL returns 404 until the next deployment.
+4. Copy the environment URL from Zephyr to `productionUrl` in the README front matter. Do not construct it, because Zephyr shortens long names.
+5. Run `pnpm -C scripts generate-templates` and `pnpm -C scripts generate-readme`.
+
+The name of the `web_latest_…` tag contains the owner of the CI token. If the owner changes, select the new tag in each environment.
 
 ### 11. What NOT to do
 
@@ -184,6 +200,7 @@ An example with Module Federation has one app for the host and one for each remo
 - [ ] `pnpm typecheck` succeeds
 - [ ] `pnpm build` succeeds
 - [ ] Each new app in `zephyrcloudio/zephyr-showcase` is public
+- [ ] `productionUrl` is set, or a maintainer adds it after the first deployment
 - [ ] `pnpm -C scripts check-versions` passes
 - [ ] No secrets or tokens in committed files
 - [ ] CI passes (lint, build, README validation)

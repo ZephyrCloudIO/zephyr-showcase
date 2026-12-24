@@ -6,6 +6,7 @@ framework: react
 bundler: rspack
 features: [ssr]
 complexity: intermediate
+productionUrl: https://production-modernjs-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Modern.js + React Application

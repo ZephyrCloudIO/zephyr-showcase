@@ -6,6 +6,7 @@ framework: react
 bundler: rspack
 features: [ssg]
 complexity: beginner
+productionUrl: https://production-rspress-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Rspress Static Site Generator

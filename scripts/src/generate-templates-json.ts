@@ -14,6 +14,7 @@ interface FrontMatter {
   bundler: string;
   features: string[];
   complexity: string;
+  productionUrl?: string;
 }
 
 interface TemplateEntry extends FrontMatter {

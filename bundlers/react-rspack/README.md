@@ -6,6 +6,7 @@ framework: react
 bundler: rspack
 features: []
 complexity: beginner
+productionUrl: https://production-rspack-react-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # React + Rspack

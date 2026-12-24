@@ -6,6 +6,7 @@ framework: react
 bundler: vite
 features: [module-federation, monorepo, typescript]
 complexity: advanced
+productionUrl: https://production-vite-plus-host-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Vite+

@@ -6,6 +6,7 @@ framework: solid
 bundler: vite
 features: []
 complexity: beginner
+productionUrl: https://production-vite-solid-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # SolidJS + TypeScript + Vite

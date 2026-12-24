@@ -6,6 +6,7 @@ framework: angular
 bundler: vite
 features: [module-federation, typescript]
 complexity: intermediate
+productionUrl: https://production-angular-vite-store-host-zephyr-showcase-ze-ab68d7-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · Angular and Vite

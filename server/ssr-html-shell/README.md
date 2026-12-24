@@ -6,6 +6,7 @@ framework: react
 bundler: vite
 features: [ssr, edge, typescript]
 complexity: beginner
+productionUrl: https://production-ssr-html-shell-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # SSR with a Zephyr HTML Shell

@@ -6,6 +6,7 @@ framework: react
 bundler: parcel
 features: []
 complexity: beginner
+productionUrl: https://production-parcel-react-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Parcel + React

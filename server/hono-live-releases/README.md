@@ -6,6 +6,7 @@ framework: hono
 bundler: rolldown
 features: [edge, typescript]
 complexity: advanced
+productionUrl: https://production-hono-live-releases-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # Live Hono Releases on Node.js and Cloudflare Workers

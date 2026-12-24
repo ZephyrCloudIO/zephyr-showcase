@@ -6,6 +6,7 @@ framework: astro
 bundler: vite
 features: [ssg]
 complexity: beginner
+productionUrl: https://production-zephyr-example-astro-zephyr-showcase-zephy-b7ff49-ze.zephyrcloud.app
 ---
 
 # Astro

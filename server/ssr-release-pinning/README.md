@@ -6,6 +6,7 @@ framework: react
 bundler: vite
 features: [ssr, edge, typescript]
 complexity: intermediate
+productionUrl: https://production-ssr-release-pinning-zephyr-showcase-zephyr-b4bef6-ze.zephyrcloud.app
 ---
 
 # SSR Release Pinning

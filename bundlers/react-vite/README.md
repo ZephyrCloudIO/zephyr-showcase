@@ -6,6 +6,7 @@ framework: react
 bundler: vite
 features: []
 complexity: beginner
+productionUrl: https://production-vite-react-zephyr-showcase-zephyrcloudio-ze.zephyrcloud.app
 ---
 
 # React + TypeScript + Vite

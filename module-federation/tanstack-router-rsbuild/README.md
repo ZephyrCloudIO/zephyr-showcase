@@ -6,6 +6,7 @@ framework: tanstack
 bundler: rsbuild
 features: [module-federation, typescript]
 complexity: intermediate
+productionUrl: https://production-tanstack-store-rsbuild-host-zephyr-showcas-660a1c-ze.zephyrcloud.app
 ---
 
 # NEVER LOCALHOST · TanStack Router and Rsbuild
