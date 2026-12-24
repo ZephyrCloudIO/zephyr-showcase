@@ -5,10 +5,10 @@ module.exports = {
   remoteDependencies: dev
     ? {}
     : {
-        webpack_store_catalog: 'workspace:*',
-        webpack_store_product: 'workspace:*',
-        webpack_store_checkout: 'workspace:*',
-        webpack_store_account: 'workspace:*',
-        webpack_store_design: 'workspace:*',
+        remote_catalog: 'webpack_store_catalog@workspace:*',
+        remote_product: 'webpack_store_product@workspace:*',
+        remote_checkout: 'webpack_store_checkout@workspace:*',
+        remote_account: 'webpack_store_account@workspace:*',
+        remote_design: 'webpack_store_design@workspace:*',
       },
 };
