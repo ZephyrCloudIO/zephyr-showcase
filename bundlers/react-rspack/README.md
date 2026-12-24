@@ -28,7 +28,8 @@ The dev server runs at <http://localhost:8080>. It also deploys each build to Ze
 ## What's inside
 
 - `rspack.config.ts` wraps the Rspack config with `withZephyr()`.
-- `src/main.tsx` renders the app.
+- `src/App.tsx` is the entry component. Start your app here.
+- `src/starter-page` is the page that you see first. Delete this folder when you do not need it.
 
 ## Deploy
 

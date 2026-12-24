@@ -1,5 +1,5 @@
 import { ConfigInspector } from './ConfigInspector';
-import { bundlerConfigs, type BundlerId } from './content';
+import { bundlerConfigs, type BundlerConfig, type BundlerId } from './content';
 import { DeployPipeline } from './DeployPipeline';
 import { Hero, type StackItem } from './Hero';
 import { Platform } from './Platform';
@@ -11,8 +11,8 @@ interface StarterPageProps {
   title: string;
   /** Path of this starter in the zephyr-showcase repository. */
   slug: string;
-  /** The bundler of this starter. Its config tab opens first. */
-  bundler: BundlerId;
+  /** The bundler of this starter, or a config for a tool that has no shared tab. It opens first. */
+  bundler: BundlerId | BundlerConfig;
   /** One or two items for the row of logos. The page adds Zephyr last. */
   stack: StackItem[];
 }
@@ -23,12 +23,14 @@ const CONFIGS = bundlerConfigs({
 });
 
 export function StarterPage({ title, slug, bundler, stack }: StarterPageProps) {
-  const configs = [...CONFIGS].sort((a, b) => Number(b.id === bundler) - Number(a.id === bundler));
+  const first =
+    typeof bundler === 'string' ? CONFIGS.find(({ id }) => id === bundler)! : bundler;
+  const configs = [first, ...CONFIGS.filter((config) => config !== first)];
 
   return (
     <div className="zw">
       <SiteHeader />
-      <Hero title={title} slug={slug} tool={configs[0].label} stack={stack} />
+      <Hero title={title} slug={slug} tool={first.label} stack={stack} />
       <ConfigInspector configs={configs} />
       <DeployPipeline />
       <Platform />

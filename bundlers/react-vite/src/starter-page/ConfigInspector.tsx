@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { CONFIG_VIEWS, type BundlerConfig, type BundlerId, type ConfigView } from './content';
+import { CONFIG_VIEWS, type BundlerConfig, type ConfigView } from './content';
 import { CopyButton } from './CopyButton';
 import { Icon } from './Icon';
 import { SectionHeading } from './SectionHeading';
 
 /** The first config is the one that opens first. */
 export function ConfigInspector({ configs }: { configs: BundlerConfig[] }) {
-  const [selected, setSelected] = useState<BundlerId>(configs[0].id);
+  const [selected, setSelected] = useState(configs[0].id);
   const [view, setView] = useState<ConfigView>('split');
   const config = configs.find(({ id }) => id === selected) ?? configs[0];
   const configWithZephyr = config.lines
