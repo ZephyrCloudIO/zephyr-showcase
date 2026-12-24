@@ -15,7 +15,7 @@
     "test": "pnpm build && pnpm test:deployed",
     "test:deployed": "playwright test",
     "test:unit": "node --test host/server/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "keywords": [
     "ssr",
@@ -39,7 +39,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2",
+    "tsrs": "^7.1.0",
     "zephyr-rsbuild-plugin": "^1.11.1"
   }
 }

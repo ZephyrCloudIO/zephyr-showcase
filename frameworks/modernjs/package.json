@@ -5,7 +5,7 @@
     "reset": "npx rimraf node_modules ./**/node_modules",
     "dev": "modern dev",
     "build": "modern build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "start": "modern start",
     "serve": "modern serve",
     "new": "modern new",
@@ -30,7 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "rimraf": "^6.1.0",
-    "typescript": "^5.9.3",
+    "tsrs": "^7.1.0",
     "zephyr-modernjs-plugin": "^1.11.1",
     "zephyr-rspack-plugin": "^1.11.1"
   }

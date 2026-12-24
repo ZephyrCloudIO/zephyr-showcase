@@ -15,7 +15,7 @@
     {
       "description": "TypeScript and the Node.js types",
       "groupName": "TypeScript",
-      "matchPackageNames": ["typescript", "tsx", "tslib", "@types/node"]
+      "matchPackageNames": ["typescript", "tsrs", "tsx", "tslib", "@types/node"]
     },
     {
       "description": "ESLint, its plugins and typescript-eslint",

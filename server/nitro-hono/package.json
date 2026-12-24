@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "nitro build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "dev": "vite dev",
     "preview": "node .output/server/index.mjs"
   },
@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "nitro": "^3.0.261221-rc",
-    "typescript": "^5.9.3",
+    "tsrs": "^7.1.0",
     "vite": "^8.4.5",
     "zephyr-agent": "^1.11.1"
   }

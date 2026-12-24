@@ -4,3 +4,5 @@ declare module '*.svg' {
   const Component: ComponentType<SVGProps<SVGSVGElement>>;
   export default Component;
 }
+
+declare module '*.css';
