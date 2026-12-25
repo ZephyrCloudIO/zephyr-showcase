@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { checkStalledCheckout } from "zephyr-examples-storefront/testing";
 import { host, remotes, localEntry } from "../federation";
 
 const entries: Record<string, string> = {};
@@ -187,6 +188,10 @@ test("checkout failure leaves the catalog and account available", async ({ page 
   await page.getByRole("button", { name: "Accessories" }).click();
   await expect(page.locator("#products .card")).toHaveCount(2);
   await expect(page.locator("#account")).toContainText("Release channels");
+});
+
+test("a checkout remote that does not answer shows a message", async ({ page }) => {
+  await checkStalledCheckout(page, expect, entries.vite_plus_checkout);
 });
 
 test("design system failure keeps the built-in cards and checkout usable", async ({ page }) => {

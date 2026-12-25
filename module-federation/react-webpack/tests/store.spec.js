@@ -177,6 +177,11 @@ test('checkout failure leaves the catalog and account available', async ({ page 
   await expect(page.locator('#cart .total')).toContainText('$160.00');
 });
 
+test('a checkout remote that does not answer shows a message', async ({ page }) => {
+  const { checkStalledCheckout } = await import('zephyr-examples-storefront/testing');
+  await checkStalledCheckout(page, expect, entries.webpack_store_checkout);
+});
+
 test('design system failure keeps the built-in cards and checkout usable', async ({ page }) => {
   await page.route(entries.webpack_store_design + '*', route => route.abort());
   await page.goto('/');

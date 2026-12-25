@@ -207,8 +207,8 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
     devDependencies:
       '@angular/build':
         specifier: 22.3.2
@@ -256,38 +256,38 @@ importers:
   account:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
   catalog:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
   checkout:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
   design:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
   host:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
   product:
     dependencies:
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+        specifier: 0.3.2
+        version: 0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
 
 packages:
 
@@ -3776,8 +3776,8 @@ packages:
   zephyr-edge-contract@1.11.1:
     resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
-  zephyr-examples-storefront@0.3.1:
-    resolution: {integrity: sha512-/+COOR47G0YwBsASeffZubsThK0XVx4Za/uG+/i5RTvrbxiIW65LFMy/71FFGqUVGZQ3T2moZJfS4lwYv18Xfw==}
+  zephyr-examples-storefront@0.3.2:
+    resolution: {integrity: sha512-/BtZ9repXIgo4cEWPLvlsRi60jn+jwNKlBySxbbGDDadU6I5r4U0apKWFBV7WCvQos4t5XXbtvpRg//jcSNp9w==}
     peerDependencies:
       '@angular/common': '>=20 <23'
       '@angular/core': '>=20 <23'
@@ -6955,7 +6955,7 @@ snapshots:
 
   zephyr-edge-contract@1.11.1: {}
 
-  zephyr-examples-storefront@0.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)):
+  zephyr-examples-storefront@0.3.2(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)):
     optionalDependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)

@@ -7,6 +7,7 @@ function entry(name: string, port: number) {
 
 const config = configure(7400, {
   name: 'nx_store_host',
+  shareStrategy: 'loaded-first',
   remotes: {
     remote_catalog: entry('nx_catalog', 7401),
     remote_product: entry('nx_product', 7402),

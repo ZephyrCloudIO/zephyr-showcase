@@ -1,4 +1,4 @@
-import { checkAngularShopping } from 'zephyr-examples-storefront/testing';
+import { checkAngularShopping, checkStalledCheckout } from 'zephyr-examples-storefront/testing';
 import { env } from 'node:process';
 import { test, expect as check, type Page } from '@playwright/test';
 
@@ -143,6 +143,10 @@ test('keeps the inspector and campaign in bounds', async ({ page }) => {
     );
     expect(clipped, 'width ' + width).toEqual([]);
   }
+});
+
+test('a checkout remote that does not answer shows a message', async ({ page }) => {
+  await checkStalledCheckout(page, expect, entries.get('checkout')!, host);
 });
 
 for (const role of roles) {
