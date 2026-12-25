@@ -1,5 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
-import { checkCatalog, checkCheckout } from 'zephyr-examples-storefront/testing';
+import {
+  checkCatalog,
+  checkCheckout,
+  checkStalledCheckout,
+} from 'zephyr-examples-storefront/testing';
 
 async function visit(page: Page) {
   const entries = new Set<string>();
@@ -29,6 +33,14 @@ async function visit(page: Page) {
   }
   expect(entries.has(new URL(page.url()).origin)).toBe(false);
   return { entries, errors, localRequests };
+}
+
+async function openEntry(page: Page, name: string) {
+  await page.getByRole('button', { name: 'Inspect Config' }).click();
+  const origin = await page
+    .locator(`[data-project="${name}"] a`)
+    .evaluate((a) => (a as HTMLAnchorElement).origin);
+  return `${origin}/remoteEntry.js`;
 }
 
 const regions = ['catalog', 'product', 'checkout', 'account'];
@@ -189,11 +201,8 @@ test('keeps all images and boundary labels in view', async ({ page }) => {
 for (const name of remotes) {
   test(`isolates a failed ${name} remote`, async ({ page }) => {
     const { localRequests } = await visit(page);
-    await page.getByRole('button', { name: 'Inspect Config' }).click();
-    const origin = await page
-      .locator(`[data-project="${name}"] a`)
-      .evaluate((a) => (a as HTMLAnchorElement).origin);
-    await page.route(`${origin}/remoteEntry.js*`, (route) => route.abort());
+    const entry = await openEntry(page, name);
+    await page.route(`${entry}*`, (route) => route.abort());
     await page.reload();
     if (name === 'design') {
       await expect(page.getByRole('alert')).toContainText('Using built-in v1.4');
@@ -213,6 +222,22 @@ for (const name of remotes) {
     expect(localRequests).toEqual([]);
   });
 }
+test('a checkout remote that does not answer shows a message', async ({ page }) => {
+  const { localRequests } = await visit(page);
+  // The page must not wait for the checkout remote.
+  const soon = expect.configure({ timeout: 10000 });
+  const entry = await openEntry(page, 'checkout');
+  if (process.env.STORE_URL) {
+    // The Zephyr runtime fails the remote after 5 seconds, so a late answer changes nothing.
+    await page.route(`${entry}*`, () => {});
+    await page.reload({ waitUntil: 'commit' });
+    await soon(page.locator('#cart')).toContainText('checkout remote is unavailable');
+    await soon(page.locator('#products .card')).toHaveCount(6);
+    await soon(page.locator('#account')).toContainText('Release channels');
+  } else await checkStalledCheckout(page, soon, entry);
+  expect(localRequests).toEqual([]);
+});
+
 test('restores the selected product from its URL', async ({ page }) => {
   const { errors, localRequests } = await visit(page);
   await page.locator('#products').getByText('Edge Hoodie').click();

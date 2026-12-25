@@ -234,8 +234,8 @@ importers:
         specifier: ^2.11.17
         version: 2.11.17
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
 
   apps/account:
     dependencies:
@@ -249,8 +249,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -268,8 +268,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -287,8 +287,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -306,8 +306,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -325,8 +325,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -344,8 +344,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
     devDependencies:
       '@repo/rspack':
         specifier: workspace:*
@@ -378,8 +378,8 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       zephyr-examples-storefront:
-        specifier: 0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: 0.3.2
+        version: 0.3.2(react@19.3.1)
 
 packages:
 
@@ -992,8 +992,8 @@ packages:
   zephyr-edge-contract@1.11.1:
     resolution: {integrity: sha512-zm751TI/D/Ojf6ki3L+ZhJT+vesYh6KKv2NbQq7ulgRpZjrLtTJxTDm/bnIAcBD9plDJEYy/UiEe09A4tVrx/Q==}
 
-  zephyr-examples-storefront@0.3.1:
-    resolution: {integrity: sha512-/+COOR47G0YwBsASeffZubsThK0XVx4Za/uG+/i5RTvrbxiIW65LFMy/71FFGqUVGZQ3T2moZJfS4lwYv18Xfw==}
+  zephyr-examples-storefront@0.3.2:
+    resolution: {integrity: sha512-/BtZ9repXIgo4cEWPLvlsRi60jn+jwNKlBySxbbGDDadU6I5r4U0apKWFBV7WCvQos4t5XXbtvpRg//jcSNp9w==}
     peerDependencies:
       '@angular/common': '>=20 <23'
       '@angular/core': '>=20 <23'
@@ -1530,7 +1530,7 @@ snapshots:
 
   zephyr-edge-contract@1.11.1: {}
 
-  zephyr-examples-storefront@0.3.1(react@19.3.1):
+  zephyr-examples-storefront@0.3.2(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 

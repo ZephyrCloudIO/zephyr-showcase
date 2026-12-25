@@ -7,6 +7,7 @@ function entry(name: string, port: number) {
 
 const config = configure(7420, {
   name: 'turbo_store_host',
+  shareStrategy: 'loaded-first',
   remotes: {
     remote_catalog: entry('turbo_catalog', 7421),
     remote_product: entry('turbo_product', 7422),

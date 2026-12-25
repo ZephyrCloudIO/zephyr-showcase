@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { checkStalledCheckout } from 'zephyr-examples-storefront/testing';
 import { localEntries, remotes } from '../shared/federation';
 
 type Name = keyof typeof remotes;
@@ -197,6 +198,10 @@ for (const name of ['catalog', 'product', 'checkout', 'account'] as const) {
     if (name !== 'product') await expect(page.locator('.recs .card')).toHaveCount(4);
   });
 }
+
+test('a checkout remote that does not answer shows a message', async ({ page }) => {
+  await checkStalledCheckout(page, expect, entries.rsbuild_checkout);
+});
 
 test('filters, sorts and searches the catalog', async ({ page }) => {
   await shop(page);
