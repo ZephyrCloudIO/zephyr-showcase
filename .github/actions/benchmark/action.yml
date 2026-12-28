@@ -1,0 +1,50 @@
+name: Check the storefront matrix
+description: Run all storefronts against the approved preview index for this commit.
+inputs:
+  index:
+    description: HTTPS base URL of the maintainer-approved preview records
+    required: true
+  mode:
+    description: parity or measure
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: "26"
+    - name: Build each standalone baseline without deployment credentials
+      shell: bash
+      run: |
+        set -euo pipefail
+        pnpm --filter @zephyr-examples/scripts install --frozen-lockfile
+        pnpm -C scripts exec playwright install --with-deps chromium
+        for app in module-federation/baseline/*/package.json; do
+          dir="$(dirname "$app")"
+          pnpm -C "$dir" install --frozen-lockfile
+          pnpm -C "$dir" run typecheck
+          pnpm -C "$dir" run build
+          pnpm -C "$dir" run --if-present build:rspack
+          pnpm -C "$dir" run --if-present build:webpack
+        done
+        node module-federation/benchmark/smoke.mjs
+    - name: Verify every pinned deployment
+      shell: bash
+      env:
+        PREVIEWS: ${{ inputs.index }}
+        MODE: ${{ inputs.mode }}
+      run: |
+        set -euo pipefail
+        : "${PREVIEWS:?Set BENCHMARK_PREVIEWS to the approved index location}"
+        curl --proto '=https' --fail --silent --show-error --max-time 60 \
+          "${PREVIEWS%/}/$(git rev-parse HEAD).json" -o "$RUNNER_TEMP/previews.json"
+        flags=()
+        if [[ "$MODE" == parity ]]; then flags+=(--parity); fi
+        node module-federation/benchmark/run.mjs --pins "$RUNNER_TEMP/previews.json" "${flags[@]}"
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      if: always()
+      with:
+        name: storefront-evidence
+        path: test-results/benchmark
+        if-no-files-found: error

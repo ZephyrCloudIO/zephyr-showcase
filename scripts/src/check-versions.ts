@@ -12,6 +12,8 @@ const OWN_VERSIONS = ["frameworks/react-native-metro", "frameworks/react-native-
 
 // "example dependency": the reason that it needs its own range.
 const EXCEPTIONS: Record<string, string> = {
+  "module-federation/baseline/angular-vite @babel/core":
+    "@angular/compiler-cli depends on one exact Babel version",
   "module-federation/angular-vite @babel/core":
     "@angular/compiler-cli depends on one exact Babel version",
   "frameworks/tanstack-start @tanstack/react-router":
@@ -38,8 +40,8 @@ const lockfiles = new Set(
 
 const readManifest = (file: string) => JSON.parse(readFileSync(join(ROOT_PATH, file), "utf-8"));
 
-// An example is the first two folders of the path, such as bundlers/react-vite.
-const exampleOf = (file: string): string => file.split("/").slice(0, -1).slice(0, 2).join("/");
+// Baselines have one extra directory between the category and the app.
+const exampleOf = (file: string): string => file.split("/").slice(0, -1).slice(0, file.startsWith("module-federation/baseline/") ? 3 : 2).join("/");
 
 const { packageManager } = readManifest("package.json");
 

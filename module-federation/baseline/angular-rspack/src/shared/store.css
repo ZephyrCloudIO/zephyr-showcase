@@ -1,0 +1,26 @@
+@import '@fontsource/roboto-condensed/latin-700-italic.css';
+@import 'zephyr-examples-storefront/styles.css';
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.campaign store-campaign > img {
+  height: 460px;
+}
+@media (max-width: 1240px) {
+  [data-inspect] .body {
+    row-gap: 48px;
+  }
+}
+@media (max-width: 860px) {
+  .campaign store-campaign > img {
+    height: auto;
+  }
+}
+
+/* Angular component hosts must not add grid or flex items to a remote. */
+store-hero, store-campaign, store-button, store-card {
+  display: contents;
+}

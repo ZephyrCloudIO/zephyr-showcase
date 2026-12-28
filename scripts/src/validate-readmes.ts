@@ -66,6 +66,7 @@ for (const category of CATEGORIES) {
     .map((d) => d.name);
 
   for (const example of examples) {
+    if (category === "module-federation" && ["baseline", "benchmark"].includes(example)) continue;
     const examplePath = `${category}/${example}`;
     const readmePath = join(categoryPath, example, "README.md");
     const packagePath = join(categoryPath, example, "package.json");

@@ -1,6 +1,7 @@
 packages:
   - bundlers/**
   - module-federation/**
+  - "!module-federation/baseline/**"
   - "!module-federation/angular-rspack/**"
   - "!module-federation/angular-vite/**"
   - "!module-federation/react-rsbuild/**"

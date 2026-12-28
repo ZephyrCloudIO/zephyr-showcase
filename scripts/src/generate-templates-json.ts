@@ -40,6 +40,7 @@ function discoverTemplates(): TemplateEntry[] {
       .sort();
 
     for (const example of examples) {
+      if (category === "module-federation" && ["baseline", "benchmark"].includes(example)) continue;
       const readmePath = join(categoryPath, example, "README.md");
       if (!existsSync(readmePath)) {
         console.warn(`Warning: no README.md in ${category}/${example}`);

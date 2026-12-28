@@ -36,6 +36,10 @@ jobs:
         run: pnpm -C scripts check-versions
       - name: Check the starter page copies
         run: pnpm -C scripts sync-starter-page --check
+      - name: Check baseline copies and benchmark rules
+        run: |
+          pnpm -C scripts sync-baselines --check
+          node --test module-federation/benchmark/*.test.mjs
       - name: Test shared components
         working-directory: packages/storefront
         run: |
@@ -139,10 +143,35 @@ jobs:
       - run: pnpm run --if-present boundaries
       - run: pnpm run --if-present test:unit
 
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: affected
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ -n "$BASE" ]] && ! git diff --quiet "$BASE...HEAD" -- \
+            module-federation packages/storefront scripts/src/sync-baselines.mjs scripts/package.json \
+            pnpm-workspace.yaml pnpm-lock.yaml .github/actions/benchmark .github/workflows/check-examples.yml \
+            .github/workflows/check-standalone.yml .github/workflows/storefront-benchmark.yml; then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: ./.github/actions/benchmark
+        if: steps.affected.outputs.run == 'true'
+        with:
+          index: ${{ vars.BENCHMARK_PREVIEWS }}
+          mode: parity
+
   # One stable name for the branch rules. The matrix names change with the examples.
   all-examples:
     if: always()
-    needs: [examples, starters, node-nightly, hono-nightly, list-workspaces, workspaces]
+    needs: [examples, starters, node-nightly, hono-nightly, list-workspaces, workspaces, benchmark]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job passed
