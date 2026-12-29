@@ -32,7 +32,9 @@ export function clientEntry(sources, src, { entry, styles = [] }) {
   if (!styles.length) return entry;
   const wrapper = 'release-entry.js';
   assert(!Object.hasOwn(sources, wrapper), 'Conflicting release entry');
-  sources[wrapper] = [...styles, entry].map(file => 'import ' + JSON.stringify('./' + file) + ';').join('');
+  sources[wrapper] = [...styles, entry]
+    .map(file => 'import ' + JSON.stringify('./' + file) + ';')
+    .join('');
   return wrapper;
 }
 
@@ -106,13 +108,14 @@ export async function compileStore({
   classic,
   out,
   client = {},
+  hydration = [],
   inputs = join(root, 'test-results/benchmark/inputs'),
 }) {
   const cwd = join(root, 'module-federation', name);
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   assert.equal(git('rev-parse', 'HEAD'), classic.commit);
   assert.equal(git('status', '--porcelain', '--untracked-files=no', '--', '.'), '');
-  const { buildModulePack, federationBindings } = await import(
+  const { buildModulePack, federationBindings, readModulePack, workspaceLeaves } = await import(
     pathToFileURL(join(tap, 'packages/zephyr-edge-packer/src/release.ts'))
   );
   const files = git('ls-files', '--', '.').split('\n');
@@ -124,6 +127,7 @@ export async function compileStore({
   const runtime = [];
   const releaseDefines = {};
   const pins = [];
+  const modules = [];
   mkdirSync(out, { recursive: true });
   for (const { folder, graph, pin, output: dist } of projects) {
     assert.equal(pin.commit, classic.commit);
@@ -180,12 +184,37 @@ export async function compileStore({
       define,
     });
     writeFileSync(join(out, pack.sha256 + '.pack'), pack.bytes, { mode: 0o600 });
+    modules.push(readModulePack(pack));
     pins.push({ appUid: pack.appUid, snapshot: pack.snapshot, sha256: pack.sha256 });
   }
   const [host, ...remotes] = pins;
-  const selection = { schema: 1, host, remotes, runtime, angular: ng, define: releaseDefines };
+  const sharedModules = workspaceLeaves(
+    modules,
+    files.filter(f => f.startsWith('shared/'))
+  );
+  const groups = hydrationGroups(graphs[0].remotes, hydration);
+  const selection = {
+    schema: 1,
+    host,
+    remotes,
+    runtime,
+    angular: ng,
+    define: releaseDefines,
+    sharedModules,
+    groups,
+  };
   writeFileSync(join(out, 'selection.json'), JSON.stringify(selection, null, 2), { mode: 0o600 });
   const release = await linkStore({ tap, cwd, packs: out, selection });
   writeFileSync(join(out, 'release.json'), JSON.stringify(release.manifest, null, 2));
   return release;
+}
+
+// A renderer can require a set of exports together before hydration.
+// Keep independent containers in separate chunks for failure isolation.
+export function hydrationGroups(aliases, hydration) {
+  return hydration.flatMap(({ name, modules }) => {
+    const matches = Object.keys(aliases).filter(key => aliases[key] === name);
+    assert.equal(matches.length, 1, 'Expected one hydration alias for ' + name);
+    return modules.length > 1 ? [modules.map(id => matches[0] + '/' + id)] : [];
+  });
 }

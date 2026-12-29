@@ -224,16 +224,50 @@ test('a host can select its own client entry and global styles', async () => {
   const styles = ['theme/base.css', 'theme/colors.css'];
   const sources = Object.fromEntries([entry, ...styles].map(file => [file, '']));
   const wrapper = clientEntry(sources, 'lab/', { entry, styles });
-  assert.equal(sources[wrapper], 'import "./theme/base.css";import "./theme/colors.css";import "./lab/ui/screen.ts";');
-  assert.throws(() => clientEntry(sources, 'lab/', { entry: 'missing.js' }), /Missing client input/);
+  assert.equal(
+    sources[wrapper],
+    'import "./theme/base.css";import "./theme/colors.css";import "./lab/ui/screen.ts";'
+  );
+  assert.throws(
+    () => clientEntry(sources, 'lab/', { entry: 'missing.js' }),
+    /Missing client input/
+  );
 });
 
 test('the native control excludes server dependencies and rejects runtime or version drift', async () => {
   const { nativePackages } = await import('./release/native.mjs');
   const deps = { library: '^1', server: '2' };
   const shared = { library: '^1' };
-  assert.deepEqual(nativePackages(deps, shared, () => '1.1'), ['library']);
+  assert.deepEqual(
+    nativePackages(deps, shared, () => '1.1'),
+    ['library']
+  );
   assert.throws(() => nativePackages(deps, shared, (_, side) => side), /Dependency drift/);
   const mf = { '@module-federation/runtime': '1' };
   assert.throws(() => nativePackages(mf, mf, () => '1'), /Federation dependency/);
+});
+
+test('hydration groups preserve aliases and container failure boundaries', async () => {
+  const { hydrationGroups } = await import('./release/storefront.mjs');
+  const links = { '@scope/x': 'a', tools: 'b', other: 'c' };
+  const rows = [
+    { name: 'a', modules: ['panel', 'detail/view'] },
+    { name: 'b', modules: ['map', 'list'] },
+    { name: 'c', modules: ['single'] },
+  ];
+  assert.deepEqual(hydrationGroups(links, rows), [
+    ['@scope/x/panel', '@scope/x/detail/view'],
+    ['tools/map', 'tools/list'],
+  ]);
+  assert.throws(() => hydrationGroups({ ...links, extra: 'a' }, rows), /one hydration alias/);
+  assert.throws(() => hydrationGroups({}, rows), /one hydration alias/);
+});
+
+test('the strict overhead limit rejects equality before rounding percentages', async () => {
+  const { remainingBytes } = await import('./report.mjs');
+  assert.equal(remainingBytes(80000, 80400), 1);
+  assert.equal(remainingBytes(80000, 80399), 0);
+  assert.equal(remainingBytes(80001, 80401), 0);
+  assert.equal(remainingBytes(80001, 80402), 1);
+  assert.equal(remainingBytes(80000, 79999), 0);
 });

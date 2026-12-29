@@ -1,4 +1,4 @@
-import { renderer } from './renderer.mjs';
+import { renderer, serverRemotes } from './renderer.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,7 +38,18 @@ for (const name of Object.keys(examples)) {
   await verifyManifest(name, 'classic', classic);
   for (const pin of classic.remotes) await verifyManifest(name, 'remote', pin);
   const out = join(output, 'packs', name);
-  const release = await compileStore({ tap, root, name, classic, out, client: clientInputs[name], inputs: values.inputs });
+  const hydration =
+    name === ssr ? Object.values(await serverRemotes(join(root, 'module-federation', name))) : [];
+  const release = await compileStore({
+    tap,
+    root,
+    name,
+    classic,
+    out,
+    hydration,
+    client: clientInputs[name],
+    inputs: values.inputs,
+  });
   const dir = join(output, 'dist', name);
   for (const [key, bytes] of release.files) {
     const path = join(dir, key);

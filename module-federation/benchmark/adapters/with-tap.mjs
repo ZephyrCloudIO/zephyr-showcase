@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 // This revision defines the Worker response headers understood by the runner.
-export const adapterRevision = 'b3dcb9415819a3468a744deed375158b07c63dd8';
+export const adapterRevision = '1ac708dbbc7610728982f51bf63fe3bf8273a489';
 
 export function checkComposition(pin, classic) {
   if (pin.release) {

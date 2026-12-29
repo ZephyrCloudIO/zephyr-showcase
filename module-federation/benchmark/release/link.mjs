@@ -6,7 +6,7 @@ import { angularLinker } from './angular.mjs';
 
 // This step only needs selected packs and the frozen package installation.
 export async function linkStore({ tap, cwd, packs, selection }) {
-  const { host, remotes, runtime, angular, define } = selection;
+  const { host, remotes, runtime, angular, define, sharedModules, groups } = selection;
   assert.equal(selection.schema, 1, 'Unsupported release selection');
   function load(pin) {
     assert.match(pin.sha256, /^[a-f0-9]{64}$/);
@@ -16,6 +16,8 @@ export async function linkStore({ tap, cwd, packs, selection }) {
     tap,
     cwd,
     host: load(host),
+    sharedModules,
+    groups,
     remotes: remotes.map(load),
     runtime,
     angular,
@@ -24,11 +26,24 @@ export async function linkStore({ tap, cwd, packs, selection }) {
 }
 
 // Both sides of the controlled comparison must use the same optimizer.
-export async function optimizeClient({ tap, cwd, host, remotes, runtime, angular, define }) {
+export async function optimizeClient({
+  tap,
+  cwd,
+  host,
+  remotes,
+  runtime,
+  angular,
+  define,
+  sharedModules,
+  groups,
+}) {
   const { linkRelease } = await import(
     pathToFileURL(join(tap, 'packages/zephyr-edge-packer/src/release.ts'))
   );
   return linkRelease({
+    poolStaticData: true,
+    sharedModules,
+    groups,
     host,
     remotes,
     cwd,

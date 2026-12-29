@@ -87,17 +87,30 @@ Run the [comparison](compare.mjs) after the release build above. Keep the review
 node "$B/release/compare.mjs" --root "$SOURCE" --pins controls.json --output "$OUT"
 ```
 
-The command writes screenshots and `comparison.json` under the release output directory. Keep those files outside the public deployment. The [recorded local run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dcb9415/comparison.json) includes both clients, both checkpoints, the inspector and all emitted JavaScript. It records request counts, raw bytes, gzip, Brotli, CSS and parity hashes.
+The command writes screenshots and `comparison.json` under the release output directory. Keep those files outside the public deployment. The [recorded local run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/1ac708dbb/comparison.json) includes both clients, both checkpoints, the inspector and all emitted JavaScript. It records request counts, raw bytes, gzip, Brotli, CSS and parity hashes.
 
 - The [native control](native.mjs) reads tracked standalone sources. It builds one pack with local imports and no remotes or federation runtime. It keeps the original static and lazy imports.
 - The linked client uses the selected host and remote packs. The command verifies the selected snapshots and reproduces the release manifest before measurement.
 - Both use [the same link function](link.mjs), frozen dependency installation, ES2022 target, production defines, esbuild splitting and Rolldown minification. Both Angular clients use ahead-of-time compilation. The check rejects different installed versions of shared libraries and Angular tools.
 - Each client starts in a fresh Chromium context on loopback. The check compares normalized markup and full-page screenshots at readiness and after checkout. It checks the inspector, design changes and direct router visits separately. SSR uses the corresponding server markup and the stable product.
-- The gap includes differences in host code, runtime lookups, error handling, inspector data and chunk boundaries. It does not measure the linker alone. SSR used one native script and twelve linked scripts. The native client imports the components statically. The linked client retains runtime selection and recovery code.
+- The gap includes differences in host code, runtime lookups, error handling, inspector data and chunk boundaries. It does not measure the linker alone. SSR used one native script and seven linked scripts. The native client imports the components statically. The linked client retains runtime selection and recovery code.
 
-The [paired results](../../README.md) use Brotli quality 4 per response. Two runs reproduced the same sizes, request counts and parity hashes. The linked clients also emitted more total JavaScript across all chunks. React Rsbuild added 1,014 bytes across all chunks and 1,009 bytes through checkout.
+The [paired results](../../README.md) use Brotli quality 4 per response. Two local runs reproduced sizes, request counts, release hashes and parity hashes. The JSON records the second run. Its `remaining` field gives the minimum bytes to remove for strictly less than 0.5% overhead. The calculation uses integer bytes before rounding.
 
-The source was `ad0f310`. With TAP used `b3dcb9415`. We reused the 43 verified builds described below. The JSON records the second run. The local run measures bytes. It cannot establish a timing advantage or satisfy the live preview gate.
+### What changed in the linker
+
+Both the [previous run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dcb9415/comparison.json) and this run used source `ad0f310` and the 43 build records described below. With TAP changed from `b3dcb9415` to `1ac708dbb`. Native bytes and parity hashes stayed the same.
+
+- The linker shares one loader across aliases. It removes the runtime loader table when the entire pack only reads instance options.
+- Both builds pool small static data chunks. The adapter supplies common workspace modules only when their compiled contents and package resolution match.
+- The renderer identifies the exports it needs together for hydration. The linker groups these exports per container. The SSR client went from twelve scripts to seven. In a separate Chromium check, we blocked each of the five container chunks in turn. Each failure triggered client fallback. The cart remained available when a different container failed.
+- Through checkout, mixed React saved 698 bytes, SSR saved 561, Webpack saved 411 and Rsbuild saved 290. Angular Rspack saved 280 and Angular Vite saved 213. TanStack Router was unchanged.
+
+### Limits of the comparison
+
+The controls match shopping behavior. Hosts can still have extra application code. The React inspectors show deployment details. The mixed host has a timeout and an error boundary. The router supports remote retries. The SSR host includes release controls, rollout logic and failure recovery. The native SSR app has no release panel. The [parity check](../journeys/storefront.mjs) excludes the panel and its link, but the measurement counts their JavaScript. These differences limit how much of the gap we can attribute to the federation runtime.
+
+The check measures bytes. It cannot establish a timing advantage or satisfy the live preview gate.
 
 ## Local check against the original production builds
 

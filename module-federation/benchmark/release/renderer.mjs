@@ -4,6 +4,11 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+export async function serverRemotes(dir) {
+  const { remotes } = await import(path.join(dir, 'shared/remotes.ts'));
+  return remotes;
+}
+
 export async function renderer({ pins, root, tap, output }) {
   const esbuild = createRequire(path.join(tap, 'packages/zephyr-edge-packer/package.json'))(
     'esbuild'
@@ -12,7 +17,7 @@ export async function renderer({ pins, root, tap, output }) {
     dir = mf + '/ssr-runtime-remotes',
     base = mf + '/baseline/ssr-runtime-remotes';
   const deployment = JSON.parse(fs.readFileSync(dir + '/host/server/zephyr-deployment.json'));
-  const { remotes } = await import(dir + '/shared/remotes.ts');
+  const remotes = await serverRemotes(dir);
 
   const app = pins.examples['ssr-runtime-remotes'];
   assert.equal(

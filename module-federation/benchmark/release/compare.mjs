@@ -11,6 +11,7 @@ import { adapterRevision } from '../adapters/with-tap.mjs';
 import { ready, shop, inspect, routes, capture } from '../journeys/storefront.mjs';
 import { examples, nativeInputs, router, ssr } from '../matrix.mjs';
 import { observe, sizes } from '../metrics.mjs';
+import { remainingBytes } from '../report.mjs';
 import { validateMatrix } from '../proof.mjs';
 import { linkStore } from './link.mjs';
 import { compileNative } from './native.mjs';
@@ -181,14 +182,14 @@ try {
     const a = await visit(browser, name, native, true);
     const b = await visit(browser, name, linked, false);
     assert.deepEqual(b.parity, a.parity, name + ' markup or pixel mismatch');
-    result.examples[name] = { compiler: native.manifest.compiler, native: a, linked: b };
-    console.log(
-      name,
-      a.initial.js.brotli,
-      b.initial.js.brotli,
-      a.checkout.js.brotli,
-      b.checkout.js.brotli
-    );
+    const remaining = {};
+    for (const stage of ['initial', 'checkout']) {
+      const local = a[stage].js.brotli;
+      const composed = b[stage].js.brotli;
+      remaining[stage] = remainingBytes(local, composed);
+      console.log(name, stage, local, composed, remaining[stage], 'bytes left to cut');
+    }
+    result.examples[name] = { compiler: native.manifest.compiler, native: a, linked: b, remaining };
   }
   writeFileSync(join(out, 'comparison.json'), JSON.stringify(result, null, 2) + '\n');
 } finally {

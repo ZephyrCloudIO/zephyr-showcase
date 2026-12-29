@@ -57,3 +57,10 @@ export function rotation(name, round, publicOnly) {
   const offset = round % order.length;
   return [...order.slice(offset), ...order.slice(0, offset)];
 }
+
+// Equality with 0.5% fails. Compute the last allowed byte before rounding.
+export function remainingBytes(native, linked) {
+  assert(Number.isSafeInteger(native) && native > 0);
+  assert(Number.isSafeInteger(linked) && linked > 0);
+  return Math.max(0, linked - native - Math.floor((native - 1) / 200));
+}
