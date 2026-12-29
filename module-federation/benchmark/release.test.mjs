@@ -92,7 +92,7 @@ test('require the selected Worker, client and every JS and CSS body', () => {
 });
 test('the router returns the pinned inspector as data and only serves known paths', async () => {
   const worker = preview({
-    name: router,
+    routes: ['/checkout'],
     files: ['main.js'],
     client: 'https://client.example.org',
     html: '<script src="/main.js"></script>',
@@ -113,7 +113,6 @@ test('the router returns the pinned inspector as data and only serves known path
 test('SSR refuses a different product version even if the markup is stable', async () => {
   const worker = preview(
     {
-      name: ssr,
       files: [],
       origin: 'https://host.example.org',
       product: 'https://product.example.org',
@@ -157,4 +156,74 @@ test('retry only connection failures before a metadata response', async () => {
     /redirect/
   );
   assert.equal(attempts, 4);
+});
+
+test('a custom container can expose a nested name from an unrelated source file', async () => {
+  const { sourceBindings } = await import('./release/storefront.mjs');
+  const identity = { appUid: 'public-feed', mfName: 'stations', packSha256: hash('factory') };
+  const graph = {
+    ...identity,
+    exposes: { './weather/today': { moduleId: './virtual.js', exportName: '*' } },
+  };
+  const record = { ...identity, exposes: { './weather/today': './src/cards/summary' } };
+  const path = 'city-a/src/cards/summary.tsx';
+  const sources = { [path]: 'export default 1' };
+  assert.equal(sourceBindings(record, graph, 'city-a', sources)('weather/today'), path);
+  assert.throws(
+    () => sourceBindings({ ...record, packSha256: hash('other') }, graph, 'city-a', sources),
+    /Stale/
+  );
+  assert.throws(() => sourceBindings({ ...record, exposes: {} }, graph, 'city-a', sources));
+  assert.throws(() => sourceBindings(record, graph, 'city-a', {})('weather/today'), /Expected one/);
+});
+test('preview routes come from the supplied journey', async () => {
+  const worker = preview({ routes: ['/instruments'], files: [], html: 'ok' });
+  const request = path => worker.fetch(new Request('https://host.example.org' + path));
+  assert.equal(await (await request('/instruments?unit=kelvin')).text(), 'ok');
+  assert.equal((await request('/products')).status, 404);
+});
+
+test('the preview adapter captures private expose paths outside the client build', async t => {
+  const { mkdtempSync, readFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { configure } = await import('./adapters/build.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'preview-inputs-'));
+  const file = join(dir, 'private', 'map.json');
+  const previous = process.env.BENCHMARK_RELEASE_INPUTS;
+  t.after(() => {
+    if (previous === undefined) delete process.env.BENCHMARK_RELEASE_INPUTS;
+    else process.env.BENCHMARK_RELEASE_INPUTS = previous;
+    rmSync(dir, { recursive: true, force: true });
+  });
+  process.env.BENCHMARK_RELEASE_INPUTS = file;
+  const fake = 'data:text/javascript,export const capture=options=>options';
+  const config = await configure(
+    {},
+    [],
+    fake,
+    'capture',
+    'vite',
+    'unlisted-app',
+    false,
+    'instruments'
+  );
+  const record = {
+    appUid: 'instruments',
+    mfName: 'thermometer',
+    packSha256: hash('test'),
+    exposes: { './reading': './src/panel.ts' },
+  };
+  await config.plugins[0].onReleaseInputs(record);
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), record);
+});
+
+test('a host can select its own client entry and global styles', async () => {
+  const { clientEntry } = await import('./release/storefront.mjs');
+  const entry = 'lab/ui/screen.ts';
+  const styles = ['theme/base.css', 'theme/colors.css'];
+  const sources = Object.fromEntries([entry, ...styles].map(file => [file, '']));
+  const wrapper = clientEntry(sources, 'lab/', { entry, styles });
+  assert.equal(sources[wrapper], 'import "./theme/base.css";import "./theme/colors.css";import "./lab/ui/screen.ts";');
+  assert.throws(() => clientEntry(sources, 'lab/', { entry: 'missing.js' }), /Missing client input/);
 });

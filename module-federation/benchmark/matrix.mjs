@@ -15,3 +15,8 @@ export const modes = (name, publicOnly = false) => [
   'classic',
   ...(publicOnly ? [] : ['composed']),
 ];
+
+// Global styles that the host build config adds outside its import graph.
+export const clientInputs = {
+  'angular-rspack': { styles: ['shared/store.css'] },
+};

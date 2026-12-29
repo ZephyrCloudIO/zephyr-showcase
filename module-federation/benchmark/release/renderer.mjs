@@ -1,3 +1,4 @@
+import { projectGraphs } from './storefront.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -20,10 +21,15 @@ export async function renderer({ pins, root, tap, output }) {
   );
   execFileSync('git', ['diff', '--exit-code', 'HEAD', '--', dir, base], { cwd: dir });
   assert.equal(app.classic.client, deployment.url);
+  const projects = projectGraphs(
+    dir,
+    execFileSync('git', ['ls-files', '--', '.'], { cwd: dir, encoding: 'utf8' }).trim().split('\n'),
+    app.classic.remotes
+  );
   const imports = [],
     modules = {};
   for (const [key, { modules: ids }] of Object.entries(remotes)) {
-    const folder = key === 'design' ? 'design-system' : key;
+    const { folder } = projects.find(p => p.graph.mfName === remotes[key].name);
     const pin = deployment.builds[key];
     assert(app.classic.remotes.some(r => r.url === pin.url && r.uid === pin.applicationUid));
     const stable = JSON.parse(fs.readFileSync(dir + '/' + folder + '/zephyr-stable.json'));
@@ -34,6 +40,10 @@ export async function renderer({ pins, root, tap, output }) {
       modules[key][id] = id;
     }
   }
+  fs.writeFileSync(
+    path.join(output, 'server-pins.json'),
+    JSON.stringify({ product: deployment.builds.product.url })
+  );
   const templates = {};
   for (const [name, src] of [
     ['native', base],

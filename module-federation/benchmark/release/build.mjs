@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { adapterRevision } from '../adapters/with-tap.mjs';
-import { examples, router, ssr } from '../matrix.mjs';
+import { clientInputs, examples, router, ssr } from '../matrix.mjs';
 import { validateMatrix, verifyManifest } from '../proof.mjs';
 import { compileStore } from './storefront.mjs';
 
@@ -13,6 +13,7 @@ const { values } = parseArgs({
   options: {
     root: { type: 'string', default: '.' },
     pins: { type: 'string' },
+    inputs: { type: 'string' },
     output: { type: 'string' },
   },
 });
@@ -37,7 +38,7 @@ for (const name of Object.keys(examples)) {
   await verifyManifest(name, 'classic', classic);
   for (const pin of classic.remotes) await verifyManifest(name, 'remote', pin);
   const out = join(output, 'packs', name);
-  const release = await compileStore({ tap, root, name, classic, out });
+  const release = await compileStore({ tap, root, name, classic, out, client: clientInputs[name], inputs: values.inputs });
   const dir = join(output, 'dist', name);
   for (const [key, bytes] of release.files) {
     const path = join(dir, key);

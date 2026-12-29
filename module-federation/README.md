@@ -2,7 +2,11 @@
 
 Teams can release storefront features independently with Module Federation. What does a shopper pay for that independence? We compare three production builds of the same store, from the first visit through a demo order.
 
-## JavaScript downloaded by a shopper
+**The current adapter uses federation metadata.** In a [local Chromium check](benchmark/release/#local-check-of-the-graph-based-adapter), six stores met the size target. React SSR exceeded native by 5,132 Brotli bytes (+6.89%). The full live matrix has not run with this adapter.
+
+## Historical live results with the specialized adapter
+
+This run used showcase tools at `92b06b7` and With TAP at `bb2878477`. The adapter rewrote client code, chose feature groups and changed when the inspector loaded. The following numbers apply only to that experiment.
 
 Each cell shows initial load / cumulative through checkout in Brotli KiB. The last column compares the composed page with the monolith at both checkpoints.
 
@@ -18,7 +22,7 @@ Each cell shows initial load / cumulative through checkout in Brotli KiB. The la
 | [React SSR · Vite](ssr-runtime-remotes/) | 72.7 / 72.7 | 274.0 / 274.0 | 72.9 / 72.9 | +0.2 KiB (+0.2%) / +0.2 KiB (+0.2%) |
 | [TanStack Router · Rsbuild](tanstack-router-rsbuild/) | 108.6 / 109.1 | 325.6 / 326.4 | 103.7 / 104.1 | -5.0 KiB (-4.6%) / -5.0 KiB (-4.6%) |
 
-**All seven storefronts stayed below 0.5% JavaScript overhead at both checkpoints.** Six delivered 2.5–6.9% less JavaScript through checkout than their primary monoliths. React SSR delivered 185 bytes more (+0.248%). The two extra mixed builds also passed. We use Vite as the primary reference because it builds the host.
+**In that run, all seven storefronts stayed below 0.5% JavaScript overhead at both checkpoints.** Six delivered 2.5–6.9% less JavaScript through checkout than their primary monoliths. React SSR delivered 185 bytes more (+0.248%). The two extra mixed builds also passed. We use Vite as the primary reference because it builds the host.
 
 The [release linker](benchmark/release/) uses private ES module packs from the same federated source revision. It resolves the selected imports before final tree shaking and minification. The [previous request-time composer](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/6377520c7/) used uploaded factories. Across one checkout per store, the linked releases reduced JavaScript requests from 64 to 25. Compiler choices, chunk layout and deferred inspector code also affect the result.
 
@@ -46,7 +50,7 @@ We compress each decoded JavaScript response separately at Brotli quality 4 and 
 
 ## Reproduce a comparison
 
-Use Node 26 and the repository's pnpm version. Run these commands at the repository root with a [preview index](benchmark/) for the checked-out commit.
+For the historical results, use the runner from showcase commit `92b06b7` with the measured source checkout at `ad0f310`. New builds need a new preview index. Use Node 26 and the repository's pnpm version. Run these commands at the repository root with a [preview index](benchmark/) for the checked-out commit.
 
 ```sh
 pnpm --filter @zephyr-examples/scripts install --frozen-lockfile

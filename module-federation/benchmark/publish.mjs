@@ -99,7 +99,10 @@ async function publish(directory, mode, remoteDependencies = {}, script = 'build
       ZE_PUBLIC_BENCHMARK_COMMIT: commit,
       ZE_PUBLIC_BENCHMARK_ID: buildId,
       ZE_PUBLIC_BENCHMARK_MODE: mode,
-      ...(wrapper && { BENCHMARK_ADAPTER: wrapper.adapter }),
+      ...(wrapper && {
+        BENCHMARK_ADAPTER: wrapper.adapter,
+        BENCHMARK_RELEASE_INPUTS: join(root, '../test-results/benchmark/inputs', buildId + '.json'),
+      }),
     });
   } finally {
     if (previous) writeFileSync(file, previous);

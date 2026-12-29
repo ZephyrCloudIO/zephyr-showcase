@@ -1,3 +1,4 @@
+import { routes } from '../journeys/storefront.mjs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { copyFileSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -78,8 +79,8 @@ for (const name of Object.keys(examples)) {
   const dir = join(output, 'dist', name);
   const release = read(join(dir, 'release.json'));
   const { files, client, manifestHash } = await verify(dir, site, release);
-  const product = classic.remotes.find(r => r.uid.startsWith('ssr-store-product.'))?.url;
-  if (name === ssr) assert(product);
+  const product = name === ssr ? read(join(output, 'server-pins.json')).product : undefined;
+  if (name === ssr) assert(classic.remotes.some(p => p.url === product));
   const deployment = {
     name,
     client,
@@ -90,7 +91,10 @@ for (const name of Object.keys(examples)) {
     product,
     html: readFileSync(join(dir, 'index.html'), 'utf8'),
   };
-  if (name === router) deployment.inspector = readFileSync(join(dir, 'mf-manifest.json'), 'utf8');
+  if (name === router) {
+    deployment.inspector = readFileSync(join(dir, 'mf-manifest.json'), 'utf8');
+    deployment.routes = Object.keys(routes).map(path => new URL(path, client).pathname);
+  }
   const entry =
     "import {preview} from './worker.mjs';" +
     (name === ssr ? "import {render} from './render.js';" : 'const render=undefined;') +

@@ -4,20 +4,13 @@ export function preview(release, render) {
   return {
     async fetch(request) {
       const path = new URL(request.url).pathname;
-      const { name, client, manifestHash, revision, files, origin, product, html } = release;
-      const router = name === 'tanstack-router-rsbuild';
+      const { client, manifestHash, revision, files, origin, product, html } = release;
       if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405 });
-      if (router && path === '/mf-manifest.json')
+      if (release.inspector && path === '/mf-manifest.json')
         return new Response(request.method === 'HEAD' ? null : release.inspector, {
           headers: { 'content-type': 'application/json' },
         });
-      if (
-        path !== '/' &&
-        !(
-          router &&
-          ['/products', '/products/field-jacket', '/products/missing', '/checkout'].includes(path)
-        )
-      ) {
+      if (path !== '/' && !release.routes?.includes(path)) {
         return files.includes(path.slice(1))
           ? Response.redirect(client + path, 302)
           : new Response(null, { status: 404 });
@@ -31,7 +24,7 @@ export function preview(release, render) {
         'x-zephyr-client': client,
       });
       let shell = html.replace(/(\s(?:src|href)=")\/(?!\/)/g, (_, attr) => attr + client + '/');
-      if (name === 'ssr-runtime-remotes') {
+      if (render) {
         const response = await render(false);
         const markup = (await response.text()).match(/<div id="root">[\s\S]*?<\/script>/)?.[0];
         if (
