@@ -1,5 +1,7 @@
 import {renderToString} from 'react-dom/server.browser';
 import {App as Native} from '../baseline/ssr-runtime-remotes/src/App';
+import {modules as nativeModules} from '../baseline/ssr-runtime-remotes/server/modules';
+import {localInfo} from '../baseline/ssr-runtime-remotes/src/local-info';
 import {App as Host} from './host/src/App';
 import {fixedOrigins} from './shared/remotes';
 import {RENDER_INFO_ID} from './host/src/render-info';
@@ -8,10 +10,10 @@ import host from './host/server/zephyr-deployment.json';
 const modules=MODULES;
 const templates=TEMPLATES;
 export function render(native:boolean) {
- const info={hostOrigin:host.url,origins:fixedOrigins(host.builds),unavailable:[],runtime:'Cloudflare Workers',cohort:'stable',release:'pinned build',remoteOrigin:host.builds.product.url,bucket:12,percent:0,preview:false};
- const markup=renderToString(native?<Native/>:<Host modules={modules} info={info}/>);
+ const info=native?localInfo('NATIVE_ORIGIN','Cloudflare Workers'):{hostOrigin:host.url,origins:fixedOrigins(host.builds),unavailable:[],runtime:'Cloudflare Workers',cohort:'stable',release:'pinned build',remoteOrigin:host.builds.product.url,bucket:12,percent:0,preview:false};
+ const markup=renderToString(native?<Native modules={nativeModules} info={info}/>:<Host modules={modules} info={info}/>);
  if(!markup.includes('data-build="stable"')||markup.includes('data-build="candidate"'))throw Error('Unexpected product');
- const props=native?'':'<script id="'+RENDER_INFO_ID+'" type="application/json">'+JSON.stringify(info).replace(/</g,'\\u003c')+'</script>';
+ const props='<script id="'+RENDER_INFO_ID+'" type="application/json">'+JSON.stringify(info).replace(/</g,'\\u003c')+'</script>';
  const html=templates[native?'native':'classic'].replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>'+props);
  return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-zephyr-origin':native?'NATIVE_ORIGIN':host.url,...native?{}:{'x-zephyr-cohort':info.cohort,'x-zephyr-remote-origin':info.remoteOrigin}}});
 }

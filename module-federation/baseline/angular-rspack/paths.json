@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "angular_rspack_account/Account": [
+        "./src/features/account/Account.ts"
+      ],
+      "angular_rspack_catalog/Hero": [
+        "./src/features/catalog/Hero.ts"
+      ],
+      "angular_rspack_catalog/Catalog": [
+        "./src/features/catalog/Catalog.ts"
+      ],
+      "angular_rspack_catalog/Campaign": [
+        "./src/features/catalog/Campaign.ts"
+      ],
+      "angular_rspack_checkout/Checkout": [
+        "./src/features/checkout/Checkout.ts"
+      ],
+      "angular_rspack_product/ProductDetail": [
+        "./src/features/product/ProductDetail.ts"
+      ],
+      "angular_rspack_product/Recommendations": [
+        "./src/features/product/Recommendations.ts"
+      ],
+      "angular_rspack_design/v1": [
+        "./src/features/design/v1.ts"
+      ],
+      "angular_rspack_design/v2": [
+        "./src/features/design/v2.ts"
+      ]
+    }
+  }
+}

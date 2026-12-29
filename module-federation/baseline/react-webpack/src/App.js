@@ -2,18 +2,19 @@ import { lazy } from 'react';
 import { Storefront } from 'zephyr-examples-storefront/react';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
+import { Config } from './Config';
 
-const Hero = lazy(() => import('./features/catalog/Hero'));
-const Catalog = lazy(() => import('./features/catalog/Catalog'));
-const Campaign = lazy(() => import('./features/catalog/Campaign'));
-const ProductDetail = lazy(() => import('./features/product/ProductDetail'));
-const Recommendations = lazy(() => import('./features/product/Recommendations'));
-const Checkout = lazy(() => import('./features/checkout/Checkout'));
-const Account = lazy(() => import('./features/account/Account'));
+const Hero = lazy(() => import('remote_catalog/Hero'));
+const Catalog = lazy(() => import('remote_catalog/Catalog'));
+const Campaign = lazy(() => import('remote_catalog/Campaign'));
+const ProductDetail = lazy(() => import('remote_product/ProductDetail'));
+const Recommendations = lazy(() => import('remote_product/Recommendations'));
+const Checkout = lazy(() => import('remote_checkout/Checkout'));
+const Account = lazy(() => import('remote_account/Account'));
 
 const providers = {
-  v1: () => import('./features/design/v1'),
-  v2: () => import('./features/design/v2'),
+  v1: () => import('remote_design/v1'),
+  v2: () => import('remote_design/v2'),
 };
 
 export default function App() {
@@ -26,7 +27,7 @@ export default function App() {
       logo={logo}
       bundler="Webpack"
       source="https://github.com/ZephyrCloudIO/zephyr-showcase/tree/main/module-federation/react-webpack"
-      inspector={<p>Local features · Single application build</p>}
+      inspector={<Config />}
       cartKey="zephyr-store:webpack:cart"
     />
   );

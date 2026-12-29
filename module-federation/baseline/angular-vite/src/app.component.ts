@@ -1,6 +1,13 @@
+import { loadRemote } from './delivery';
 import { Component } from '@angular/core';
 import { STOREFRONT, Storefront, type StoreOptions } from 'zephyr-examples-storefront/angular';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
+
+async function load<T>(id: string) {
+  const remote = await loadRemote<T>(id);
+  if (!remote) throw new Error(`Cannot load ${id}`);
+  return remote;
+}
 
 const options: StoreOptions = {
   bundler: 'Vite',
@@ -9,15 +16,15 @@ const options: StoreOptions = {
   source:
     'https://github.com/ZephyrCloudIO/zephyr-showcase/tree/main/module-federation/angular-vite',
   load: {
-    Hero: () => import('./features/catalog/Hero'),
-    Catalog: () => import('./features/catalog/Catalog'),
-    Campaign: () => import('./features/catalog/Campaign'),
-    Recommendations: () => import('./features/product/Recommendations'),
-    ProductDetail: () => import('./features/product/ProductDetail'),
-    Checkout: () => import('./features/checkout/Checkout'),
-    Account: () => import('./features/account/Account'),
-    v1: () => import('./features/design/v1'),
-    v2: () => import('./features/design/v2'),
+    Hero: () => load('angular_vite_catalog/Hero'),
+    Catalog: () => load('angular_vite_catalog/Catalog'),
+    Campaign: () => load('angular_vite_catalog/Campaign'),
+    Recommendations: () => load('angular_vite_product/Recommendations'),
+    ProductDetail: () => load('angular_vite_product/ProductDetail'),
+    Checkout: () => load('angular_vite_checkout/Checkout'),
+    Account: () => load('angular_vite_account/Account'),
+    v1: () => load('angular_vite_design/v1'),
+    v2: () => load('angular_vite_design/v2'),
   },
 };
 

@@ -46,8 +46,194 @@ for (const name of Object.keys(examples)) {
       );
     }
   }
-  // Both subtrees are generated. Hosts and bundler configs stay outside them.
+  // Copy host behavior and shared modules. Only delivery adapters differ.
   const shared = ['store.css'];
+  const prefix = {
+    'angular-rspack': 'angular_rspack',
+    'angular-vite': 'angular_vite',
+    'react-rsbuild': 'rsbuild',
+    'react-webpack': 'remote',
+    [mixed]: 'vite',
+    [router]: 'router',
+    [ssr]: 'ssr',
+  }[name];
+  const paths = {};
+  for (const file of files.keys()) {
+    const [, feature, view] = file.split('/');
+    let key = prefix + '_' + feature + '/' + view.split('.')[0];
+    if (name === mixed)
+      key =
+        'vite_' +
+        (feature === 'design' ? 'design' : (aliases[feature] ?? feature)) +
+        '/' +
+        view.split('.')[0];
+    if (name === 'react-rsbuild' && feature === 'design')
+      key = 'rsbuild_' + (view.startsWith('v1.') ? 'emerald' : 'aurora') + '/design';
+    paths[key] = ['./src/' + file];
+  }
+  const write = (to, content) => {
+    const path = join(base, to);
+    if (existsSync(path) && readFileSync(path, 'utf8') === content) return;
+    if (check) fail(name + ': stale ' + to + '. Run pnpm -C scripts sync-baselines');
+    else {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+    }
+  };
+  write('paths.json', JSON.stringify({ compilerOptions: { paths } }, null, 2) + '\n');
+  write(
+    'aliases.cjs',
+    `const { resolve } = require('node:path');
+const { paths } = require('./paths.json').compilerOptions;
+module.exports = Object.fromEntries(
+  Object.entries(paths).map(([key, [file]]) => [key, resolve(__dirname, file)])
+);
+`
+  );
+  const host = name === 'react-rsbuild' ? 'consumer' : 'host';
+  const readHost = file =>
+    readFileSync(join(source, host, 'src', file), 'utf8').replaceAll('../../shared/', './shared/');
+  const hosts = {
+    'react-rsbuild': ['App.tsx'],
+    'react-webpack': ['App.js', 'index.js'],
+    'angular-rspack': ['app.component.ts'],
+    'angular-vite': ['app.component.ts'],
+    [mixed]: ['App.tsx', 'Remote.tsx', 'limit.ts'],
+    [router]: ['App.tsx', 'bootstrap.tsx'],
+    [ssr]: [
+      'App.tsx',
+      'Release.tsx',
+      'Remote.tsx',
+      'render-info.ts',
+      'rollout.ts',
+      'entry-client.tsx',
+    ],
+  };
+  for (const file of hosts[name]) {
+    let body = readHost(file);
+    if (name === 'angular-vite')
+      body = body.replace("'@module-federation/runtime'", "'./delivery'");
+    if (name === mixed) body = body.replace('Development entries', 'Local modules');
+    if (name === ssr && file === 'entry-client.tsx') {
+      body = body
+        .replace('import { fixedOrigins, names, type RemoteName }', 'import { names }')
+        .replace(/import \{ cohortFor.*;/, "import { localInfo } from './local-info';")
+        .replace(/declare const __BUILDS__[\s\S]*?async function start/, 'async function start')
+        .replace(' : browserInfo();', " : localInfo(location.origin, 'Browser only');");
+    }
+    if (name === ssr && file === 'App.tsx') body = body.replace("'Fastify SSR'", 'info.runtime');
+    write('src/' + (file === 'bootstrap.tsx' ? 'index.tsx' : file), body);
+  }
+  const specs = Object.keys(paths);
+  if (name === 'react-rsbuild') {
+    write('src/index.ts', readHost('index.ts'));
+    write(
+      'src/Config.tsx',
+      readHost('Config.tsx')
+        .replace("'@module-federation/runtime'", "'./delivery'")
+        .replace(
+          /const entry = \/\^https[\s\S]*?Unavailable';/,
+          "const entry = url || 'Unavailable';"
+        )
+        .replace(
+          "{import.meta.env.DEV ? 'Development entries' : 'Zephyr deployments'}",
+          'Local modules'
+        )
+    );
+    shared.push('standalone.tsx', 'contracts.ts', 'federation.ts');
+  }
+  if (name === 'react-webpack') {
+    write(
+      'src/Config.js',
+      readHost('Config.js')
+        .replace("'@module-federation/enhanced/runtime'", "'./delivery'")
+        .replace("'../../federation'", "'./delivery'")
+        .replace(
+          "{process.env.NODE_ENV === 'development' ? 'Development entries' : 'Zephyr deployments'}",
+          'Local modules'
+        )
+    );
+  }
+  if (name === router) {
+    write(
+      'src/remote.ts',
+      readHost('remote.ts')
+        .replace("import { loadRemote } from '@module-federation/runtime';\n\n", '')
+        .split('// Rspack caches')[0] +
+        `// Retry the original local split point after a rejected chunk request.
+export function retryable<T>(_id: string, first: () => Promise<T>) {
+  return () => withLimit(first());
+}
+`
+    );
+    write(
+      'src/FederationConfig.tsx',
+      readHost('FederationConfig.tsx')
+        .replace(
+          "fetch('/mf-manifest.json')\n      .then(response => (response.ok ? response.json() : null))",
+          "import('./delivery').then(module => module.manifest())"
+        )
+        .replace(
+          '<a href="/mf-manifest.json">{window.location.origin}/mf-manifest.json</a>',
+          '<span>Local modules</span>'
+        )
+        .replace('<a href={entry}>{entry}</a>', '<code>{entry}</code>')
+    );
+  }
+  if (name === mixed || name === router || name === 'react-webpack' || name === 'react-rsbuild') {
+    write(
+      'src/local-modules.' + (ext === 'js' ? 'js' : 'ts'),
+      'export const localModules = ' +
+        JSON.stringify(Object.fromEntries(specs.map(key => [key, paths[key][0]])), null, 2) +
+        ';\n'
+    );
+  }
+  if (name === 'angular-vite' || name === ssr) {
+    write(
+      'src/loaders.ts',
+      'export const loaders: Record<string, () => Promise<unknown>> = {\n' +
+        specs.map(key => "  '" + key + "': () => import('" + key + "'),").join('\n') +
+        '\n};\n'
+    );
+  }
+  if (name === ssr) {
+    shared.push('remotes.ts');
+    write(
+      'server/modules.ts',
+      specs
+        .map(key => {
+          const id = key.split('/')[1];
+          return 'import ' + id + " from '." + paths[key][0].replace(/\.tsx$/, '') + "';";
+        })
+        .join('\n') +
+        '\n\nexport const modules = {\n' +
+        Object.entries(views)
+          .map(
+            ([key, ids]) =>
+              '  ' +
+              key +
+              ': { ' +
+              [...ids, ...(key === 'product' ? ['ProductCard'] : [])].join(', ') +
+              ' },'
+          )
+          .join('\n') +
+        '\n};\n'
+    );
+    const original = readHost('federation.ts');
+    write(
+      'src/federation.ts',
+      original
+        .slice(original.indexOf('import type {\n'), original.indexOf('/** Name of this host'))
+        .replace(/import type \{ RenderInfo .*\nimport \{ names.*\n/, '')
+        .replace("import React from 'react';\nimport ReactDOM from 'react-dom';\n", '') +
+        "export { createStoreRuntime, loadContainer, describeConfig } from './delivery';\n\n" +
+        "const LOAD_TIMEOUT_MS = 10_000;\n\n" +
+        original.slice(
+          original.indexOf('/** Rejects'),
+          original.indexOf('export function describeConfig')
+        ).trimEnd() + '\n'
+    );
+  }
   if (name === mixed)
     shared.push(
       'cart.ts',

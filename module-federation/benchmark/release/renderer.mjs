@@ -67,7 +67,7 @@ export async function renderer({ pins, root, tap, output }) {
     .replace('/*imports*/', imports.join('\n'))
     .replace('MODULES', JSON.stringify(modules).replace(/"([a-zA-Z0-9]+)"\s*:\s*"\1"/g, '$1'))
     .replace('TEMPLATES', JSON.stringify(templates))
-    .replace('NATIVE_ORIGIN', app.vite.client);
+    .replaceAll('NATIVE_ORIGIN', app.vite.client);
   const req = createRequire(dir + '/host/package.json');
   await esbuild.build({
     stdin: { contents: entry, resolveDir: dir, loader: 'tsx' },

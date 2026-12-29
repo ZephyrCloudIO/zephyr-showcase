@@ -1,3 +1,4 @@
+import aliases from './aliases.cjs';
 import { createConfig } from '@nx/angular-rspack';
 import type { Configuration } from '@rspack/core';
 import { withZephyr } from 'zephyr-rspack-plugin';
@@ -17,6 +18,7 @@ export default async function config(): Promise<Configuration> {
   });
   return withZephyr()({
     ...browser,
+    resolve: { ...browser.resolve, alias: { ...browser.resolve?.alias, ...aliases } },
     output: {
       ...browser.output,
       publicPath: 'auto',

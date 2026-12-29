@@ -1,13 +1,3 @@
-import Hero from './features/catalog/Hero';
-import Campaign from './features/catalog/Campaign';
-import Catalog from './features/catalog/Catalog';
-import ProductCard from './features/product/ProductCard';
-import ProductDetail from './features/product/ProductDetail';
-import Recommendations from './features/product/Recommendations';
-import Account from './features/account/Account';
-import Checkout from './features/checkout/Checkout';
-import v1 from './features/design/v1';
-import v2 from './features/design/v2';
 import { useState } from 'react';
 import {
   Dialog,
@@ -18,13 +8,32 @@ import {
   StoreLogo,
   useCart,
 } from 'zephyr-examples-storefront/react';
+import { fallback } from './shared/components';
 import type { Product, Region } from './shared/contracts';
 import { products, campaign } from 'zephyr-examples-storefront/server-catalog';
+import { Release } from './Release';
+import type { RenderInfo } from './render-info';
+import { describeConfig, type Modules } from './federation';
 import { Remote, Tag } from './Remote';
 
 const recommended = [products[1], products[3], products[4], products[5]];
 
-export function App() {
+export function App({
+  info,
+  modules,
+  browserDemo = false,
+}: {
+  info: RenderInfo;
+  modules: Partial<Modules>;
+  browserDemo?: boolean;
+}) {
+  const {
+    catalog: listing,
+    product: details,
+    account: profile,
+    checkout: basket,
+    design: kits,
+  } = modules;
   const [inspect, setInspect] = useState(false);
   const [config, setConfig] = useState(false);
   const [mode, setMode] = useState<DesignMode>('v1');
@@ -36,7 +45,7 @@ export function App() {
   function kit(region?: Region) {
     const version =
       mode === 'split' ? (region && channels[region] !== 'Production' ? 'v2' : 'v1') : mode;
-    return version === 'v1' ? v1 : v2;
+    return kits?.[version] ?? fallback;
   }
   const host = kit();
   const catalog = kit('catalog'),
@@ -67,51 +76,63 @@ export function App() {
           count={cart.count}
           inspect={inspect}
           onInspect={setInspect}
-          mode={mode}
+          mode={kits ? mode : 'v1'}
           onMode={setMode}
           onConfig={() => setConfig(true)}
-          disabled={false}
+          disabled={!kits}
         />
+        {!kits && (
+          <p className="none" role="alert">
+            Design system unavailable. Using built-in v1.4 styles.
+          </p>
+        )}
       </header>
 
       <Remote name="catalog" className="hero flush" ui={catalog}>
-        <Hero product={products[0]} compose={compose} ui={catalog} />
+        {listing && <listing.Hero product={products[0]} compose={compose} ui={catalog} />}
       </Remote>
       <div className="body">
         <main className="main">
           <Remote name="catalog" id="products" ui={catalog}>
-            <Catalog
-              products={products}
-              ProductCard={ProductCard}
-              add={add}
-              open={setSelected}
-              category={category}
-              setCategory={setCategory}
-              ui={catalog}
-            />
+            {listing && (
+              <listing.Catalog
+                products={products}
+                ProductCard={details?.ProductCard}
+                add={add}
+                open={setSelected}
+                category={category}
+                setCategory={setCategory}
+                ui={catalog}
+              />
+            )}
           </Remote>
           <Remote name="product" className="recs" ui={product}>
-            <Recommendations products={recommended} open={setSelected} ui={product} />
+            {details && (
+              <details.Recommendations products={recommended} open={setSelected} ui={product} />
+            )}
           </Remote>
         </main>
         <aside className="rail">
           <Remote name="checkout" id="cart" className="panel" ui={checkout}>
-            <Checkout {...cart} ui={checkout} />
+            {basket && <basket.Checkout {...cart} ui={checkout} />}
           </Remote>
           <Remote name="account" id="account" className="panel" ui={account}>
-            <Account
-              channels={channels}
-              ui={account}
-              release={(name, channel) => {
-                release(name, channel);
-                setMode('split');
-              }}
-            />
+            {profile && (
+              <profile.Account
+                channels={channels}
+                ui={account}
+                release={(name, channel) => {
+                  release(name, channel);
+                  setMode('split');
+                }}
+              />
+            )}
           </Remote>
         </aside>
       </div>
+      <Release info={info} browserDemo={browserDemo} version={host.version} />
       <Remote name="catalog" id="campaign" className="campaign" ui={catalog}>
-        <Campaign group={campaign} portrait={products[2].looks[0]} />
+        {listing && <listing.Campaign group={campaign} portrait={products[2].looks[0]} />}
       </Remote>
       <StoreFooter
         tag={<Tag name="host" version={host.version} />}
@@ -119,11 +140,19 @@ export function App() {
         source="https://github.com/ZephyrCloudIO/zephyr-showcase/tree/main/module-federation/ssr-runtime-remotes"
         compose={compose}
         setCategory={setCategory}
+        releaseLink
       />
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>
-          <p>Stable product · Single application build</p>
+          <p>
+            Vite host · {browserDemo ? 'Browser only' : info.runtime} ·{' '}
+            {info.cohort ?? 'Unavailable'} product
+          </p>
+          <a className="good" href="#release" onClick={() => setConfig(false)}>
+            Inspect product release
+          </a>
+          <pre>{JSON.stringify(describeConfig(info, browserDemo), null, 2)}</pre>
           <p>
             The design system in Split uses v1.4 for Production and v2.0 for Canary and Preview.
             Manage these demo channels under Account.
@@ -133,7 +162,7 @@ export function App() {
       {selected && (
         <Dialog title={selected.name} close={() => setSelected(undefined)}>
           <Remote name="product" ui={product}>
-            <ProductDetail product={selected} ui={product} add={add} />
+            {details && <details.ProductDetail product={selected} ui={product} add={add} />}
           </Remote>
         </Dialog>
       )}

@@ -2,6 +2,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const { withZephyr } = require('zephyr-webpack-plugin');
 
 module.exports = withZephyr()({
+  resolve: { alias: require('./aliases.cjs') },
   entry: './src/index.js',
   output: { publicPath: 'auto', clean: true },
   module: {

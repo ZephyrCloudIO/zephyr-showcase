@@ -35,6 +35,7 @@ export async function optimizeClient({
   angular,
   define,
   sharedModules,
+  localAliases,
   groups,
 }) {
   const { linkRelease } = await import(
@@ -42,6 +43,7 @@ export async function optimizeClient({
   );
   return linkRelease({
     poolStaticData: true,
+    localAliases,
     sharedModules,
     groups,
     host,

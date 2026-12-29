@@ -1,3 +1,4 @@
+import { retryable } from './remote';
 import { mount } from './shared/mount';
 import { lazyRouteComponent } from '@tanstack/react-router';
 import { createStoreRouter } from './shared/router';
@@ -7,7 +8,9 @@ const router = createStoreRouter({
   Layout: App,
   Home,
   Catalog,
-  ProductDetail: lazyRouteComponent(() => import('./features/product/ProductDetail')),
+  ProductDetail: lazyRouteComponent(
+    retryable('router_product/ProductDetail', () => import('router_product/ProductDetail'))
+  ),
   Checkout,
 });
 

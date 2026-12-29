@@ -53,13 +53,8 @@ async function visit(name, mode, path, action) {
     if (name === ssr) {
       assert.match(await response.text(), /data-build="stable"/, 'Expected stable server HTML');
       if (mode !== 'composed') assert.equal(headers['x-zephyr-origin'], pin.client);
-      if (mode === 'classic' || mode === 'composed') {
-        assert.equal(headers['x-zephyr-cohort'], 'stable');
-        await page
-          .locator('#release')
-          .getByText(/Hydrated/)
-          .waitFor();
-      }
+      if (mode !== 'vite') assert.equal(headers['x-zephyr-cohort'], 'stable');
+      await page.locator('#release').getByText(/Hydrated/).waitFor();
     }
     return { delivery, ...(await action(page, sample, pin)) };
   } finally {

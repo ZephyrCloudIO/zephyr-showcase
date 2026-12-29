@@ -5,15 +5,17 @@ import { useChannels } from './shared/channels';
 import type { Kit, Product, Region, Version } from './shared/contracts';
 import { products, campaign } from './shared/products';
 import logo from './shared/zephyr.svg';
+import { mfConfig } from './federation';
+import { withLimit } from './limit';
 import { Remote, Tag } from './Remote';
 
-const Hero = lazy(() => import('./features/catalog/Hero'));
-const Catalog = lazy(() => import('./features/catalog/Catalog'));
-const Campaign = lazy(() => import('./features/catalog/Campaign'));
-const ProductDetail = lazy(() => import('./features/product/ProductDetail'));
-const Recommendations = lazy(() => import('./features/product/Recommendations'));
-const Checkout = lazy(() => import('./features/checkout/Checkout'));
-const Account = lazy(() => import('./features/account/Account'));
+const Hero = lazy(() => import('vite_rspack/Hero'));
+const Catalog = lazy(() => import('vite_rspack/Catalog'));
+const Campaign = lazy(() => import('vite_rspack/Campaign'));
+const ProductDetail = lazy(() => import('vite_product/ProductDetail'));
+const Recommendations = lazy(() => import('vite_product/Recommendations'));
+const Checkout = lazy(() => import('vite_webpack/Checkout'));
+const Account = lazy(() => import('vite_remote/Account'));
 
 const modes = { v1: 'v1.4', split: 'Split', v2: 'v2.0' };
 const fallback: Kit = { version: 'v1', Button, Card };
@@ -41,7 +43,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('./features/design/v1'), import('./features/design/v2')])
+    withLimit(Promise.all([import('vite_design/v1'), import('vite_design/v2')]))
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);
@@ -196,7 +198,8 @@ export default function App() {
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>
-          <p>Local features · Single application build</p>
+          <p>Vite host · Local modules</p>
+          <pre>{JSON.stringify(mfConfig, null, 2)}</pre>
           <p>
             Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo
             channels under Account.

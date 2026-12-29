@@ -1,3 +1,4 @@
+import { retryable, withLimit } from './remote';
 import { createContext, use, useEffect, useState } from 'react';
 import {
   Dialog,
@@ -13,14 +14,27 @@ import { lazyRouteComponent, Link, Outlet, useNavigate } from '@tanstack/react-r
 import { CartContext, KitContext, v1 } from './shared/router';
 import { products, campaign } from 'zephyr-examples-storefront/catalog';
 import logo from 'zephyr-examples-storefront/assets/zephyr.svg';
+import { FederationConfig } from './FederationConfig';
 import { Remote, Tag } from './shared/Remote';
 
-const Hero = lazyRouteComponent(() => import('./features/catalog/Hero'));
-export const Catalog = lazyRouteComponent(() => import('./features/catalog/Catalog'));
-const Campaign = lazyRouteComponent(() => import('./features/catalog/Campaign'));
-const Recommendations = lazyRouteComponent(() => import('./features/product/Recommendations'));
-export const Checkout = lazyRouteComponent(() => import('./features/checkout/Checkout'));
-const Account = lazyRouteComponent(() => import('./features/account/Account'));
+const Hero = lazyRouteComponent(
+  retryable('router_catalog/Hero', () => import('router_catalog/Hero'))
+);
+export const Catalog = lazyRouteComponent(
+  retryable('router_catalog/Catalog', () => import('router_catalog/Catalog'))
+);
+const Campaign = lazyRouteComponent(
+  retryable('router_catalog/Campaign', () => import('router_catalog/Campaign'))
+);
+const Recommendations = lazyRouteComponent(
+  retryable('router_product/Recommendations', () => import('router_product/Recommendations'))
+);
+export const Checkout = lazyRouteComponent(
+  retryable('router_checkout/Checkout', () => import('router_checkout/Checkout'))
+);
+const Account = lazyRouteComponent(
+  retryable('router_account/Account', () => import('router_account/Account'))
+);
 
 const recommended = [products[1], products[3], products[4], products[5]];
 
@@ -45,7 +59,7 @@ export default function App() {
   const { channels, release } = useChannels();
 
   useEffect(() => {
-    Promise.all([import('./features/design/v1'), import('./features/design/v2')])
+    withLimit(Promise.all([import('router_design/v1'), import('router_design/v2')]))
       .then(([v1, v2]) => setKits({ v1: v1.default, v2: v2.default }))
       .catch(() => setKits(null));
   }, []);
@@ -152,7 +166,7 @@ export default function App() {
 
       {config && (
         <Dialog title="Federation config" close={() => setConfig(false)}>
-          <p>Local features · Single application build</p>
+          <FederationConfig />
           <p>
             Split uses v1.4 for Production and v2.0 for Canary and Preview. Manage these demo
             channels under Account.

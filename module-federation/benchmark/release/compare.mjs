@@ -99,7 +99,7 @@ async function visit(browser, name, release, native) {
     const sample = await observe(page, { client, release: release.manifest });
     await page.goto(client);
     await ready(page);
-    if (name === ssr && !native)
+    if (name === ssr)
       await page
         .locator('#release')
         .getByText(/Hydrated/)

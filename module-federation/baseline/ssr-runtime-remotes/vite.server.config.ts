@@ -1,7 +1,9 @@
+import aliases from './aliases.cjs';
 import { defineConfig } from 'vite';
 
 // Fastify needs only this bundle. The browser assets are already on Zephyr.
 export default defineConfig({
+  resolve: { alias: aliases },
   publicDir: false,
   define: {
     __CARD_BUILD__: JSON.stringify('stable'),

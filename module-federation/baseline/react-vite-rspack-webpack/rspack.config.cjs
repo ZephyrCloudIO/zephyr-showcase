@@ -5,7 +5,7 @@ const { resolve } = require('node:path');
 module.exports = withZephyr()({
   entry: './src/main.tsx',
   output: { path: resolve(__dirname, 'dist/rspack'), publicPath: 'auto', clean: true },
-  resolve: { extensions: ['.tsx', '.ts', '.js', '.json'] },
+  resolve: { alias: require('./aliases.cjs'), extensions: ['.tsx', '.ts', '.js', '.json'] },
   module: {
     rules: [
       { test: /\.css$/, type: 'css' },

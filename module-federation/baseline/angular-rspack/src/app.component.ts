@@ -9,15 +9,15 @@ const options: StoreOptions = {
   source:
     'https://github.com/ZephyrCloudIO/zephyr-showcase/tree/main/module-federation/angular-rspack',
   load: {
-    Hero: () => import('./features/catalog/Hero'),
-    Catalog: () => import('./features/catalog/Catalog'),
-    Campaign: () => import('./features/catalog/Campaign'),
-    Recommendations: () => import('./features/product/Recommendations'),
-    ProductDetail: () => import('./features/product/ProductDetail'),
-    Checkout: () => import('./features/checkout/Checkout'),
-    Account: () => import('./features/account/Account'),
-    v1: () => import('./features/design/v1'),
-    v2: () => import('./features/design/v2'),
+    Hero: () => import('angular_rspack_catalog/Hero'),
+    Catalog: () => import('angular_rspack_catalog/Catalog'),
+    Campaign: () => import('angular_rspack_catalog/Campaign'),
+    Recommendations: () => import('angular_rspack_product/Recommendations'),
+    ProductDetail: () => import('angular_rspack_product/ProductDetail'),
+    Checkout: () => import('angular_rspack_checkout/Checkout'),
+    Account: () => import('angular_rspack_account/Account'),
+    v1: () => import('angular_rspack_design/v1'),
+    v2: () => import('angular_rspack_design/v2'),
   },
 };
 

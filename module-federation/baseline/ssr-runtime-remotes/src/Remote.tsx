@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { Component, type ReactNode } from 'react';
 import type { Kit, Region, Version } from './shared/contracts';
 
 type Props = {
@@ -8,6 +8,23 @@ type Props = {
   id?: string;
   className?: string;
 };
+
+class Boundary extends Component<Pick<Props, 'name' | 'children'>> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed || !this.props.children)
+      return (
+        <div className="none" role="alert">
+          The {this.props.name} remote is unavailable.{' '}
+          <button onClick={() => window.location.reload()}>Reload page</button>
+        </div>
+      );
+    return this.props.children;
+  }
+}
 
 export function Tag({ name, version }: { name: Region | 'host'; version: Version }) {
   return (
@@ -27,7 +44,7 @@ export function Remote({ name, ui, id, className = '', children }: Props) {
       className={'remote ' + className}
     >
       <Tag name={name} version={ui.version} />
-      {children}
+      <Boundary name={name}>{children}</Boundary>
     </section>
   );
 }
