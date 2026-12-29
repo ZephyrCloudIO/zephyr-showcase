@@ -1,0 +1,1657 @@
+{
+  "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+  "pins": {
+    "examples": {
+      "react-rsbuild": {
+        "rsbuild": {
+          "url": "https://zackary-chapple-47475-baseline-react-rsbuild-benc-9542ec59d-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47475",
+          "snapshot": "zackary-chapple-47475.baseline-react-rsbuild.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-react-rsbuild.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "d47056b7-80e9-4f5c-b2cd-7e82205a221d",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47519-nl-rsbuild-host-benchmark-b-a6abd0d55-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47519",
+          "snapshot": "zackary-chapple-47519.nl-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "nl-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "b1be7220-c220-4f5b-8fe6-663a4559e88a",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47490-nl-rsbuild-account-benchmar-1b0487ac3-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47490",
+              "snapshot": "zackary-chapple-47490.nl-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "783f45b6-0fb8-48be-99ee-396803dfedf3",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47497-nl-rsbuild-catalog-benchmar-90062a9b0-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47497",
+              "snapshot": "zackary-chapple-47497.nl-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "7c335123-4e24-4515-9932-1546c84c5a0e",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47499-nl-rsbuild-checkout-benchma-7658b7936-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47499",
+              "snapshot": "zackary-chapple-47499.nl-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "7c02d99c-20de-491b-9e69-1065a62f3ba0",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47506-nl-rsbuild-product-benchmar-2870b7712-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47506",
+              "snapshot": "zackary-chapple-47506.nl-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "b09a726d-7f40-4aac-af3e-9190408abb6a",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47510-nl-rsbuild-emerald-benchmar-7a9e40312-ze.zephyrcloud.app",
+              "version": "1.4.0-benchmark-bfeed19.47510",
+              "snapshot": "zackary-chapple-47510.nl-rsbuild-emerald.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-emerald.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "edc665fe-d61b-4c86-8b4b-72012a280044",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47513-nl-rsbuild-aurora-benchmark-39e68c6ce-ze.zephyrcloud.app",
+              "version": "2.0.0-benchmark-bfeed19.47513",
+              "snapshot": "zackary-chapple-47513.nl-rsbuild-aurora.benchmark-bfeed19.zephyrcloudio",
+              "uid": "nl-rsbuild-aurora.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "4e4a59a7-11ae-4521-841a-ecd13aa1c2ac",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://a8b51d13-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "a8b51d13-b070-4030-b593-98ae96c56711",
+          "client": "https://zackary-chapple-47531-linked-react-rsbuild-benchm-a9ec191f4-ze.zephyrcloud.app",
+          "buildId": "47531",
+          "snapshot": "zackary-chapple-47531.linked-react-rsbuild.benchmark-ad0f310.zephyrcloudio",
+          "version": "47531",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "f774a06f69f6b83fdc0f975d3faac47367994e18a1bde6d07a4585d6b1edf854",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47519.nl-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47490.nl-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47497.nl-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47499.nl-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47506.nl-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47510.nl-rsbuild-emerald.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47513.nl-rsbuild-aurora.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "nl-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47519.nl-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "c53ce4701c0aefc005a1fe94d68a79370de8c33eecc2a8f22dc2209691869281"
+              },
+              {
+                "appUid": "nl-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47490.nl-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "63b1a6471608d63416b1256159865090c8b1e516f5a76fc00d5ff64d154eecdb"
+              },
+              {
+                "appUid": "nl-rsbuild-aurora.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47513.nl-rsbuild-aurora.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "9d87d4b2a992229e6c56b44e380a0195815d0cc746e191788dce2eaa7b18fad2"
+              },
+              {
+                "appUid": "nl-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47497.nl-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "49a4c1d9b50817aa17840ed4194094fbe6efbbfd48c783dc73c5e828397d7ee3"
+              },
+              {
+                "appUid": "nl-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47499.nl-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "fc2aff5db402024a3b9eeb25030b60226af06b7f44a5a189874f3af3a284bee6"
+              },
+              {
+                "appUid": "nl-rsbuild-emerald.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47510.nl-rsbuild-emerald.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "485633687de54f2eafbd67d7c6776694d8b3613e678f6fd919c24f3c2f8e1050"
+              },
+              {
+                "appUid": "nl-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47506.nl-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "2e04e3a635e1762fdaee906f19778423855bc944aa3bcf77411216489bd24fe4"
+              }
+            ],
+            "options": "5facaf6ade23b308ed7610dc1cfe61197dfc96cc28eb6d67f880baf7f51cb996",
+            "files": {
+              "BGGKtKI4.js": "1241688d61dadf6b2cf0bcceeaf6aa70445e05de6cf5dea176e36e032808eb35",
+              "CAEpOXqu.js": "8a23902931dedfefb1574e4bfcaa184f5a7f7d2f6d8972878fe68d3bb3c87f89",
+              "CJxYqnZU.js": "3454b7e2e80fd3ff6da5c95c303576f378ba4f86ce666b23fe801097064eee72",
+              "ClwFgjE8.js": "9a914d95cbe692b785d32de2b8bd9e1d04f1e998ad7d40373f6570ce43a71da8",
+              "CvzukRSF.js": "fcf700b72f3a00b7c3518e79fcc5ff5b0ca6c10bee5e83324b95dd3c44a2076e",
+              "D17KafnU.js": "ccda0b908276be9541c78e5b50dfb738bf9a577114233920f6792822acb7a842",
+              "DT0s6Ogs.js": "8ea49516dfe15269f5cd5c56d6e32e3165b39f96e428af74a75fd030ab9602cf",
+              "DglVlhIZ.js": "4c379d4feea2cf319dd0c8cae6a43f76911b54764d4305084c618f56a0ed4720",
+              "DohaLeTE.js": "a4fff4aa54cb47d6422c105fb6d8da96d008e2201c2088721dcafea54ce4ac59",
+              "Iw3pila9.js": "ba10dce955c699bb76315bbc63f792cf6d16417f5b5c0c1f09fce38c56ff705f",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "main.css": "41a563f885218b71f9b707d82164ed8fb04b4424360cee52ee99e3de85a8cbcd",
+              "main.js": "b498ded9d3e655d41e6fe4deefababa78050e0434412b3ebbfb7472d875cec30"
+            }
+          }
+        }
+      },
+      "angular-vite": {
+        "vite": {
+          "url": "https://zackary-chapple-47479-baseline-angular-vite-bench-a7fb36dc5-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47479",
+          "snapshot": "zackary-chapple-47479.baseline-angular-vite.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-angular-vite.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "a37475a9-7ef3-477b-9adf-ec1595be42b1",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47526-angular-vite-store-host-ben-3550d22cf-ze.zephyrcloud.app",
+          "version": "0.0.0-benchmark-bfeed19.47526",
+          "snapshot": "zackary-chapple-47526.angular-vite-store-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "angular-vite-store-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "25d3383e-0577-49de-bdd5-278c0817977c",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47492-angular-vite-account-benchm-dfca04080-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47492",
+              "snapshot": "zackary-chapple-47492.angular-vite-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-vite-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "6c99e2e2-5215-410c-a387-f3bf7a290bcd",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47504-angular-vite-catalog-benchm-3b6c0973a-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47504",
+              "snapshot": "zackary-chapple-47504.angular-vite-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-vite-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "90afbbcb-95a4-454a-860d-285843ddcf62",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47514-angular-vite-checkout-bench-0b3bbbac7-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47514",
+              "snapshot": "zackary-chapple-47514.angular-vite-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-vite-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "5f1ab090-c2fd-4ab9-a5c4-50f1defbf2b0",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47521-angular-vite-design-benchma-d49bc8db6-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47521",
+              "snapshot": "zackary-chapple-47521.angular-vite-design.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-vite-design.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "5cf39007-d411-4357-995f-174c73d404b8",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47523-angular-vite-product-benchm-78e477bf4-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47523",
+              "snapshot": "zackary-chapple-47523.angular-vite-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-vite-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "b4a78fd5-3308-4a30-8ec8-59013bdaee78",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://6d4948b7-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "6d4948b7-767a-4e58-9013-57018be878b8",
+          "client": "https://zackary-chapple-47530-linked-angular-vite-benchma-07d5b8bff-ze.zephyrcloud.app",
+          "buildId": "47530",
+          "snapshot": "zackary-chapple-47530.linked-angular-vite.benchmark-ad0f310.zephyrcloudio",
+          "version": "47530",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "cb981ad1edb71af8befe759976a8fe8090323327d2fffb89fa77e516c2571133",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47526.angular-vite-store-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47492.angular-vite-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47504.angular-vite-catalog.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47514.angular-vite-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47521.angular-vite-design.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47523.angular-vite-product.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "angular-vite-store-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47526.angular-vite-store-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "1ff6979a99054842ee7001735e1a7572e3d08c29298ec39c465ab51db0ebfe2c"
+              },
+              {
+                "appUid": "angular-vite-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47492.angular-vite-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "db4cbd0953b9b7f7326df1d986aeccbdb155932616d4e8eb7426fa0f9572a70c"
+              },
+              {
+                "appUid": "angular-vite-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47504.angular-vite-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "c7e01241a5494df17e1d40e5f4429d7d77ebf59daa18a4b05935e7abc43e8ddb"
+              },
+              {
+                "appUid": "angular-vite-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47514.angular-vite-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "98e696d9e97e19454fe1936d4adc87c625b1b61e134623b8f678f210a7484f05"
+              },
+              {
+                "appUid": "angular-vite-design.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47521.angular-vite-design.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "07e0a6cf7e72d0bc47d715bdb369159f9e700a180077562052c4f65d284956df"
+              },
+              {
+                "appUid": "angular-vite-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47523.angular-vite-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "8ae4b517fb474c53a77ff7497133faeb699e5e0c1278506b1a371fd4c2ec6d5e"
+              }
+            ],
+            "options": "928d4ad54edf14f415bc0c86f3cc9f7134878855a1c7da82012847620b6bbd8d",
+            "files": {
+              "B9PQUExj.js": "95a7e57e2d2a44f4e5cefb6575bb007c9c6bd908248d1fd1794a5a6a308ba2ce",
+              "BYGs75GS.js": "616e4b13f0b4a3ce5fb0483a8b7a2d69287d0430010dbd2e66e64e95e651e169",
+              "C-AXZbza.js": "e58a5ca20d3412982bef6de0ee6e2ab4b0677aa3687cdd9a05751beed7b179fb",
+              "CNwd_MWR.js": "729bef721f3ed53d07087c593e2861cda3339dd4bb0bca0b7b1849f79ffa186e",
+              "CkaIeWnE.js": "b4b52886e2f7cbdf46717d716ca1fbefa97fd0f18da92c87349d208af300517e",
+              "DCXOJxtI.js": "ae4d6144e7eaa13a6924c5334c6976ba782a98fb5ec5c327b7df8a7393233eb3",
+              "DXPiTqFI.js": "058d9a6c2f7be586a7932b7b61ed4f73f80d76665851f602a136d59e92dfdcab",
+              "DojXHR9n.js": "2a8a2fc06a06c156dc89323f5ba3d8f0f5613c2af83848b5734e467d7d0784e3",
+              "U4USC4Ir.js": "3b2b1b6b0d124e605cd75ce20cc6d10f784d1a5dacd968f6444a86291cdfec00",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "main.css": "4cfbf28fc2ff4853eb91c5a0ab9a70ed7152532016e9eff0ff57c0c3f7c6d567",
+              "main.js": "e252f94d60b61d331e23876f6a4bec32798fe529d1b40ba76e907777ebdedb61"
+            }
+          }
+        }
+      },
+      "react-webpack": {
+        "webpack": {
+          "url": "https://zackary-chapple-47473-baseline-react-webpack-benc-9cdd4bac0-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47473",
+          "snapshot": "zackary-chapple-47473.baseline-react-webpack.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-react-webpack.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "39e28f41-830a-4d9a-bb87-bd7a1b552fed",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47528-webpack-store-host-benchmar-557216c91-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47528",
+          "snapshot": "zackary-chapple-47528.webpack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "webpack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "9c628a61-29f6-4324-be47-2455840708ea",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47481-webpack-store-account-bench-eed1b4743-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47481",
+              "snapshot": "zackary-chapple-47481.webpack-store-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "webpack-store-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "91b8eacb-1636-4d82-8afe-41cc757f2092",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47525-webpack-store-catalog-bench-fb7e7532c-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47525",
+              "snapshot": "zackary-chapple-47525.webpack-store-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "webpack-store-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "08cf6939-7fc2-479b-ae57-771556e8f7cc",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47486-webpack-store-checkout-benc-2f38c323d-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47486",
+              "snapshot": "zackary-chapple-47486.webpack-store-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "webpack-store-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "f3c2ec22-ae4b-49bf-b9b3-87f7f5f09820",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47488-webpack-store-design-benchm-6ca1a4874-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47488",
+              "snapshot": "zackary-chapple-47488.webpack-store-design.benchmark-bfeed19.zephyrcloudio",
+              "uid": "webpack-store-design.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "6232f118-8aa0-4b48-ac10-162e484e2863",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47495-webpack-store-product-bench-33126b103-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47495",
+              "snapshot": "zackary-chapple-47495.webpack-store-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "webpack-store-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "d8c888ff-f732-4525-a36c-60eb98680ce5",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://a073ef0d-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "a073ef0d-7d0f-433a-8cad-8eea0db59ace",
+          "client": "https://zackary-chapple-47533-linked-react-webpack-benchm-5ed060801-ze.zephyrcloud.app",
+          "buildId": "47533",
+          "snapshot": "zackary-chapple-47533.linked-react-webpack.benchmark-ad0f310.zephyrcloudio",
+          "version": "47533",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "2d4dd938d39ab654d1432034ab5704a77100085cc25a0c844783ef317dbbbc8f",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47528.webpack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47481.webpack-store-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47486.webpack-store-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47488.webpack-store-design.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47495.webpack-store-product.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47525.webpack-store-catalog.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "webpack-store-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47528.webpack-store-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "844b513cc7369960aed6a6cf1a18913e1db1217db99d007ad78650765517ada7"
+              },
+              {
+                "appUid": "webpack-store-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47481.webpack-store-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "7ba4e3a4ecd18cd33fece1e5942e2781dabcc838003bb5993790b97037416ed1"
+              },
+              {
+                "appUid": "webpack-store-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47525.webpack-store-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "4d1cbd7b4e00f0cd0d1085f54d2689cb25773c9e47c7d6b38f03366a1e46c353"
+              },
+              {
+                "appUid": "webpack-store-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47486.webpack-store-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "49f6de846818671e02899f43a34d5ccaf4d032fd78a5df0a3611a0aedf2bd1be"
+              },
+              {
+                "appUid": "webpack-store-design.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47488.webpack-store-design.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "136775152add41fa597dc5abb03a7766b19d505b5c490a18f067555729488450"
+              },
+              {
+                "appUid": "webpack-store-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47495.webpack-store-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "6f3d3a6281b6b0e61f88d1428063e84d36fb37fc4f0f55ad9f153f9fcc32a6e9"
+              }
+            ],
+            "options": "c29b56166a8f23e65f3f767b9787dba5f9a98c107270e483ab388bea97eb706f",
+            "files": {
+              "Bz1Y2M4J.js": "c3a5e14f327e3239edff70057b4780a8f2c1b87bc5921d30a640856cb5b8f9d2",
+              "CPlpcTlA.js": "a509184e34a63f721d7aec1fb1224d1dc7fe1b97b05ffd06c08fdf8e6659cdaa",
+              "Ckq2GrOA.js": "457eabf7ca136cd36ced05a3d4c8104f3594c2ee8eaf29129047b106ce71c6b2",
+              "CwVFlxsM.js": "ebfc3e4341f31fb9c0bf14d91dc1f8e93bf088a342a65c709a2329b6be48ba1e",
+              "CwnBmVq4.js": "ba4c0ad38509aa8f8cc9a271d73748597f87df5635198bd889e5107ce99c9f25",
+              "DCvrtHwv.js": "0a74c19a7f2f4c6f11366905f9c071d13e48bc372f38888c85e393085668499f",
+              "DxZ6gH2i.js": "d2f3ff420ed9c7b0adf8862a79d604f0d7999ea6135567adb67ea8cc25d6d162",
+              "X_GVcYmk.js": "87e2fd072816f7e216f07a1870324ce7ff0b6d5bf7877ec478b7e8a62bc2f091",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "main.css": "cee51aee9e41d407fdfddfa06e6f31ca2d891d6df30ed97c371231965bb705c2",
+              "main.js": "c7393c2c7eb3184db46c4817a821ba9d22755326e46ce8b8e471a1291ff942be",
+              "zGNPILZR.js": "a5cdb43cc094a256bcd47e727e695fcb56196b328251e385a5bcee32a69f2f77"
+            }
+          }
+        }
+      },
+      "react-vite-rspack-webpack": {
+        "vite": {
+          "url": "https://zackary-chapple-47477-baseline-react-vite-rspack--795328137-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47477",
+          "snapshot": "zackary-chapple-47477.baseline-react-vite-rspack-webpack.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-react-vite-rspack-webpack.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "8e397dec-87ca-453c-9bf1-00d03c3313c9",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "rspack": {
+          "url": "https://zackary-chapple-47480-baseline-react-vite-rspack--f1a01c1d9-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47480",
+          "snapshot": "zackary-chapple-47480.baseline-react-vite-rspack-webpack-rspack.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-react-vite-rspack-webpack-rspack.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "f2987ee7-7c14-45d6-afe3-d22683982aad",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "webpack": {
+          "url": "https://zackary-chapple-47482-baseline-react-vite-rspack--c693e4204-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47482",
+          "snapshot": "zackary-chapple-47482.baseline-react-vite-rspack-webpack-webpack.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-react-vite-rspack-webpack-webpack.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "d98d93a4-2381-4957-b8d4-d60c9f7e1e48",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47518-vite-host-benchmark-bfeed19-bf569dd46-ze.zephyrcloud.app",
+          "version": "0.0.0-benchmark-bfeed19.47518",
+          "snapshot": "zackary-chapple-47518.vite-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "vite-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "51b3c4aa-049f-4df6-bde0-26160e64a3df",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47484-vite-design-benchmark-bfeed-fbb93f92f-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47484",
+              "snapshot": "zackary-chapple-47484.vite-design.benchmark-bfeed19.zephyrcloudio",
+              "uid": "vite-design.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "84b83e60-f5a6-4689-a19e-ef748451c23c",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47487-vite-product-benchmark-bfee-c658c8026-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47487",
+              "snapshot": "zackary-chapple-47487.vite-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "vite-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "c8a9994e-2d3d-4e78-9e9c-429870fbbab6",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47493-vite-remote-benchmark-bfeed-1c30f09bd-ze.zephyrcloud.app",
+              "version": "0.0.0-benchmark-bfeed19.47493",
+              "snapshot": "zackary-chapple-47493.vite-remote.benchmark-bfeed19.zephyrcloudio",
+              "uid": "vite-remote.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "b42e5457-da6d-4499-960f-17549c9f6338",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47500-vite-rspack-benchmark-bfeed-714e06390-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47500",
+              "snapshot": "zackary-chapple-47500.vite-rspack.benchmark-bfeed19.zephyrcloudio",
+              "uid": "vite-rspack.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "0ea456e4-f34a-4b19-8924-836f111021ff",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47507-vite-webpack-benchmark-bfee-8283f0200-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47507",
+              "snapshot": "zackary-chapple-47507.vite-webpack.benchmark-bfeed19.zephyrcloudio",
+              "uid": "vite-webpack.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "19bdaa82-698c-4be3-b245-bfc1058c2bee",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://f906916c-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "f906916c-66d0-4caf-aa52-c092200648bd",
+          "client": "https://zackary-chapple-47532-linked-react-vite-rspack-we-e857ffd0c-ze.zephyrcloud.app",
+          "buildId": "47532",
+          "snapshot": "zackary-chapple-47532.linked-react-vite-rspack-webpack.benchmark-ad0f310.zephyrcloudio",
+          "version": "47532",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "08c4466def541f9b65c359dba90a9648debddf02512540eaeb7d0b47ef02f3eb",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47518.vite-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47484.vite-design.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47487.vite-product.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47493.vite-remote.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47500.vite-rspack.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47507.vite-webpack.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "vite-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47518.vite-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "ed4c4279d41bdbb617176cc38c194c11fa8bfd7edf7d672a8e835e3de8cccf61"
+              },
+              {
+                "appUid": "vite-design.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47484.vite-design.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "5e56b4d6424f029a9b7f20a344990cac6922e626b56903962fca7c17ab56ce38"
+              },
+              {
+                "appUid": "vite-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47487.vite-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "a7d940eb989cb4fbecdb41dacdfd08530a32f1c4a1a1a7153946b41c026bca0c"
+              },
+              {
+                "appUid": "vite-remote.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47493.vite-remote.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "5ee89b92e3985cd0149ad3c8c0fd9463b6df13e52b3627d4ce1278a18487b10e"
+              },
+              {
+                "appUid": "vite-rspack.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47500.vite-rspack.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "560955d21964d22309f5c0313dc7b2664767751a9c40dad66d400c072a27404a"
+              },
+              {
+                "appUid": "vite-webpack.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47507.vite-webpack.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "e3b0212228b3dd9bfc5fd19eba8d62f13a1aa07177570bf392c24e79a690ec15"
+              }
+            ],
+            "options": "634adc223d1bd1930c7dfe045343500603165e9fa9756aa4361cfeb921f9bd50",
+            "files": {
+              "CD8EtztK.js": "94e107b806f8e797d5e49a7383c11b40dae3870898c6b9a304215ee13ca2e138",
+              "CGuat-rB.js": "7d3d9ae54fff219ddc4aa5ca0cd31632d601ef0c392431d44b98b3b798fe8085",
+              "Cv6gfdXd.js": "6be90aff366c1020dd67f815de0e6d3dc97348003b14bc79a0c8191bc98852ce",
+              "D1749tIh.js": "af8e439550a4be475ad8bcfb5b3cd2105e0d14bbc6b1522bf3b9dcf2c086c69b",
+              "D2-z7ioo.js": "de697c45fb45cffcaa6d2e5cd3747a044c941c6074854f4775ace84b706ae16c",
+              "D6FTJOa2.js": "06744c69bc622ed5c23a56c3bd7aea8a5baaa7143f1ababfd2691e16853bafba",
+              "DTGXsD3H.js": "33f44753732e0ec6356cc9b7381ee7c03f8d9b4a7f506667f836e62031b56c66",
+              "DduD6qKJ.js": "1a5db976552611df5884dfd92133c93050a265357b799537b904dd1222fc1970",
+              "Dn4HDttn.js": "890b35d97e39f9bf2ef9aad999db15c204ef1dba4b891a4232627a1a9b1a37f8",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "assets/zephyr-UCBZESCR.svg": "581fb9d9efec45bf57622671b8ba38f008b8b180d8bdfbf388ca487b2f3b9385",
+              "main.css": "5c2613609f8d496533ce6511e5f92b16c68cb10d30d08986941a02b51dbb9c3f",
+              "main.js": "3f57fc2b8c2ff98dd6f99a408117d760a7cc4958c54609371ebb5c8fdecf3979"
+            }
+          }
+        }
+      },
+      "tanstack-router-rsbuild": {
+        "rsbuild": {
+          "url": "https://zackary-chapple-47474-baseline-tanstack-router-rs-c7d922dbd-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47474",
+          "snapshot": "zackary-chapple-47474.baseline-tanstack-router-rsbuild.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-tanstack-router-rsbuild.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "c38839c4-0564-4d6d-8bb2-43097f67c8ca",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47515-tanstack-store-rsbuild-host-9232edce8-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47515",
+          "snapshot": "zackary-chapple-47515.tanstack-store-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "tanstack-store-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "1f6ad732-0334-4752-9468-22f58f855f66",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47489-tanstack-store-rsbuild-acco-cfc085c44-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47489",
+              "snapshot": "zackary-chapple-47489.tanstack-store-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "tanstack-store-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "4d4a3d19-34b7-493d-964c-c33f228b6cca",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47496-tanstack-store-rsbuild-cata-23fb77bb9-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47496",
+              "snapshot": "zackary-chapple-47496.tanstack-store-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "tanstack-store-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "88a4a4e6-773a-47a4-b75f-5dc736f13727",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47501-tanstack-store-rsbuild-chec-4733e378a-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47501",
+              "snapshot": "zackary-chapple-47501.tanstack-store-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "tanstack-store-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "2c779f94-571d-42cb-adf6-9e94d6f08df9",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47508-tanstack-store-rsbuild-desi-f1daf9edf-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47508",
+              "snapshot": "zackary-chapple-47508.tanstack-store-rsbuild-design-system.benchmark-bfeed19.zephyrcloudio",
+              "uid": "tanstack-store-rsbuild-design-system.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "59d10a19-3a08-4bfa-9810-2cc8c80d1353",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47511-tanstack-store-rsbuild-prod-35888025c-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47511",
+              "snapshot": "zackary-chapple-47511.tanstack-store-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "tanstack-store-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "da12d39a-a1c5-49d8-a0e6-abe27f5711f0",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://5c07c602-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "5c07c602-42e0-40cc-a71b-0f1e24737265",
+          "client": "https://zackary-chapple-47535-linked-tanstack-router-rsbu-5c2dd0b99-ze.zephyrcloud.app",
+          "buildId": "47535",
+          "snapshot": "zackary-chapple-47535.linked-tanstack-router-rsbuild.benchmark-ad0f310.zephyrcloudio",
+          "version": "47535",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "0d0d01227d92a197acf947c70036c55dd5065483e223b54ef66b4f08399497ec",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47515.tanstack-store-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47489.tanstack-store-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47496.tanstack-store-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47501.tanstack-store-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47508.tanstack-store-rsbuild-design-system.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47511.tanstack-store-rsbuild-product.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "tanstack-store-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47515.tanstack-store-rsbuild-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "ad106849ea52134472455002cde7cfe3230bda35bdd32597b313d1b7a4fc1eca"
+              },
+              {
+                "appUid": "tanstack-store-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47489.tanstack-store-rsbuild-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "99926e03ad2d8babc9ea27ba969bbeef69956c3df391cb77d5d7e9f613f06c83"
+              },
+              {
+                "appUid": "tanstack-store-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47496.tanstack-store-rsbuild-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "3e6b22b17e946c4c968c6c1cc5934e5a380b017b17c1fe8a43002b918fd12384"
+              },
+              {
+                "appUid": "tanstack-store-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47501.tanstack-store-rsbuild-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "6f8678c369bc906b68fbbe96874bf5aed795e30155e8c5d54bfb53d39ff3b1da"
+              },
+              {
+                "appUid": "tanstack-store-rsbuild-design-system.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47508.tanstack-store-rsbuild-design-system.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "8bee109a8227804bd7d133feb1cadfbdf5c2c3dcd155afa455dec67f6eb7d2a2"
+              },
+              {
+                "appUid": "tanstack-store-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47511.tanstack-store-rsbuild-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "4ef6cdff7feb5773cefa5061aa02792541d22cb2f5c8488c50d9351af110e78f"
+              }
+            ],
+            "options": "c258187651c5e4a7d9a718f8f1aa899dd3f500f42ad7f33e1bbab39937542534",
+            "files": {
+              "BOdbjxVP.js": "ee77dd9a983661653b0c537c33ae5cfeabf44db0e1f9733b7e68189686524098",
+              "BW2ZPIL-.js": "5389a01ed4cf08a362c232e4278c8b9d6bd84e5ca4bcfba86c38ed925f6cb86b",
+              "CGMXTYtp.js": "e20ac77777b15cb5ad9c87007b82128aac7941ea68f9b16cc3aa4d85f559342c",
+              "CPlpcTlA.js": "a509184e34a63f721d7aec1fb1224d1dc7fe1b97b05ffd06c08fdf8e6659cdaa",
+              "Ckq2GrOA.js": "457eabf7ca136cd36ced05a3d4c8104f3594c2ee8eaf29129047b106ce71c6b2",
+              "DCvrtHwv.js": "0a74c19a7f2f4c6f11366905f9c071d13e48bc372f38888c85e393085668499f",
+              "DUKatojf.js": "725b07b8530a660a3bc2d74e66341c18d75b1b5f7bff692725b780b7fe43b833",
+              "DxZ6gH2i.js": "d2f3ff420ed9c7b0adf8862a79d604f0d7999ea6135567adb67ea8cc25d6d162",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "dXjLjxd5.js": "3ed94a0ff82a68e6b1ec0fb74f3c9381b2df89c5a9775d6243d5dcd11cb0612b",
+              "main.css": "648d0270c863dd5c1131220a256cc40a79798f87e8e49373053ffb23306403f7",
+              "main.js": "ab8698c68450678fdfc7668b901d07f0a9490126496798e4ec1603ccb9dad119"
+            }
+          }
+        }
+      },
+      "ssr-runtime-remotes": {
+        "vite": {
+          "url": "https://a0728cc6-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "version": "1.0.0-benchmark-bfeed19.47476",
+          "snapshot": "zackary-chapple-47476.baseline-ssr-runtime-remotes.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-ssr-runtime-remotes.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "31f402d9-49ea-485a-87c3-d931b20ba21a",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "client": "https://zackary-chapple-47476-baseline-ssr-runtime-remote-94972e2bd-ze.zephyrcloud.app",
+          "workerVersion": "a0728cc6-89c1-4b4e-ada9-a8b20d705d16"
+        },
+        "classic": {
+          "url": "https://452bed52-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "version": "1.0.0-benchmark-bfeed19.47520",
+          "snapshot": "zackary-chapple-47520.ssr-store-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "ssr-store-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "a5cc9556-08a0-4861-85d1-599c5e99e8b9",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47491-ssr-store-account-benchmark-604e688c8-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47491",
+              "snapshot": "zackary-chapple-47491.ssr-store-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "ssr-store-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "fea601a4-2b84-4416-983e-abf3d00743d5",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47498-ssr-store-catalog-benchmark-1168625a4-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47498",
+              "snapshot": "zackary-chapple-47498.ssr-store-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "ssr-store-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "4b3766c6-aa93-4030-b714-c66249988fcd",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47502-ssr-store-checkout-benchmar-bdef7eca4-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47502",
+              "snapshot": "zackary-chapple-47502.ssr-store-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "ssr-store-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "002c48e5-1bf2-4d1c-8037-6fc8db681475",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47509-ssr-store-design-system-ben-09954210a-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47509",
+              "snapshot": "zackary-chapple-47509.ssr-store-design-system.benchmark-bfeed19.zephyrcloudio",
+              "uid": "ssr-store-design-system.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "72033365-178f-4cee-a72f-d62d4215b710",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47517-ssr-store-product-benchmark-cc0f11a36-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47517",
+              "snapshot": "zackary-chapple-47517.ssr-store-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "ssr-store-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "68e19e7b-a622-4654-9a03-4b322e63a889",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ],
+          "client": "https://zackary-chapple-47520-ssr-store-host-benchmark-bf-c70307193-ze.zephyrcloud.app",
+          "workerVersion": "452bed52-4ac8-422e-a3b9-33e555234630"
+        },
+        "composed": {
+          "url": "https://6a9c7c05-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "6a9c7c05-1914-4db4-91f1-2217897dbe00",
+          "client": "https://zackary-chapple-47534-linked-ssr-runtime-remotes--3767737d4-ze.zephyrcloud.app",
+          "buildId": "47534",
+          "snapshot": "zackary-chapple-47534.linked-ssr-runtime-remotes.benchmark-ad0f310.zephyrcloudio",
+          "version": "47534",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "0d3017f275cd9684610140d40d7908b40a1b7a3ab576240219eb926f5f861ecb",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47520.ssr-store-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47491.ssr-store-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47498.ssr-store-catalog.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47502.ssr-store-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47509.ssr-store-design-system.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47517.ssr-store-product.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "ssr-store-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47520.ssr-store-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "797d2f988ab47d5d9be4ac7d8251f7b2b742164370a7c0b83b39a848caa82b7b"
+              },
+              {
+                "appUid": "ssr-store-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47491.ssr-store-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "843d527dd6c9389cc38a169f899351403365579d67893e119d7f2b9eb6c86076"
+              },
+              {
+                "appUid": "ssr-store-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47498.ssr-store-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "57e69ec6b96a47b4d1fc91af9a0ba225c1c7c935b7b400c3ca935288743483e2"
+              },
+              {
+                "appUid": "ssr-store-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47502.ssr-store-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "16fc1df4cfcf4af35fbac6b7b0a4b37cfabe80a4914ff1b2a264e2e2821415f2"
+              },
+              {
+                "appUid": "ssr-store-design-system.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47509.ssr-store-design-system.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "9c29dc73a7ac0d7fe3c8e030b908b0e87cc7e1f4cdab9815b4d6257796442f2b"
+              },
+              {
+                "appUid": "ssr-store-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47517.ssr-store-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "f0b685378d994d0917f306a19292eb4b4e6802a0c25db99082b86ad0786b8942"
+              }
+            ],
+            "options": "c074fa4b522e7db38920dfae6063e51da0ba1c2d839b6d47bf79da288c6de15d",
+            "files": {
+              "04UHV0xS.js": "a05aef7b188ceedf0d249c458dd5501376c39a2aff1e26c2421ef7171c52faf3",
+              "2blCXcKF.js": "28d6c9bd102f26c4fcaa145bb5a5527be073d3dee4c1006412b51b17ee3a8f5a",
+              "BL4C5GN2.js": "539ce28e691feca2dd4f9ebb44b6bcd0416d5ea9bc74cbd7959e8a4194574773",
+              "BS11pI26.js": "fc1002de9f42691201be19b72c389fb1eb9175e1f99d94be4060ebd40f860b41",
+              "Bip06DUB.js": "005980ef7b4a6d931db794a085dc0f2c851b3c8360bf48cfcff0c9a564388208",
+              "P3Pd_6ND.js": "2c55c133304e5e5f2cccfdb0cf7de66d8ee0f14725202fd1533084fe9f2f300e",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "main.css": "d2c48a63a282756aee02bb111b0253366853625f45e179eae7f703bfb9fd35d9",
+              "main.js": "9ef1701de9829e9fb59c18051412a7f717296db72a28882fe8088ae9608d565a"
+            }
+          }
+        }
+      },
+      "angular-rspack": {
+        "rspack": {
+          "url": "https://zackary-chapple-47478-baseline-angular-rspack-ben-0c7e13a06-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47478",
+          "snapshot": "zackary-chapple-47478.baseline-angular-rspack.benchmark-bfeed19.zephyrcloudio",
+          "uid": "baseline-angular-rspack.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "bc993752-db2c-4985-8f34-62737570fa2a",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+        },
+        "classic": {
+          "url": "https://zackary-chapple-47527-angular-rspack-store-host-b-338149c2e-ze.zephyrcloud.app",
+          "version": "1.0.0-benchmark-bfeed19.47527",
+          "snapshot": "zackary-chapple-47527.angular-rspack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "uid": "angular-rspack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "buildId": "e15cc754-4dc2-4e14-a52b-9a08ddacb177",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "remotes": [
+            {
+              "url": "https://zackary-chapple-47494-angular-rspack-account-benc-652c1d035-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47494",
+              "snapshot": "zackary-chapple-47494.angular-rspack-account.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-rspack-account.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "9be6d5c3-e12c-48bc-bdbc-2aafcf061bdc",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47505-angular-rspack-catalog-benc-534c8441b-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47505",
+              "snapshot": "zackary-chapple-47505.angular-rspack-catalog.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-rspack-catalog.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "f2f47907-34f1-4e30-bf46-577543eda0e7",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47516-angular-rspack-checkout-ben-89da284e4-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47516",
+              "snapshot": "zackary-chapple-47516.angular-rspack-checkout.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-rspack-checkout.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "e04cfdb0-12f9-4634-a5e8-f72bd25b6d96",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47522-angular-rspack-design-bench-d5c63f1bb-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47522",
+              "snapshot": "zackary-chapple-47522.angular-rspack-design.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-rspack-design.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "6ab1169c-dd47-4b3d-aa04-d48aaf775df9",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            },
+            {
+              "url": "https://zackary-chapple-47524-angular-rspack-product-benc-b7a8e5e33-ze.zephyrcloud.app",
+              "version": "1.0.0-benchmark-bfeed19.47524",
+              "snapshot": "zackary-chapple-47524.angular-rspack-product.benchmark-bfeed19.zephyrcloudio",
+              "uid": "angular-rspack-product.benchmark-bfeed19.zephyrcloudio",
+              "buildId": "d0b2652b-e883-4122-9467-52ca1c86ebd2",
+              "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+            }
+          ]
+        },
+        "composed": {
+          "url": "https://75dd9eb0-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+          "workerVersion": "75dd9eb0-0a8a-4271-8fa0-efd0de50759c",
+          "client": "https://zackary-chapple-47529-linked-angular-rspack-bench-902606bd2-ze.zephyrcloud.app",
+          "buildId": "47529",
+          "snapshot": "zackary-chapple-47529.linked-angular-rspack.benchmark-ad0f310.zephyrcloudio",
+          "version": "47529",
+          "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+          "manifestHash": "0155c883027d1f6d8f873ca3bfc070e8b0354022f9fe6a1b69e6752cda22f598",
+          "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+          "hostSnapshot": "zackary-chapple-47527.angular-rspack-store-host.benchmark-bfeed19.zephyrcloudio",
+          "remoteSnapshots": [
+            "zackary-chapple-47494.angular-rspack-account.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47505.angular-rspack-catalog.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47516.angular-rspack-checkout.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47522.angular-rspack-design.benchmark-bfeed19.zephyrcloudio",
+            "zackary-chapple-47524.angular-rspack-product.benchmark-bfeed19.zephyrcloudio"
+          ],
+          "release": {
+            "schema": 1,
+            "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+            "selections": [
+              {
+                "appUid": "angular-rspack-store-host.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47527.angular-rspack-store-host.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "e364de92c7d17ad5d874b1963030971be0198faab9d486713ad7fb904f03e0c8"
+              },
+              {
+                "appUid": "angular-rspack-account.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47494.angular-rspack-account.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "95ecb997a049206f63f45121ed26e127980bb453b1dcbf3a9aaa9b20427c0470"
+              },
+              {
+                "appUid": "angular-rspack-catalog.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47505.angular-rspack-catalog.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "b7eab5c20ba97e6bc47bd9a165ad7db64c1022a7abc45fa0e5133e639348a89c"
+              },
+              {
+                "appUid": "angular-rspack-checkout.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47516.angular-rspack-checkout.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "a309ad90125844e63c76c19beb9bc551fb120ccc94096f2555cb373986eefb45"
+              },
+              {
+                "appUid": "angular-rspack-design.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47522.angular-rspack-design.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "c44e6797c44fddb87c7ccde1ff1dcaed2d2c006b465baceb5055a046af601d9f"
+              },
+              {
+                "appUid": "angular-rspack-product.benchmark-bfeed19.zephyrcloudio",
+                "snapshot": "zackary-chapple-47524.angular-rspack-product.benchmark-bfeed19.zephyrcloudio",
+                "sha256": "4ffd34fb5216249de190e7d6d8037b277d3a9c97b39a02a57a3deee08f24581b"
+              }
+            ],
+            "options": "125673b03c94555e5e6778f84fed85d10013a8d6fd1b2f603a1741c237d674de",
+            "files": {
+              "C0eickHi.js": "23c069411d357c91d961ff109e9b08d66f36e84e76a5695aad63fae6bc00abdb",
+              "CEu4rfzQ.js": "a12aa72b506efd97711e20dcfce8aa10486307182cb65b50b09593038126026a",
+              "CFQfqhGH.js": "fb3bde9885cca307cc9aa558420117804b6e08d966e57c611422190d0bf8f5cd",
+              "CsixHWpE.js": "ca3fa1e9c94af45cd06d3c00e6aef4ab2ac5b16e44cec3a0f0bad4f0168fd8cf",
+              "D08FIKo4.js": "b58fa7f241049753335da70ccadb37d2804756ebc6166e60f5352a14e61e849c",
+              "D0OxvuNb.js": "d5d7297b92b529430f72015ea3f8f91abd5d8652a293be1c70b311995de292e6",
+              "DDeJr3pk.js": "0adc2a61390a9efcfb87d1691f4e5a2fe73d366ee2f7854a13941c12629a89bf",
+              "JypxX-uL.js": "5a414f49b49254c4f4e47d72fb77246b49b6d4c39d7c5e701c95507ed13185da",
+              "T7ZqRoW4.js": "3200c7164eb008bd414c0e8471a2ca2f245c6171d19daa62993a2efaafa1f156",
+              "assets/01-yuna-edge-hoodie-NVFNJLG5.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+              "assets/02-marek-field-jacket-FZGMGTAR.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+              "assets/03-anya-studio-cap-NE7T75GC.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+              "assets/04-ren-travel-pack-FSJUHPIP.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+              "assets/05-never-localhost-campaign-APVTJAJX.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+              "assets/06-yuna-edge-hoodie-back-73DTFPSG.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+              "assets/07-edge-hoodie-EHN4KYYJ.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+              "assets/08-mechanical-keyboard-K6KR7GW6.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+              "assets/09-federation-field-jacket-BW22BY7G.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+              "assets/10-byoc-travel-pack-FBKT6PG7.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+              "assets/11-snapshot-mug-FCTV7IP4.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+              "assets/12-rolldown-studio-cap-DRVHB3ZC.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+              "assets/inter-latin-wght-normal-6JQDYOT4.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+              "assets/roboto-condensed-latin-700-italic-5IPTRDD6.woff": "c28f972c42aef495e4773bef7a56c63fa9d6189c212ef92376100a47fc90dc21",
+              "assets/roboto-condensed-latin-700-italic-6RPHLJE2.woff2": "4a5a42627626fe0eec03c9a72e1f6efe318680a5791c4de20fa8510913544e7c",
+              "main.css": "4cfbf28fc2ff4853eb91c5a0ab9a70ed7152532016e9eff0ff57c0c3f7c6d567",
+              "main.js": "c1de0a257f22416619625161ef6120f951afe2fdb73eb01caecfd9885de680c7"
+            }
+          }
+        }
+      }
+    },
+    "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6"
+  },
+  "browser": "161.0.8219.4",
+  "parity": {
+    "angular-rspack": {
+      "rspack": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "bf6e811582577bc8cf565a2b7d13185384252cc00f7e4c503e6d4392ebd9f2c3",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "79cd29b5530da191491ce3c2550b730e167c76f033a5f643158f412c3e4000f7",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4238,
+          "extraJsBrotli": 0
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "bf6e811582577bc8cf565a2b7d13185384252cc00f7e4c503e6d4392ebd9f2c3",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "79cd29b5530da191491ce3c2550b730e167c76f033a5f643158f412c3e4000f7",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4086,
+          "extraJsBrotli": 0
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "bf6e811582577bc8cf565a2b7d13185384252cc00f7e4c503e6d4392ebd9f2c3",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "79cd29b5530da191491ce3c2550b730e167c76f033a5f643158f412c3e4000f7",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4099,
+          "extraJsBrotli": 0
+        }
+      }
+    },
+    "angular-vite": {
+      "vite": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "fe092ac4993a9a64de6cf16d3fe9bec0bd338a80feca9d0cb9b9baaf51ba3bd0",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "fd6146926d5cb6d803c3602479295cfba84ca5798916cce67ee876d5e0d2385e",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4245,
+          "extraJsBrotli": 0
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "fe092ac4993a9a64de6cf16d3fe9bec0bd338a80feca9d0cb9b9baaf51ba3bd0",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "fd6146926d5cb6d803c3602479295cfba84ca5798916cce67ee876d5e0d2385e",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 24,
+          "extraTransfer": 5538,
+          "extraJsBrotli": 0
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "fe092ac4993a9a64de6cf16d3fe9bec0bd338a80feca9d0cb9b9baaf51ba3bd0",
+          "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+        },
+        "checkout": {
+          "markup": "fd6146926d5cb6d803c3602479295cfba84ca5798916cce67ee876d5e0d2385e",
+          "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4190,
+          "extraJsBrotli": 0
+        }
+      }
+    },
+    "react-rsbuild": {
+      "rsbuild": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 28,
+          "extraTransfer": 7839,
+          "extraJsBrotli": 149
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 36,
+          "extraTransfer": 46682,
+          "extraJsBrotli": 36353
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 17,
+          "extraTransfer": 4133,
+          "extraJsBrotli": 90
+        }
+      }
+    },
+    "react-vite-rspack-webpack": {
+      "vite": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+          "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+        },
+        "checkout": {
+          "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+          "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3562,
+          "extraJsBrotli": 0
+        }
+      },
+      "rspack": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+          "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+        },
+        "checkout": {
+          "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+          "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3555,
+          "extraJsBrotli": 0
+        }
+      },
+      "webpack": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+          "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+        },
+        "checkout": {
+          "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+          "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4229,
+          "extraJsBrotli": 0
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+          "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+        },
+        "checkout": {
+          "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+          "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3587,
+          "extraJsBrotli": 0
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+          "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+        },
+        "checkout": {
+          "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+          "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3599,
+          "extraJsBrotli": 0
+        }
+      }
+    },
+    "react-webpack": {
+      "webpack": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3601,
+          "extraJsBrotli": 0
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4188,
+          "extraJsBrotli": 0
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 18,
+          "extraTransfer": 3924,
+          "extraJsBrotli": 0
+        }
+      }
+    },
+    "ssr-runtime-remotes": {
+      "vite": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "724be93cb7436620c0ce1eaec0f7f2ba408452c4e801081a96b2a9aea8879645",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "3055e32435cbdc4e8b95858ebfc76bef96d95499cd13396dfaf2f83d9531c0fa",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4187,
+          "extraJsBrotli": 0
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "724be93cb7436620c0ce1eaec0f7f2ba408452c4e801081a96b2a9aea8879645",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "3055e32435cbdc4e8b95858ebfc76bef96d95499cd13396dfaf2f83d9531c0fa",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 4107,
+          "extraJsBrotli": 0
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "724be93cb7436620c0ce1eaec0f7f2ba408452c4e801081a96b2a9aea8879645",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "3055e32435cbdc4e8b95858ebfc76bef96d95499cd13396dfaf2f83d9531c0fa",
+          "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+        },
+        "inspector": {
+          "extraRequests": 16,
+          "extraTransfer": 3506,
+          "extraJsBrotli": 0
+        }
+      }
+    },
+    "tanstack-router-rsbuild": {
+      "rsbuild": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "2d480a903b51724cf4a216b267706f8c9fd0dd04e2493b31e0566df3525f8a50",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "941386346d022a380304dec871dc3ff7d2262494b3fc213029315aed9432c24f",
+          "pixels": "7377b7a0193e092cc12b1d4625d423c00e59986f1e9fe2b47eb36ccfd9433ae5"
+        },
+        "inspector": {
+          "extraRequests": 17,
+          "extraTransfer": 5008,
+          "extraJsBrotli": 380
+        },
+        "routes": {
+          "/products?category=Apparel&q=hoodie": {
+            "delivery": "direct",
+            "requests": 12,
+            "transfer": 272807,
+            "jsMs": 10.633999999999999,
+            "lcpMs": 364,
+            "js": {
+              "requests": 6,
+              "raw": 325094,
+              "gzip": 108455,
+              "brotli": 108684
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/products/field-jacket": {
+            "delivery": "direct",
+            "requests": 12,
+            "transfer": 414782,
+            "jsMs": 10.51,
+            "lcpMs": 508,
+            "js": {
+              "requests": 6,
+              "raw": 324322,
+              "gzip": 108129,
+              "brotli": 108348
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/checkout": {
+            "delivery": "direct",
+            "requests": 12,
+            "transfer": 319971,
+            "jsMs": 10.88,
+            "lcpMs": 320,
+            "js": {
+              "requests": 6,
+              "raw": 326116,
+              "gzip": 108626,
+              "brotli": 108869
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/products/missing": {
+            "delivery": "direct",
+            "requests": 9,
+            "transfer": 166543,
+            "jsMs": 15.918999999999999,
+            "lcpMs": 288,
+            "js": {
+              "requests": 5,
+              "raw": 323283,
+              "gzip": 107583,
+              "brotli": 107830
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          }
+        }
+      },
+      "classic": {
+        "delivery": "direct",
+        "initial": {
+          "markup": "2d480a903b51724cf4a216b267706f8c9fd0dd04e2493b31e0566df3525f8a50",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "941386346d022a380304dec871dc3ff7d2262494b3fc213029315aed9432c24f",
+          "pixels": "7377b7a0193e092cc12b1d4625d423c00e59986f1e9fe2b47eb36ccfd9433ae5"
+        },
+        "inspector": {
+          "extraRequests": 25,
+          "extraTransfer": 6775,
+          "extraJsBrotli": 0
+        },
+        "routes": {
+          "/products?category=Apparel&q=hoodie": {
+            "delivery": "direct",
+            "requests": 22,
+            "transfer": 395419,
+            "jsMs": 12.897,
+            "lcpMs": 684,
+            "js": {
+              "requests": 12,
+              "raw": 726884,
+              "gzip": 221678,
+              "brotli": 223754
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/products/field-jacket": {
+            "delivery": "direct",
+            "requests": 21,
+            "transfer": 536406,
+            "jsMs": 12.429,
+            "lcpMs": 620,
+            "js": {
+              "requests": 12,
+              "raw": 724051,
+              "gzip": 220904,
+              "brotli": 222794
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/checkout": {
+            "delivery": "direct",
+            "requests": 21,
+            "transfer": 441804,
+            "jsMs": 13.502,
+            "lcpMs": 944,
+            "js": {
+              "requests": 12,
+              "raw": 726135,
+              "gzip": 221493,
+              "brotli": 223422
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          },
+          "/products/missing": {
+            "delivery": "direct",
+            "requests": 16,
+            "transfer": 251304,
+            "jsMs": 18.548,
+            "lcpMs": 584,
+            "js": {
+              "requests": 10,
+              "raw": 597747,
+              "gzip": 185030,
+              "brotli": 186847
+            },
+            "css": {
+              "requests": 2,
+              "raw": 16318,
+              "gzip": 4641,
+              "brotli": 4771
+            }
+          }
+        }
+      },
+      "composed": {
+        "delivery": "RELEASE-LINKED",
+        "initial": {
+          "markup": "2d480a903b51724cf4a216b267706f8c9fd0dd04e2493b31e0566df3525f8a50",
+          "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+        },
+        "checkout": {
+          "markup": "941386346d022a380304dec871dc3ff7d2262494b3fc213029315aed9432c24f",
+          "pixels": "7377b7a0193e092cc12b1d4625d423c00e59986f1e9fe2b47eb36ccfd9433ae5"
+        },
+        "inspector": {
+          "extraRequests": 17,
+          "extraTransfer": 4756,
+          "extraJsBrotli": 0
+        },
+        "routes": {
+          "/products?category=Apparel&q=hoodie": {
+            "delivery": "RELEASE-LINKED",
+            "requests": 9,
+            "transfer": 269634,
+            "jsMs": 10.553999999999998,
+            "lcpMs": 620,
+            "js": {
+              "requests": 4,
+              "raw": 330052,
+              "gzip": 105937,
+              "brotli": 106380
+            },
+            "css": {
+              "requests": 1,
+              "raw": 16333,
+              "gzip": 4548,
+              "brotli": 4704
+            }
+          },
+          "/products/field-jacket": {
+            "delivery": "RELEASE-LINKED",
+            "requests": 9,
+            "transfer": 411112,
+            "jsMs": 11.609,
+            "lcpMs": 1088,
+            "js": {
+              "requests": 4,
+              "raw": 328411,
+              "gzip": 105186,
+              "brotli": 105628
+            },
+            "css": {
+              "requests": 1,
+              "raw": 16333,
+              "gzip": 4548,
+              "brotli": 4704
+            }
+          },
+          "/checkout": {
+            "delivery": "RELEASE-LINKED",
+            "requests": 9,
+            "transfer": 315482,
+            "jsMs": 10.395,
+            "lcpMs": 1736,
+            "js": {
+              "requests": 4,
+              "raw": 328411,
+              "gzip": 105186,
+              "brotli": 105628
+            },
+            "css": {
+              "requests": 1,
+              "raw": 16333,
+              "gzip": 4548,
+              "brotli": 4704
+            }
+          },
+          "/products/missing": {
+            "delivery": "RELEASE-LINKED",
+            "requests": 6,
+            "transfer": 163364,
+            "jsMs": 17.133,
+            "lcpMs": 1008,
+            "js": {
+              "requests": 3,
+              "raw": 328375,
+              "gzip": 105130,
+              "brotli": 105588
+            },
+            "css": {
+              "requests": 1,
+              "raw": 16333,
+              "gzip": 4548,
+              "brotli": 4704
+            }
+          }
+        }
+      }
+    }
+  },
+  "failures": []
+}

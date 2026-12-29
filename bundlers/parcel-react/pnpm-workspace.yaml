@@ -8,4 +8,4 @@ allowBuilds:
 # @lezer/lr 1.4.14 breaks the package.json parser of Parcel 2: "Undefined dialect json specified".
 # Remove this block when Parcel builds without it.
 overrides:
-  "@lezer/lr": 1.4.14
+  "@lezer/lr": 1.4.13

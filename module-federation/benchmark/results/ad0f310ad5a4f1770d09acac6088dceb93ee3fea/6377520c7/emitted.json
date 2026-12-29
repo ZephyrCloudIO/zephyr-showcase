@@ -1,0 +1,448 @@
+{
+  "angular-rspack": {
+    "original": 9,
+    "optimized": 9,
+    "removed": [],
+    "helpers": 0,
+    "assets": [
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/shared-async-0.3a91f2144552.js",
+        "raw": 168742,
+        "br": 40896,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/shared-async-1.b6c57d8bf763.js",
+        "raw": 818,
+        "br": 318,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/shared-async-2.e3b241ae962e.js",
+        "raw": 812,
+        "br": 304,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/shared-async-3.e4930f8b5270.js",
+        "raw": 850,
+        "br": 320,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/local-async-0.a1ab49cdbaab.js",
+        "raw": 89470,
+        "br": 27281,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/async-angular-rspack-account-Account.e5abc950a23e.js",
+        "raw": 411,
+        "br": 244,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/async-angular-rspack-catalog-Catalog.5f926052265d.js",
+        "raw": 343,
+        "br": 218,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/async-angular-rspack-checkout-Checkout.9428f6cf3b32.js",
+        "raw": 415,
+        "br": 244,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/2c1ffdaa46ea919c/static/js/boot.19b64d84d860.js",
+        "raw": 1047467,
+        "br": 307490,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "angular-vite": {
+    "original": 9,
+    "optimized": 9,
+    "removed": [],
+    "helpers": 0,
+    "assets": [
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/shared-async-0.be4c4774e064.js",
+        "raw": 147533,
+        "br": 34437,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/shared-async-1.a8de635b85a5.js",
+        "raw": 659,
+        "br": 245,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/shared-async-2.469632834d78.js",
+        "raw": 655,
+        "br": 231,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/shared-async-3.4580e36facc1.js",
+        "raw": 691,
+        "br": 252,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/local-async-0.c0814e80325f.js",
+        "raw": 76348,
+        "br": 23141,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/async-angular-vite-account-Account.0ace17a3ba71.js",
+        "raw": 252,
+        "br": 173,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/async-angular-vite-catalog-Catalog.82bfd0381b98.js",
+        "raw": 343,
+        "br": 215,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/async-angular-vite-checkout-Checkout.454cc5b2819c.js",
+        "raw": 254,
+        "br": 172,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/9b731ae2ebd21e88/static/js/boot.190aab66d78d.js",
+        "raw": 950315,
+        "br": 277603,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "react-rsbuild": {
+    "original": 8,
+    "optimized": 8,
+    "removed": [],
+    "helpers": 6,
+    "assets": [
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/shared-async-0.bf23abe5d161.js",
+        "raw": 3774,
+        "br": 1442,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/shared-async-1.561a19fa982c.js",
+        "raw": 1710,
+        "br": 727,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/local-async-0.b77ff18aab34.js",
+        "raw": 25136,
+        "br": 9392,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/async-rsbuild-account-Account.ffd126542112.js",
+        "raw": 1907,
+        "br": 810,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/async-rsbuild-aurora-design.cc4b47d6ccf2.js",
+        "raw": 1169,
+        "br": 548,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/async-rsbuild-checkout-Checkout.1e5494bbdd4e.js",
+        "raw": 3339,
+        "br": 1221,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/async-rsbuild-emerald-design.7fe96c045a27.js",
+        "raw": 984,
+        "br": 484,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/5040e34c52b87d6f/static/js/boot.27d0b0559e94.js",
+        "raw": 229265,
+        "br": 72015,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "react-vite-rspack-webpack": {
+    "original": 13,
+    "optimized": 13,
+    "removed": [],
+    "helpers": 4,
+    "assets": [
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/shared-async-0.3aad535e92a5.js",
+        "raw": 887,
+        "br": 439,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/shared-async-1.2a4161be3e45.js",
+        "raw": 419,
+        "br": 217,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/local-async-0.9dba18b93c57.js",
+        "raw": 18300,
+        "br": 6755,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-design-v1.223e23e0223e.js",
+        "raw": 187,
+        "br": 142,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-design-v2.01adc92d4d89.js",
+        "raw": 398,
+        "br": 258,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-product-ProductDetail.63b1c3ca5e91.js",
+        "raw": 1090,
+        "br": 545,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-product-Recommendations.6dba0ef29770.js",
+        "raw": 434,
+        "br": 275,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-remote-Account.2e58d2725645.js",
+        "raw": 1881,
+        "br": 803,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-rspack-Campaign.55465272df92.js",
+        "raw": 630,
+        "br": 358,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-rspack-Catalog.752a477a3c38.js",
+        "raw": 1809,
+        "br": 822,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-rspack-Hero.748b30f7776b.js",
+        "raw": 1227,
+        "br": 603,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/async-vite-webpack-Checkout.88fd3734709e.js",
+        "raw": 3312,
+        "br": 1208,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/938c648e291f725d/static/js/boot.312bb75e815a.js",
+        "raw": 232094,
+        "br": 73239,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "react-webpack": {
+    "original": 6,
+    "optimized": 6,
+    "removed": [],
+    "helpers": 5,
+    "assets": [
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/shared-async-0.7d806d273706.js",
+        "raw": 3772,
+        "br": 1442,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/shared-async-1.395e39cec355.js",
+        "raw": 1472,
+        "br": 592,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/shared-async-2.b777563e1b82.js",
+        "raw": 1710,
+        "br": 727,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/async-remote-account-Account.906857053a10.js",
+        "raw": 1907,
+        "br": 810,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/async-remote-checkout-Checkout.404b695c5d46.js",
+        "raw": 3339,
+        "br": 1221,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/7f682cdf2b8c224c/static/js/boot.7b8253b86c4d.js",
+        "raw": 253517,
+        "br": 80705,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "ssr-runtime-remotes": {
+    "original": 10,
+    "optimized": 10,
+    "removed": [],
+    "helpers": 5,
+    "assets": [
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/shared-async-0.fe85d602bbc3.js",
+        "raw": 2293,
+        "br": 952,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/shared-async-1.b8e9542ed256.js",
+        "raw": 1550,
+        "br": 737,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/shared-async-2.2907d89fd873.js",
+        "raw": 216,
+        "br": 150,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/shared-async-3.913e7216c425.js",
+        "raw": 1804,
+        "br": 718,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/async-ssr-account-Account.906857053a10.js",
+        "raw": 1907,
+        "br": 810,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/async-ssr-catalog-Catalog.1918e9c98645.js",
+        "raw": 1601,
+        "br": 727,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/async-ssr-checkout-Checkout.404b695c5d46.js",
+        "raw": 3339,
+        "br": 1221,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/async-ssr-design-v2.ce7ce16663a9.js",
+        "raw": 743,
+        "br": 444,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/async-ssr-product-ProductCard.32d79949388f.js",
+        "raw": 446,
+        "br": 293,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/6856d1e5ea2b5f73/static/js/boot.3760cf30bea1.js",
+        "raw": 250341,
+        "br": 79493,
+        "helperCalls": 0
+      }
+    ]
+  },
+  "tanstack-router-rsbuild": {
+    "original": 10,
+    "optimized": 10,
+    "removed": [],
+    "helpers": 5,
+    "assets": [
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/shared-async-0.74b49a3e2c69.js",
+        "raw": 2134,
+        "br": 944,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/shared-async-1.a01e13e492b8.js",
+        "raw": 180116,
+        "br": 59948,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/shared-async-2.a2a9507dda20.js",
+        "raw": 1475,
+        "br": 594,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/shared-async-3.4d6eaa47c497.js",
+        "raw": 1713,
+        "br": 730,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/local-async-0.8213d97a0717.js",
+        "raw": 27767,
+        "br": 10065,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/async-router-account-Account.10736077f131.js",
+        "raw": 1908,
+        "br": 811,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/async-router-catalog-Catalog.98a5f93b9d6e.js",
+        "raw": 1864,
+        "br": 864,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/async-router-catalog-Hero.d7f385bb98de.js",
+        "raw": 370,
+        "br": 243,
+        "helperCalls": 0
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/async-router-checkout-Checkout.8e7b025a29ec.js",
+        "raw": 3339,
+        "br": 1221,
+        "helperCalls": 1
+      },
+      {
+        "path": "/__edge/bundles/652c7c5a90e2d06b/static/js/boot.b6f9e08ea87c.js",
+        "raw": 229914,
+        "br": 72048,
+        "helperCalls": 0
+      }
+    ]
+  }
+}

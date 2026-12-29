@@ -1,0 +1,27 @@
+sample react-rsbuild rsbuild 0 81893 82402
+sample react-rsbuild classic 0 298110 298869
+sample react-rsbuild composed 0 88303 88497
+sample react-rsbuild classic 1 298110 298869
+sample react-rsbuild composed 1 88303 88497
+sample react-rsbuild rsbuild 1 81893 82402
+sample react-rsbuild composed 2 88303 88497
+sample react-rsbuild rsbuild 2 81893 82402
+sample react-rsbuild classic 2 298110 298869
+sample react-rsbuild rsbuild 3 81893 82402
+sample react-rsbuild classic 3 298110 298869
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator('#products .card')
+Expected: 6
+Received: 0
+Timeout:  30000ms
+
+Call log:
+  - Expect "toHaveCount" locator('#products .card') with timeout 30000ms
+  - waiting for locator('#products .card')
+    64 × locator resolved to 0 elements
+       - unexpected value "0"

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storefront benchmark</title>
+<style>
+:root{color-scheme:light dark;--a:var(--chart-1,#787bd8);--b:var(--chart-2,#0d9684);--line:var(--border,#80808040);--dim:var(--muted-foreground,#818791)}
+*{box-sizing:border-box}
+body{font:13px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums;color:var(--foreground,CanvasText);margin:0 auto;max-width:920px}
+h2{font-size:17px;margin:0;font-weight:650;letter-spacing:-.3px}
+nav,header,.key{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+header{justify-content:space-between;margin-bottom:12px}
+button{background:transparent;border-radius:6px;border:1px solid var(--line);padding:7px 8px;font:inherit;font-size:12px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#83858a27);border-color:var(--dim);font-weight:600}
+button:hover{border-color:currentColor}
+.key{margin:14px 0 8px;gap:14px;font-size:12px}
+.key span:before{display:inline-block;content:"";height:9px;width:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+.old{--c:var(--a)}.new{--c:var(--b)}
+.row,.head{display:grid;grid-template-columns:1.4fr 2.1fr 0.8fr 0.8fr .83fr;gap:10px;text-align:right;align-items:center}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.head{padding:4px 0 8px}
+.head,p,small{font-size:12px;color:var(--dim)}
+.row strong,.head span:first-child{text-align:left;font-weight:600}
+.head span:nth-child(2){display:flex;justify-content:space-between}
+.bars{display:grid;gap:4px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--line)}
+.bars i{height:8px;background:var(--c);border-radius:0 2px 2px 0}
+small{display:block;font-weight:400;font-size:11px}
+.change{font-weight:650}
+p{margin:9px 0}
+@media(max-width:570px){.row,.head{grid-template-columns:minmax(90px,1.42fr) repeat(3,1fr);gap:5px;font-size:12px}.bars{grid-column:1/-1;grid-row:2}.head span:nth-child(2){display:none}.row{padding:8px 0}.key{gap:8px}button{font-size:11px;padding:7px}.bars i{height:6px}}
+</style>
+<header><h2 id="title"></h2><button id="filter" aria-pressed="false">React only</button></header>
+<nav aria-label="Select metric" id="metrics"></nav>
+<div class="key"><span class="old" id="old"></span><span class="new" id="new"></span></div>
+<div class="head"><span>Storefront</span><span>0<b id="max"></b></span><span>Before</span><span>After</span><span>Change</span></div>
+<div id="rows" aria-live="polite"></div>
+<p id="note"></p>
+<p>All bars start at zero and share one scale. A minus sign means fewer bytes, requests or milliseconds. Each run used 158 fresh Chromium contexts. Mixed React uses Vite as its native reference.</p>
+<script>
+const data={"records": [{"title": "Angular \u00b7 Rspack", "app": "angular-rspack", "before": 380939, "after": 378111, "native": 67457, "refs": {"rspack": 67457}, "initial": [380939, 378111], "initialNative": 67457, "requests": [15, 9], "totalRequests": [38, 32], "eliminated": 6, "helpers": 0}, {"title": "Angular \u00b7 Vite", "app": "angular-vite", "before": 338148, "after": 337109, "native": 65864, "refs": {"vite": 65864}, "initial": [338148, 337109], "initialNative": 65864, "requests": [15, 9], "totalRequests": [39, 34], "eliminated": 6, "helpers": 0}, {"title": "React \u00b7 Rsbuild", "app": "react-rsbuild", "before": 88497, "after": 86482, "native": 82402, "refs": {"rsbuild": 82402}, "initial": [88303, 86482], "initialNative": 81893, "requests": [12, 7], "totalRequests": [39, 37], "eliminated": 5, "helpers": 6}, {"title": "React mixed", "app": "react-vite-rspack-webpack", "before": 87281, "after": 86671, "native": 78014, "refs": {"vite": 78014, "rspack": 78155, "webpack": 84435}, "initial": [86662, 86052], "initialNative": 77553, "requests": [13, 13], "totalRequests": [40, 41], "eliminated": 0, "helpers": 4}, {"title": "React \u00b7 Webpack", "app": "react-webpack", "before": 88267, "after": 86130, "native": 79276, "refs": {"webpack": 79276}, "initial": [88073, 86130], "initialNative": 78749, "requests": [13, 6], "totalRequests": [40, 35], "eliminated": 7, "helpers": 5}, {"title": "React SSR", "app": "ssr-runtime-remotes", "before": 88152, "after": 86441, "native": 74463, "refs": {"vite": 74463}, "initial": [88152, 86441], "initialNative": 74463, "requests": [15, 10], "totalRequests": [41, 41], "eliminated": 5, "helpers": 5}, {"title": "TanStack Router", "app": "tanstack-router-rsbuild", "before": 150002, "after": 148260, "native": 111759, "refs": {"rsbuild": 111759}, "initial": [149808, 148260], "initialNative": 111241, "requests": [15, 10], "totalRequests": [46.5, 39], "eliminated": 5, "helpers": 5}], "timings": [[[1252.5999999642372, 1109.550000011921], [1376, 1342], [49.96, 40.5535], [84.5, 84.84999996423721]], [[1699.949999988079, 1710.25], [1534, 1490], [47.6775, 48.3405], [85.34999996423721, 85.44999998807907]], [[1474.0499999523163, 1500.1499999761581], [1210, 1290], [29.084000000000003, 26.46], [67.29999995231628, 66.94999998807907]], [[1621.949999988079, 1342.7500000596046], [1558, 1196], [28.787, 30.808], [67.10000002384186, 67.44999998807907]], [[1069.3999999761581, 1033.6499999761581], [1136, 1208], [26.0125, 35.1485], [66.95000004768372, 67.84999996423721]], [[827.3000000119209, 916.4999999403954], [772, 882], [16.461, 18.283], [67.5, 67.40000003576279]], [[1571.300000011921, 1347.3499999642372], [1552, 1308], [34.372, 33.771], [67.44999998807907, 67.69999998807907]]], "beforeLabel": "Original composition", "afterLabel": "Shared helpers"};
+const $=id=>document.getElementById(id);
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+const metrics=['Checkout JS','Initial JS','JS requests','Readiness','LCP','Script time','Order time','Gap to native'];
+const titles=['Through checkout · Brotli bytes','Initial load · Brotli bytes','Through checkout · JS requests','Median readiness · ms','Largest contentful paint · ms','Script time through checkout · ms','Order confirmation · ms','Extra JS through checkout · Brotli bytes'];
+if(data.records.every(r=>r.boot)){
+  metrics.push('Boot JS');
+  titles.push('Host boot file · Brotli bytes');
+}
+let k=0,react=false;
+$('old').textContent=data.beforeLabel;
+$('new').textContent=data.afterLabel;
+function show(){
+  $('title').textContent=titles[k];
+  $('filter').setAttribute('aria-pressed',String(react));
+  for(const btn of $('metrics').children)btn.setAttribute('aria-pressed',String(+btn.value===k));
+  const js=k<2||k===7;
+  const list=data.records.map((r,i)=>{
+    const [a,b]=k===0?[r.before,r.after]:k===1?r.initial:k===2?r.requests:k===8?r.boot:k===7?[r.before-r.native,r.after-r.native]:data.timings[i][k-3];
+    return {...r,a:Math.round(a),b:Math.round(b),base:k===1?r.initialNative:r.native};
+  }).filter(r=>!react||r.app.startsWith('react-')||r.app.startsWith('ssr-')||r.app.startsWith('tanstack-'));
+  const max=Math.max(1,...list.flatMap(r=>[r.a,r.b]));
+  $('max').textContent=fmt(max);
+  $('rows').replaceChildren();
+  for(const {title,a,b,base} of list){
+    const row=document.createElement('div');
+    row.className='row';
+    const value=x=>fmt(x)+(js?'<small>'+(k===7||x>base?'+':'')+((x/base-(k===7?0:1))*100).toFixed(1)+'%</small>':'');
+    row.innerHTML='<strong></strong><div class="bars" aria-hidden="true"><i class="old" style="width:'+100*a/max+'%"></i><i class="new" style="width:'+100*b/max+'%"></i></div><span>'+value(a)+'</span><span>'+value(b)+'</span><span class="change">'+(b>a?'+':'')+fmt(b-a)+'</span>';
+    row.firstChild.textContent=title;
+    $('rows').append(row);
+  }
+  $('note').textContent=js?'Percentages show the gap to the native monolith. Change is the difference in bytes between the two composed builds.':k===8?'Boot JS counts the host boot file alone. Checkout JS also counts the local startup and feature scripts.':k===2?'Request counts include only JavaScript the shopper loaded.':'Times are rounded medians. Network conditions and Worker cache hits can vary between runs.';
+}
+metrics.forEach((title,i)=>{
+  const button=document.createElement('button');
+  button.textContent=title;button.value=i;button.onclick=()=>{k=i;show()};
+  $('metrics').append(button);
+});
+$('filter').onclick=()=>{react=!react;show()};
+show();
+</script></html>

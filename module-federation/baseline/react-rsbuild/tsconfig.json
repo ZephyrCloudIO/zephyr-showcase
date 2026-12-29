@@ -1,0 +1,23 @@
+{
+  "extends": "./paths.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": [
+      "DOM",
+      "ES2020"
+    ],
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "moduleResolution": "bundler",
+    "types": [
+      "node",
+      "@rsbuild/core/types"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}

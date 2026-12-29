@@ -1,0 +1,117 @@
+{
+  "angular-rspack": {
+    "version": "b1f17e2a-c05b-4696-982d-2580c237c998",
+    "url": "https://b1f17e2a-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46964-optimized-angular-rspack-be-29a9124bb-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:12.196Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "75",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=87,out=32,exposesDropped=0,barrels=0,shared=40,swcDropped=0,bootBytes=1048315",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "d0bdef0856bd5520",
+      "x-zephyr-source-manifest-hash": "39ff32016aaadee4"
+    }
+  },
+  "angular-vite": {
+    "version": "cceab2a8-a9a5-4d5e-b8f4-1defa4a0ba2a",
+    "url": "https://cceab2a8-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46965-optimized-angular-vite-benc-355bc0f4b-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:13.770Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "84",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=86,out=31,exposesDropped=0,barrels=0,shared=40,swcDropped=0,bootBytes=951324",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "358cbd3d0575e8a4",
+      "x-zephyr-source-manifest-hash": "76532b034bc822d4"
+    }
+  },
+  "react-rsbuild": {
+    "version": "39d35132-fc97-4b24-82d1-13c0f5ee4bde",
+    "url": "https://39d35132-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46966-optimized-react-rsbuild-ben-6700667ea-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:15.145Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "42",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=16,out=16,exposesDropped=0,barrels=0,shared=0,swcDropped=0,bootBytes=230238",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "135945e00833aa9b",
+      "x-zephyr-source-manifest-hash": "e438c9dd1e7e222e"
+    }
+  },
+  "react-vite-rspack-webpack": {
+    "version": "49abc00a-04bf-45ae-beab-e0497aa496c2",
+    "url": "https://49abc00a-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46967-optimized-react-vite-rspack-0aacbf427-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:16.519Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "74",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=18,out=17,exposesDropped=0,barrels=0,shared=0,swcDropped=0,bootBytes=233026",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "8229e468b9eb38d4",
+      "x-zephyr-source-manifest-hash": "faae9fa60c1a1418"
+    }
+  },
+  "react-webpack": {
+    "version": "b7bf5385-f61a-4757-93cc-5eec8fe69a56",
+    "url": "https://b7bf5385-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46968-optimized-react-webpack-ben-05f264158-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:17.435Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "94",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=15,out=15,exposesDropped=0,barrels=0,shared=0,swcDropped=0,bootBytes=254442",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "45c0957dde92418e",
+      "x-zephyr-source-manifest-hash": "7bb1b3b6cbe2bf4e"
+    }
+  },
+  "ssr-runtime-remotes": {
+    "version": "30e7fa77-b75d-43d7-9279-9b647cc70bd7",
+    "url": "https://30e7fa77-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46969-optimized-ssr-runtime-remot-4dbb424e8-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:18.214Z",
+    "headers": {
+      "x-zephyr-cohort": "stable",
+      "x-zephyr-edge-build-ms": "71",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=16,out=16,exposesDropped=0,barrels=0,shared=0,swcDropped=0,bootBytes=251122",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "2c2cd2653020d018",
+      "x-zephyr-origin": "https://zackary-chapple-46925-ssr-store-host-benchmark-ad-9105fbddf-ze.zephyrcloud.app",
+      "x-zephyr-remote-origin": "https://zackary-chapple-46923-ssr-store-product-benchmark-f4efece74-ze.zephyrcloud.app",
+      "x-zephyr-source-manifest-hash": "43a5a151076e5258"
+    }
+  },
+  "tanstack-router-rsbuild": {
+    "version": "6968e34f-1cd1-4a08-930c-69c98a26f89e",
+    "url": "https://6968e34f-zbench-ad0f310-edge.zephyrwmf.workers.dev",
+    "client": "https://zackary-chapple-46970-optimized-tanstack-router-r-fed909784-ze.zephyrcloud.app",
+    "checked": "2026-12-28T23:03:19.260Z",
+    "headers": {
+      "x-zephyr-edge-build-ms": "131",
+      "x-zephyr-edge-policy": "default:on;mode=on;compose=blocking",
+      "x-zephyr-edge-remotes": "all",
+      "x-zephyr-edge-shake": "COMPOSED-IN-WORKER",
+      "x-zephyr-edge-stats": "in=41,out=30,exposesDropped=0,barrels=0,shared=10,swcDropped=0,bootBytes=230869",
+      "x-zephyr-edge-tier": "in-worker-v2",
+      "x-zephyr-manifest-hash": "40df09d6622050ba",
+      "x-zephyr-source-manifest-hash": "2dd66ffde31bd764"
+    }
+  }
+}

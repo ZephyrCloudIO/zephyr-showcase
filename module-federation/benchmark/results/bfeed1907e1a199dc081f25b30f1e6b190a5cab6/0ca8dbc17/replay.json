@@ -1,0 +1,913 @@
+{
+  "scope": "local-paired-replay",
+  "hostSource": "ad0f310ad5a4f1770d09acac6088dceb93ee3fea",
+  "commit": "bfeed1907e1a199dc081f25b30f1e6b190a5cab6",
+  "adapterRevision": "0ca8dbc177db0f29f5986a0d461cb6bdef3a7ba9",
+  "node": "v26.4.0",
+  "browser": "161.0.8219.4",
+  "examples": {
+    "angular-rspack": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 11,
+            "raw": 184786,
+            "gzip": 63529,
+            "brotli": 65054
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 11,
+            "raw": 184786,
+            "gzip": 63529,
+            "brotli": 65054
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 184786,
+            "gzip": 63529,
+            "brotli": 65054
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 184786,
+          "gzip": 63529,
+          "brotli": 65054
+        },
+        "parity": [
+          {
+            "markup": "bf6e811582577bc8cf565a2b7d13185384252cc00f7e4c503e6d4392ebd9f2c3",
+            "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+          },
+          {
+            "markup": "79cd29b5530da191491ce3c2550b730e167c76f033a5f643158f412c3e4000f7",
+            "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+          }
+        ],
+        "hash": "7cc206e26d14ec875d6436f3ac51786656dc20425afb86b6ba61c5b87b699861"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 10,
+            "raw": 185236,
+            "gzip": 63658,
+            "brotli": 65168
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 185236,
+            "gzip": 63658,
+            "brotli": 65168
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 185236,
+            "gzip": 63658,
+            "brotli": 65168
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 185236,
+          "gzip": 63658,
+          "brotli": 65168
+        },
+        "parity": [
+          {
+            "markup": "bf6e811582577bc8cf565a2b7d13185384252cc00f7e4c503e6d4392ebd9f2c3",
+            "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+          },
+          {
+            "markup": "79cd29b5530da191491ce3c2550b730e167c76f033a5f643158f412c3e4000f7",
+            "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+          }
+        ],
+        "hash": "5fc937d6d2c6458afe9c43fb5023c968e6fdf50e4becdaabe06c0d6ac70d938b"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    },
+    "angular-vite": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 11,
+            "raw": 185609,
+            "gzip": 63738,
+            "brotli": 65264
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 11,
+            "raw": 185609,
+            "gzip": 63738,
+            "brotli": 65264
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 185609,
+            "gzip": 63738,
+            "brotli": 65264
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 185609,
+          "gzip": 63738,
+          "brotli": 65264
+        },
+        "parity": [
+          {
+            "markup": "fe092ac4993a9a64de6cf16d3fe9bec0bd338a80feca9d0cb9b9baaf51ba3bd0",
+            "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+          },
+          {
+            "markup": "fd6146926d5cb6d803c3602479295cfba84ca5798916cce67ee876d5e0d2385e",
+            "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+          }
+        ],
+        "hash": "be056070a43176b6de6c3d4f7bf2a96badbd52180d80b3a2579b35e29a97de33"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 10,
+            "raw": 186022,
+            "gzip": 63901,
+            "brotli": 65315
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 186022,
+            "gzip": 63901,
+            "brotli": 65315
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 186022,
+            "gzip": 63901,
+            "brotli": 65315
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15407,
+            "gzip": 4329,
+            "brotli": 4481
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 186022,
+          "gzip": 63901,
+          "brotli": 65315
+        },
+        "parity": [
+          {
+            "markup": "fe092ac4993a9a64de6cf16d3fe9bec0bd338a80feca9d0cb9b9baaf51ba3bd0",
+            "pixels": "27b8fe51c90ef2dcd25f9893b5b6decb4aa50e4575c9659b3af6089903666589"
+          },
+          {
+            "markup": "fd6146926d5cb6d803c3602479295cfba84ca5798916cce67ee876d5e0d2385e",
+            "pixels": "c0a3124ab36791c5f63ef8e0bb5c23c93ae182dd654a99705b197f951feaa0a2"
+          }
+        ],
+        "hash": "ec2e4007c3d5aa10da4f6a0cfb38fef262dd0ced6ef3ecad7e34143664ed08c1"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    },
+    "react-rsbuild": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 249879,
+            "gzip": 78808,
+            "brotli": 78521
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 249919,
+            "gzip": 78868,
+            "brotli": 78565
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 250016,
+            "gzip": 78979,
+            "brotli": 78654
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 250016,
+          "gzip": 78979,
+          "brotli": 78654
+        },
+        "parity": [
+          {
+            "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "b485800f9910871319f43f44ae2fe9a7900d08526dc07c7bcbddcd56c41a9c5f"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 250253,
+            "gzip": 78918,
+            "brotli": 78617
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 250293,
+            "gzip": 78978,
+            "brotli": 78661
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 250390,
+            "gzip": 79090,
+            "brotli": 78750
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4371,
+            "brotli": 4508
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 250390,
+          "gzip": 79090,
+          "brotli": 78750
+        },
+        "parity": [
+          {
+            "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "36473f64f761cbd2bb0732138c24c4046286f92daed8e6f35ab2a20848569011"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    },
+    "react-vite-rspack-webpack": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 240606,
+            "gzip": 76058,
+            "brotli": 76067
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 241535,
+            "gzip": 76553,
+            "brotli": 76532
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 241535,
+            "gzip": 76553,
+            "brotli": 76532
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 241535,
+          "gzip": 76553,
+          "brotli": 76532
+        },
+        "parity": [
+          {
+            "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+            "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+          },
+          {
+            "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+            "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+          }
+        ],
+        "hash": "406c38f5bc6d8c90a9e6c6fae3863a27323bb87dd839cffe12f69be941d5d023"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 240480,
+            "gzip": 76080,
+            "brotli": 76164
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 241409,
+            "gzip": 76575,
+            "brotli": 76629
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 241409,
+            "gzip": 76575,
+            "brotli": 76629
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15149,
+            "gzip": 4267,
+            "brotli": 4416
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 241409,
+          "gzip": 76575,
+          "brotli": 76629
+        },
+        "parity": [
+          {
+            "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+            "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+          },
+          {
+            "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+            "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+          }
+        ],
+        "hash": "70243e5e69ffb9cbce8041e09575681dbc3521b0456889746f9666271ed91796"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    },
+    "react-webpack": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 249401,
+            "gzip": 78661,
+            "brotli": 78473
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 249437,
+            "gzip": 78717,
+            "brotli": 78513
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 249437,
+            "gzip": 78717,
+            "brotli": 78513
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 249437,
+          "gzip": 78717,
+          "brotli": 78513
+        },
+        "parity": [
+          {
+            "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "d0bcb3e5415a38001b6955dbcee245fac902aea33b1e34b2c5bf905dc606c7e2"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 250064,
+            "gzip": 78776,
+            "brotli": 78574
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 250100,
+            "gzip": 78832,
+            "brotli": 78614
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 250100,
+            "gzip": 78832,
+            "brotli": 78614
+          },
+          "css": {
+            "requests": 1,
+            "raw": 15479,
+            "gzip": 4377,
+            "brotli": 4508
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 250100,
+          "gzip": 78832,
+          "brotli": 78614
+        },
+        "parity": [
+          {
+            "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "cf5e2125987ca132b3a112ee7460a09700ca24f68f2353794ec72139c598e92a"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    },
+    "ssr-runtime-remotes": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 11,
+            "raw": 247111,
+            "gzip": 78001,
+            "brotli": 77906
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 11,
+            "raw": 247111,
+            "gzip": 78001,
+            "brotli": 77906
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 247111,
+            "gzip": 78001,
+            "brotli": 77906
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 247111,
+          "gzip": 78001,
+          "brotli": 77906
+        },
+        "parity": [
+          {
+            "markup": "724be93cb7436620c0ce1eaec0f7f2ba408452c4e801081a96b2a9aea8879645",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "3055e32435cbdc4e8b95858ebfc76bef96d95499cd13396dfaf2f83d9531c0fa",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "ec6257f1fa1a36248bcf26ba6547b194245202987352aa5b93921424009c503e"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 7,
+            "raw": 251123,
+            "gzip": 79202,
+            "brotli": 79034
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 7,
+            "raw": 251123,
+            "gzip": 79202,
+            "brotli": 79034
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 7,
+            "raw": 251123,
+            "gzip": 79202,
+            "brotli": 79034
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16404,
+            "gzip": 4498,
+            "brotli": 4668
+          }
+        },
+        "allJS": {
+          "requests": 7,
+          "raw": 251123,
+          "gzip": 79202,
+          "brotli": 79034
+        },
+        "parity": [
+          {
+            "markup": "724be93cb7436620c0ce1eaec0f7f2ba408452c4e801081a96b2a9aea8879645",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "3055e32435cbdc4e8b95858ebfc76bef96d95499cd13396dfaf2f83d9531c0fa",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        ],
+        "hash": "94829507c657d3cfbe786846b880aba6602b9bf9de5f67902d6d5d42f134f745"
+      },
+      "remaining": {
+        "initial": 739,
+        "checkout": 739
+      }
+    },
+    "tanstack-router-rsbuild": {
+      "compiler": "esbuild@0.28.2+rolldown@1.5.1",
+      "native": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 329615,
+            "gzip": 106145,
+            "brotli": 106516
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4543,
+            "brotli": 4711
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 329651,
+            "gzip": 106201,
+            "brotli": 106556
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4543,
+            "brotli": 4711
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 11,
+            "raw": 330463,
+            "gzip": 106555,
+            "brotli": 106880
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4543,
+            "brotli": 4711
+          }
+        },
+        "allJS": {
+          "requests": 11,
+          "raw": 330463,
+          "gzip": 106555,
+          "brotli": 106880
+        },
+        "parity": [
+          {
+            "markup": "2d480a903b51724cf4a216b267706f8c9fd0dd04e2493b31e0566df3525f8a50",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "941386346d022a380304dec871dc3ff7d2262494b3fc213029315aed9432c24f",
+            "pixels": "7377b7a0193e092cc12b1d4625d423c00e59986f1e9fe2b47eb36ccfd9433ae5"
+          }
+        ],
+        "hash": "56d7b85a7bd38b4b02df870525232e53ce8f25e9f451f658b97c528a41d0a793"
+      },
+      "linked": {
+        "initial": {
+          "js": {
+            "requests": 9,
+            "raw": 330406,
+            "gzip": 106342,
+            "brotli": 106697
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4548,
+            "brotli": 4704
+          }
+        },
+        "checkout": {
+          "js": {
+            "requests": 10,
+            "raw": 330442,
+            "gzip": 106398,
+            "brotli": 106737
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4548,
+            "brotli": 4704
+          }
+        },
+        "inspector": {
+          "js": {
+            "requests": 10,
+            "raw": 330442,
+            "gzip": 106398,
+            "brotli": 106737
+          },
+          "css": {
+            "requests": 1,
+            "raw": 16333,
+            "gzip": 4548,
+            "brotli": 4704
+          }
+        },
+        "allJS": {
+          "requests": 10,
+          "raw": 330442,
+          "gzip": 106398,
+          "brotli": 106737
+        },
+        "parity": [
+          {
+            "markup": "2d480a903b51724cf4a216b267706f8c9fd0dd04e2493b31e0566df3525f8a50",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          {
+            "markup": "941386346d022a380304dec871dc3ff7d2262494b3fc213029315aed9432c24f",
+            "pixels": "7377b7a0193e092cc12b1d4625d423c00e59986f1e9fe2b47eb36ccfd9433ae5"
+          }
+        ],
+        "hash": "450ac1a6a8a40ab1a3a97026508bf4e93c6befe84dbb6853300f801033f0b7fe"
+      },
+      "remaining": {
+        "initial": 0,
+        "checkout": 0
+      }
+    }
+  }
+}

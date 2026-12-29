@@ -1,0 +1,29 @@
+{
+  "url": "https://zackary-chapple-46925-ssr-store-host-benchmark-ad-9105fbddf-ze.zephyrcloud.app",
+  "builds": {
+    "catalog": {
+      "url": "https://zackary-chapple-46917-ssr-store-catalog-benchmark-bc23ec4f3-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-catalog.benchmark-ad0f310.zephyrcloudio"
+    },
+    "product": {
+      "url": "https://zackary-chapple-46923-ssr-store-product-benchmark-f4efece74-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-product.benchmark-ad0f310.zephyrcloudio"
+    },
+    "checkout": {
+      "url": "https://zackary-chapple-46919-ssr-store-checkout-benchmar-7db27cdb0-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-checkout.benchmark-ad0f310.zephyrcloudio"
+    },
+    "account": {
+      "url": "https://zackary-chapple-46916-ssr-store-account-benchmark-975457de1-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-account.benchmark-ad0f310.zephyrcloudio"
+    },
+    "design": {
+      "url": "https://zackary-chapple-46921-ssr-store-design-system-ben-b45cb661b-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-design-system.benchmark-ad0f310.zephyrcloudio"
+    },
+    "candidate": {
+      "url": "https://zackary-chapple-46922-ssr-store-product-benchmark-583db726a-ze.zephyrcloud.app",
+      "applicationUid": "ssr-store-product.benchmark-ad0f310.zephyrcloudio"
+    }
+  }
+}

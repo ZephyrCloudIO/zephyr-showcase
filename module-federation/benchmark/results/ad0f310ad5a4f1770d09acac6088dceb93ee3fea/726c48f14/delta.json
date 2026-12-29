@@ -1,0 +1,309 @@
+{
+  "records": [
+    {
+      "title": "Angular \u00b7 Rspack",
+      "app": "angular-rspack",
+      "before": 380939,
+      "after": 378111,
+      "native": 67457,
+      "refs": {
+        "rspack": 67457
+      },
+      "initial": [
+        380939,
+        378111
+      ],
+      "initialNative": 67457,
+      "requests": [
+        15,
+        9
+      ],
+      "totalRequests": [
+        38,
+        32
+      ],
+      "eliminated": 6,
+      "helpers": 0
+    },
+    {
+      "title": "Angular \u00b7 Vite",
+      "app": "angular-vite",
+      "before": 338148,
+      "after": 337109,
+      "native": 65864,
+      "refs": {
+        "vite": 65864
+      },
+      "initial": [
+        338148,
+        337109
+      ],
+      "initialNative": 65864,
+      "requests": [
+        15,
+        9
+      ],
+      "totalRequests": [
+        39,
+        34
+      ],
+      "eliminated": 6,
+      "helpers": 0
+    },
+    {
+      "title": "React \u00b7 Rsbuild",
+      "app": "react-rsbuild",
+      "before": 88497,
+      "after": 86482,
+      "native": 82402,
+      "refs": {
+        "rsbuild": 82402
+      },
+      "initial": [
+        88303,
+        86482
+      ],
+      "initialNative": 81893,
+      "requests": [
+        12,
+        7
+      ],
+      "totalRequests": [
+        39,
+        37
+      ],
+      "eliminated": 5,
+      "helpers": 6
+    },
+    {
+      "title": "React mixed",
+      "app": "react-vite-rspack-webpack",
+      "before": 87281,
+      "after": 86671,
+      "native": 78014,
+      "refs": {
+        "vite": 78014,
+        "rspack": 78155,
+        "webpack": 84435
+      },
+      "initial": [
+        86662,
+        86052
+      ],
+      "initialNative": 77553,
+      "requests": [
+        13,
+        13
+      ],
+      "totalRequests": [
+        40,
+        41
+      ],
+      "eliminated": 0,
+      "helpers": 4
+    },
+    {
+      "title": "React \u00b7 Webpack",
+      "app": "react-webpack",
+      "before": 88267,
+      "after": 86130,
+      "native": 79276,
+      "refs": {
+        "webpack": 79276
+      },
+      "initial": [
+        88073,
+        86130
+      ],
+      "initialNative": 78749,
+      "requests": [
+        13,
+        6
+      ],
+      "totalRequests": [
+        40,
+        35
+      ],
+      "eliminated": 7,
+      "helpers": 5
+    },
+    {
+      "title": "React SSR",
+      "app": "ssr-runtime-remotes",
+      "before": 88152,
+      "after": 86441,
+      "native": 74463,
+      "refs": {
+        "vite": 74463
+      },
+      "initial": [
+        88152,
+        86441
+      ],
+      "initialNative": 74463,
+      "requests": [
+        15,
+        10
+      ],
+      "totalRequests": [
+        41,
+        41
+      ],
+      "eliminated": 5,
+      "helpers": 5
+    },
+    {
+      "title": "TanStack Router",
+      "app": "tanstack-router-rsbuild",
+      "before": 150002,
+      "after": 148260,
+      "native": 111759,
+      "refs": {
+        "rsbuild": 111759
+      },
+      "initial": [
+        149808,
+        148260
+      ],
+      "initialNative": 111241,
+      "requests": [
+        15,
+        10
+      ],
+      "totalRequests": [
+        46.5,
+        39
+      ],
+      "eliminated": 5,
+      "helpers": 5
+    }
+  ],
+  "timings": [
+    [
+      [
+        1252.5999999642372,
+        1109.550000011921
+      ],
+      [
+        1376,
+        1342
+      ],
+      [
+        49.96,
+        40.5535
+      ],
+      [
+        84.5,
+        84.84999996423721
+      ]
+    ],
+    [
+      [
+        1699.949999988079,
+        1710.25
+      ],
+      [
+        1534,
+        1490
+      ],
+      [
+        47.6775,
+        48.3405
+      ],
+      [
+        85.34999996423721,
+        85.44999998807907
+      ]
+    ],
+    [
+      [
+        1474.0499999523163,
+        1500.1499999761581
+      ],
+      [
+        1210,
+        1290
+      ],
+      [
+        29.084000000000003,
+        26.46
+      ],
+      [
+        67.29999995231628,
+        66.94999998807907
+      ]
+    ],
+    [
+      [
+        1621.949999988079,
+        1342.7500000596046
+      ],
+      [
+        1558,
+        1196
+      ],
+      [
+        28.787,
+        30.808
+      ],
+      [
+        67.10000002384186,
+        67.44999998807907
+      ]
+    ],
+    [
+      [
+        1069.3999999761581,
+        1033.6499999761581
+      ],
+      [
+        1136,
+        1208
+      ],
+      [
+        26.0125,
+        35.1485
+      ],
+      [
+        66.95000004768372,
+        67.84999996423721
+      ]
+    ],
+    [
+      [
+        827.3000000119209,
+        916.4999999403954
+      ],
+      [
+        772,
+        882
+      ],
+      [
+        16.461,
+        18.283
+      ],
+      [
+        67.5,
+        67.40000003576279
+      ]
+    ],
+    [
+      [
+        1571.300000011921,
+        1347.3499999642372
+      ],
+      [
+        1552,
+        1308
+      ],
+      [
+        34.372,
+        33.771
+      ],
+      [
+        67.44999998807907,
+        67.69999998807907
+      ]
+    ]
+  ]
+}

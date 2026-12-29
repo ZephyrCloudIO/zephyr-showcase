@@ -1,0 +1,121 @@
+{
+  "angular-rspack": {
+    "rspack": {
+      "Entry": 58953,
+      "Features": 8504,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 336908,
+      "Features": 44031,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 42912,
+      "Entry": 335199,
+      "Router chunk": 0
+    }
+  },
+  "angular-vite": {
+    "vite": {
+      "Entry": 57570,
+      "Features": 8294,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 300809,
+      "Features": 37339,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 36244,
+      "Entry": 300865,
+      "Router chunk": 0
+    }
+  },
+  "react-rsbuild": {
+    "rsbuild": {
+      "Entry": 78231,
+      "Features": 4171,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 81507,
+      "Features": 6990,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 5051,
+      "Entry": 81431,
+      "Router chunk": 0
+    }
+  },
+  "react-vite-rspack-webpack": {
+    "vite": {
+      "Entry": 74076,
+      "Features": 3938,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 79925,
+      "Features": 7356,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 6479,
+      "Entry": 80192,
+      "Router chunk": 0
+    }
+  },
+  "react-webpack": {
+    "webpack": {
+      "Entry": 74844,
+      "Features": 4432,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 80844,
+      "Features": 7423,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 5156,
+      "Entry": 80974,
+      "Router chunk": 0
+    }
+  },
+  "ssr-runtime-remotes": {
+    "vite": {
+      "Entry": 74463,
+      "Features": 0,
+      "Router chunk": 0
+    },
+    "composed": {
+      "Entry": 79472,
+      "Features": 8680,
+      "Router chunk": 0
+    },
+    "optimized": {
+      "Features": 6734,
+      "Entry": 79707,
+      "Router chunk": 0
+    }
+  },
+  "tanstack-router-rsbuild": {
+    "rsbuild": {
+      "Router chunk": 33665,
+      "Entry": 73205,
+      "Features": 4889
+    },
+    "composed": {
+      "Entry": 82151,
+      "Router chunk": 60030,
+      "Features": 7821
+    },
+    "optimized": {
+      "Features": 5924,
+      "Router chunk": 60030,
+      "Entry": 82306
+    }
+  }
+}

@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - id: list
         run: |
-          examples=$(git ls-files ':(glob)*/*/package.json' ':!packages' | xargs -n1 dirname | jq -Rnc '[inputs]')
+          examples=$(git ls-files ':(glob)*/*/package.json' ':(glob)module-federation/baseline/*/package.json' ':!packages' | xargs -n1 dirname | jq -Rnc '[inputs]')
           echo "examples=$examples" | tee -a "$GITHUB_OUTPUT"
           # The version this repository uses, and the version a new user gets.
           jq -c '"pnpm=" + ([.packageManager, "pnpm@latest"] | tojson)' -r package.json | tee -a "$GITHUB_OUTPUT"
