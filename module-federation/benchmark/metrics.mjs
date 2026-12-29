@@ -1,4 +1,6 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 // Compress the decoded body of each response separately, including lazy chunks.
@@ -16,12 +18,31 @@ export function sizes(bodies) {
   return totals;
 }
 
-export async function observe(page) {
+export function verifyLinkedResponse(linked, address, body) {
+  const url = new URL(address);
+  assert.equal(url.origin, linked.client);
+  const expected = linked.release.files[url.pathname.slice(1)];
+  assert.equal(
+    createHash('sha256').update(body).digest('hex'),
+    expected,
+    'Unexpected linked response ' + url.pathname
+  );
+}
+
+export async function observe(page, linked) {
   const client = await page.context().newCDPSession(page);
   await client.send('Network.enable');
   await client.send('Performance.enable');
   const entries = new Map();
   const errors = [];
+  const pending = new Map();
+  client.on('Network.requestWillBeSent', ({ requestId, request }) => {
+    if (request.url.startsWith('http')) pending.set(requestId, request.url);
+  });
+  client.on('Network.loadingFailed', ({ requestId, errorText }) => {
+    if (pending.has(requestId)) errors.push(pending.get(requestId) + ' ' + errorText);
+    pending.delete(requestId);
+  });
   page.on('pageerror', error => errors.push(error.message));
   page.on('requestfailed', request => errors.push(request.url()));
   await page.addInitScript(() => {
@@ -41,11 +62,22 @@ export async function observe(page) {
     entries.set(requestId, { kind, url: response.url });
   });
   client.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
+    pending.delete(requestId);
     const entry = entries.get(requestId);
     if (entry) entry.transfer = encodedDataLength;
   });
   return async function sample() {
     await page.waitForLoadState('networkidle');
+    // The document can already be idle when checkout starts new requests.
+    // Keep collecting CDP events until all transfers have a final byte count.
+    const deadline = performance.now() + 15000;
+    while (pending.size && !errors.length) {
+      assert(
+        performance.now() < deadline,
+        'Unfinished response ' + [...pending.values()].join(', ')
+      );
+      await delay(10);
+    }
     assert.deepEqual(errors, [], 'Page or network failure: ' + errors.join(', '));
     const entriesAtCutoff = [...entries];
     const { metrics } = await client.send('Performance.getMetrics');
@@ -61,6 +93,7 @@ export async function observe(page) {
       if (!entry.body) {
         const { body, base64Encoded } = await client.send('Network.getResponseBody', { requestId });
         entry.body = Buffer.from(body, base64Encoded ? 'base64' : 'utf8');
+        if (linked) verifyLinkedResponse(linked, entry.url, entry.body);
       }
       bodies[entry.kind].push(entry.body);
     }

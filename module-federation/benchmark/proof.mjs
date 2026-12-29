@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { examples, modes, ssr } from './matrix.mjs';
+import { examples, modes, router, ssr } from './matrix.mjs';
 import { checkComposition } from './adapters/with-tap.mjs';
 
 export function origin(value) {
@@ -21,6 +21,7 @@ export function validateMatrix(index, commit, publicOnly = false) {
   assert.match(commit, /^[a-f0-9]{40}$/);
   assert.equal(index.commit, commit, 'Preview index is stale');
   const seen = new Set();
+  const linked = Object.keys(examples).filter(name => index.examples[name]?.composed?.release);
   for (const name of Object.keys(examples)) {
     const row = index.examples[name];
     for (const mode of modes(name, publicOnly)) {
@@ -37,6 +38,9 @@ export function validateMatrix(index, commit, publicOnly = false) {
     for (const remote of remotes) validateBuild(remote, commit);
     assert.equal(new Set(remotes.map(r => r.snapshot)).size, remotes.length);
     if (!publicOnly) checkComposition(row.composed, row.classic);
+  }
+  if (!publicOnly && linked.length) {
+    assert.equal(linked.length, Object.keys(examples).length, 'Mixed composition strategies');
   }
 }
 
@@ -62,9 +66,39 @@ export function verifyRequests(mode, pin, urls, complete = true) {
   if (pin.client) assert(seen.has(pin.client), 'Missing pinned client');
 }
 
+// Deployment metadata is outside the browser journey. Never retry an HTTP
+// response, invalid contents, or a browser visit.
+export async function readMetadata(url, request = fetch) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await request(url, { redirect: 'error' });
+    } catch (error) {
+      const code = error.cause?.code;
+      if (
+        attempt === 3 ||
+        ![
+          'UND_ERR_CONNECT_TIMEOUT',
+          'ETIMEDOUT',
+          'ECONNRESET',
+          'UND_ERR_SOCKET',
+          'EAI_AGAIN',
+        ].includes(code)
+      )
+        throw error;
+      console.warn('Retrying metadata request', url, code, attempt);
+    }
+  }
+}
+
 export async function verifyManifest(name, mode, pin) {
   const client = pin.client ?? pin.url;
-  const response = await fetch(origin(client) + '/zephyr-manifest.json', { redirect: 'error' });
+  if (mode === 'composed' && pin.release) {
+    const response = await readMetadata(origin(client) + '/release.json');
+    assert(response.ok, 'Cannot fetch linked release manifest');
+    assert.deepEqual(await response.json(), pin.release);
+    return;
+  }
+  const response = await readMetadata(origin(client) + '/zephyr-manifest.json');
   assert(response.ok, 'Cannot read Zephyr manifest for ' + client);
   const { zeVars, dependencies } = await response.json();
   assert(
@@ -81,4 +115,22 @@ export async function verifyManifest(name, mode, pin) {
       'Host did not pin these remotes'
     );
   }
+}
+
+// Only the TanStack inspector reads the host manifest as data after checkout.
+// Require the exact classic response. Continue to reject every runtime entry.
+export function verifyInspector(name, mode, pin, before, after, manifest) {
+  if (name !== router || mode !== 'composed') return verifyRequests(mode, pin, after);
+  verifyRequests(mode, pin, before);
+  const url = pin.url + '/mf-manifest.json';
+  assert.equal(after.filter(value => value === url).length, 1, 'Inspector must read one manifest');
+  assert(
+    manifest?.actual?.length && manifest.actual.equals(manifest.expected),
+    'Inspector manifest differs from the pinned host'
+  );
+  verifyRequests(
+    mode,
+    pin,
+    after.filter(value => value !== url)
+  );
 }

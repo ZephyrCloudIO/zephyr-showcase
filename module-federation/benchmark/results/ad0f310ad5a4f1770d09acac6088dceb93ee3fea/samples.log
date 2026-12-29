@@ -1,0 +1,305 @@
+PASS angular-rspack rspack
+PASS angular-rspack classic
+PASS angular-rspack composed
+PASS angular-vite vite
+PASS angular-vite classic
+PASS angular-vite composed
+PASS react-rsbuild rsbuild
+PASS react-rsbuild classic
+PASS react-rsbuild composed
+PASS react-vite-rspack-webpack vite
+PASS react-vite-rspack-webpack rspack
+PASS react-vite-rspack-webpack webpack
+PASS react-vite-rspack-webpack classic
+PASS react-vite-rspack-webpack composed
+PASS react-webpack webpack
+PASS react-webpack classic
+PASS react-webpack composed
+PASS ssr-runtime-remotes vite
+PASS ssr-runtime-remotes classic
+PASS ssr-runtime-remotes composed
+PASS tanstack-router-rsbuild rsbuild
+PASS tanstack-router-rsbuild classic
+PASS tanstack-router-rsbuild composed
+sample angular-rspack rspack 0 67457 67457
+sample angular-rspack classic 0 390576 390576
+sample angular-rspack composed 0 380939 380939
+sample angular-rspack classic 1 390576 390576
+sample angular-rspack composed 1 380939 380939
+sample angular-rspack rspack 1 67457 67457
+sample angular-rspack composed 2 380939 380939
+sample angular-rspack rspack 2 67457 67457
+sample angular-rspack classic 2 390576 390576
+sample angular-rspack rspack 3 67457 67457
+sample angular-rspack classic 3 390576 390576
+sample angular-rspack composed 3 380939 380939
+sample angular-rspack classic 4 390576 390576
+sample angular-rspack composed 4 380939 380939
+sample angular-rspack rspack 4 67457 67457
+sample angular-rspack composed 5 380939 380939
+sample angular-rspack rspack 5 67457 67457
+sample angular-rspack classic 5 390576 390576
+sample angular-vite vite 0 65864 65864
+sample angular-vite classic 0 416234 416234
+sample angular-vite composed 0 338148 338148
+sample angular-vite classic 1 416234 416234
+sample angular-vite composed 1 338148 338148
+sample angular-vite vite 1 65864 65864
+sample angular-vite composed 2 338148 338148
+sample angular-vite vite 2 65864 65864
+sample angular-vite classic 2 416234 416234
+sample angular-vite vite 3 65864 65864
+sample angular-vite classic 3 416234 416234
+sample angular-vite composed 3 338148 338148
+sample angular-vite classic 4 416234 416234
+sample angular-vite composed 4 338148 338148
+sample angular-vite vite 4 65864 65864
+sample angular-vite composed 5 338148 338148
+sample angular-vite vite 5 65864 65864
+sample angular-vite classic 5 416234 416234
+Reused completed rotation angular-rspack
+Reused completed rotation angular-vite
+Begin react-rsbuild rsbuild 0
+sample react-rsbuild rsbuild 0 81893 82402
+Begin react-rsbuild classic 0
+sample react-rsbuild classic 0 298110 298869
+Begin react-rsbuild composed 0
+sample react-rsbuild composed 0 88303 88497
+Begin react-rsbuild classic 1
+sample react-rsbuild classic 1 298110 298869
+Begin react-rsbuild composed 1
+sample react-rsbuild composed 1 88303 88497
+Begin react-rsbuild rsbuild 1
+sample react-rsbuild rsbuild 1 81893 82402
+Begin react-rsbuild composed 2
+sample react-rsbuild composed 2 88303 88497
+Begin react-rsbuild rsbuild 2
+sample react-rsbuild rsbuild 2 81893 82402
+Begin react-rsbuild classic 2
+sample react-rsbuild classic 2 298110 298869
+Begin react-rsbuild rsbuild 3
+sample react-rsbuild rsbuild 3 81893 82402
+Begin react-rsbuild classic 3
+sample react-rsbuild classic 3 298110 298869
+Begin react-rsbuild composed 3
+sample react-rsbuild composed 3 88303 88497
+Begin react-rsbuild classic 4
+sample react-rsbuild classic 4 298110 298869
+Begin react-rsbuild composed 4
+sample react-rsbuild composed 4 88303 88497
+Begin react-rsbuild rsbuild 4
+sample react-rsbuild rsbuild 4 81893 82402
+Begin react-rsbuild composed 5
+sample react-rsbuild composed 5 88303 88497
+Begin react-rsbuild rsbuild 5
+sample react-rsbuild rsbuild 5 81893 82402
+Begin react-rsbuild classic 5
+sample react-rsbuild classic 5 298110 298869
+Begin react-vite-rspack-webpack vite 0
+sample react-vite-rspack-webpack vite 0 77553 78014
+Begin react-vite-rspack-webpack rspack 0
+sample react-vite-rspack-webpack rspack 0 77634 78155
+Begin react-vite-rspack-webpack webpack 0
+sample react-vite-rspack-webpack webpack 0 83901 84435
+Begin react-vite-rspack-webpack classic 0
+sample react-vite-rspack-webpack classic 0 301322 303360
+Begin react-vite-rspack-webpack composed 0
+sample react-vite-rspack-webpack composed 0 86662 87281
+Begin react-vite-rspack-webpack rspack 1
+sample react-vite-rspack-webpack rspack 1 77634 78155
+Begin react-vite-rspack-webpack webpack 1
+sample react-vite-rspack-webpack webpack 1 83901 84435
+Begin react-vite-rspack-webpack classic 1
+sample react-vite-rspack-webpack classic 1 301322 303360
+Begin react-vite-rspack-webpack composed 1
+sample react-vite-rspack-webpack composed 1 86662 87281
+Begin react-vite-rspack-webpack vite 1
+sample react-vite-rspack-webpack vite 1 77553 78014
+Begin react-vite-rspack-webpack webpack 2
+sample react-vite-rspack-webpack webpack 2 83901 84435
+Begin react-vite-rspack-webpack classic 2
+sample react-vite-rspack-webpack classic 2 301322 303360
+Begin react-vite-rspack-webpack composed 2
+sample react-vite-rspack-webpack composed 2 86662 87281
+Begin react-vite-rspack-webpack vite 2
+sample react-vite-rspack-webpack vite 2 77553 78014
+Begin react-vite-rspack-webpack rspack 2
+sample react-vite-rspack-webpack rspack 2 77634 78155
+Begin react-vite-rspack-webpack classic 3
+sample react-vite-rspack-webpack classic 3 301322 303360
+Begin react-vite-rspack-webpack composed 3
+sample react-vite-rspack-webpack composed 3 86662 87281
+Begin react-vite-rspack-webpack vite 3
+sample react-vite-rspack-webpack vite 3 77553 78014
+Begin react-vite-rspack-webpack rspack 3
+sample react-vite-rspack-webpack rspack 3 77634 78155
+Begin react-vite-rspack-webpack webpack 3
+sample react-vite-rspack-webpack webpack 3 83901 84435
+Begin react-vite-rspack-webpack composed 4
+sample react-vite-rspack-webpack composed 4 86662 87281
+Begin react-vite-rspack-webpack vite 4
+sample react-vite-rspack-webpack vite 4 77553 78014
+Begin react-vite-rspack-webpack rspack 4
+sample react-vite-rspack-webpack rspack 4 77634 78155
+Begin react-vite-rspack-webpack webpack 4
+sample react-vite-rspack-webpack webpack 4 83901 84435
+Begin react-vite-rspack-webpack classic 4
+sample react-vite-rspack-webpack classic 4 301322 303360
+Begin react-vite-rspack-webpack vite 5
+sample react-vite-rspack-webpack vite 5 77553 78014
+Begin react-vite-rspack-webpack rspack 5
+sample react-vite-rspack-webpack rspack 5 77634 78155
+Begin react-vite-rspack-webpack webpack 5
+sample react-vite-rspack-webpack webpack 5 83901 84435
+Begin react-vite-rspack-webpack classic 5
+sample react-vite-rspack-webpack classic 5 301322 303360
+Begin react-vite-rspack-webpack composed 5
+sample react-vite-rspack-webpack composed 5 86662 87281
+Begin react-vite-rspack-webpack rspack 6
+sample react-vite-rspack-webpack rspack 6 77634 78155
+Begin react-vite-rspack-webpack webpack 6
+sample react-vite-rspack-webpack webpack 6 83901 84435
+Begin react-vite-rspack-webpack classic 6
+sample react-vite-rspack-webpack classic 6 301322 303360
+Begin react-vite-rspack-webpack composed 6
+sample react-vite-rspack-webpack composed 6 86662 87281
+Begin react-vite-rspack-webpack vite 6
+sample react-vite-rspack-webpack vite 6 77553 78014
+Begin react-vite-rspack-webpack webpack 7
+sample react-vite-rspack-webpack webpack 7 83901 84435
+Begin react-vite-rspack-webpack classic 7
+sample react-vite-rspack-webpack classic 7 301322 303360
+Begin react-vite-rspack-webpack composed 7
+sample react-vite-rspack-webpack composed 7 86662 87281
+Begin react-vite-rspack-webpack vite 7
+sample react-vite-rspack-webpack vite 7 77553 78014
+Begin react-vite-rspack-webpack rspack 7
+sample react-vite-rspack-webpack rspack 7 77634 78155
+Begin react-vite-rspack-webpack classic 8
+sample react-vite-rspack-webpack classic 8 301322 303360
+Begin react-vite-rspack-webpack composed 8
+sample react-vite-rspack-webpack composed 8 86662 87281
+Begin react-vite-rspack-webpack vite 8
+sample react-vite-rspack-webpack vite 8 77553 78014
+Begin react-vite-rspack-webpack rspack 8
+sample react-vite-rspack-webpack rspack 8 77634 78155
+Begin react-vite-rspack-webpack webpack 8
+sample react-vite-rspack-webpack webpack 8 83901 84435
+Begin react-vite-rspack-webpack composed 9
+sample react-vite-rspack-webpack composed 9 86662 87281
+Begin react-vite-rspack-webpack vite 9
+sample react-vite-rspack-webpack vite 9 77553 78014
+Begin react-vite-rspack-webpack rspack 9
+sample react-vite-rspack-webpack rspack 9 77634 78155
+Begin react-vite-rspack-webpack webpack 9
+sample react-vite-rspack-webpack webpack 9 83901 84435
+Begin react-vite-rspack-webpack classic 9
+sample react-vite-rspack-webpack classic 9 301322 303360
+Begin react-webpack webpack 0
+sample react-webpack webpack 0 78749 79276
+Begin react-webpack classic 0
+sample react-webpack classic 0 255471 256249
+Begin react-webpack composed 0
+sample react-webpack composed 0 88073 88267
+Begin react-webpack classic 1
+sample react-webpack classic 1 255471 256249
+Begin react-webpack composed 1
+sample react-webpack composed 1 88073 88267
+Begin react-webpack webpack 1
+sample react-webpack webpack 1 78749 79276
+Begin react-webpack composed 2
+sample react-webpack composed 2 88073 88267
+Begin react-webpack webpack 2
+sample react-webpack webpack 2 78749 79276
+Begin react-webpack classic 2
+sample react-webpack classic 2 255471 256249
+Begin react-webpack webpack 3
+sample react-webpack webpack 3 78749 79276
+Begin react-webpack classic 3
+sample react-webpack classic 3 255471 256249
+Begin react-webpack composed 3
+sample react-webpack composed 3 88073 88267
+Begin react-webpack classic 4
+sample react-webpack classic 4 255471 256249
+Begin react-webpack composed 4
+sample react-webpack composed 4 88073 88267
+Begin react-webpack webpack 4
+sample react-webpack webpack 4 78749 79276
+Begin react-webpack composed 5
+sample react-webpack composed 5 88073 88267
+Begin react-webpack webpack 5
+sample react-webpack webpack 5 78749 79276
+Begin react-webpack classic 5
+sample react-webpack classic 5 255471 256249
+Begin ssr-runtime-remotes vite 0
+sample ssr-runtime-remotes vite 0 74463 74463
+Begin ssr-runtime-remotes classic 0
+sample ssr-runtime-remotes classic 0 280553 280553
+Begin ssr-runtime-remotes composed 0
+sample ssr-runtime-remotes composed 0 88152 88152
+Begin ssr-runtime-remotes classic 1
+sample ssr-runtime-remotes classic 1 280553 280553
+Begin ssr-runtime-remotes composed 1
+sample ssr-runtime-remotes composed 1 88152 88152
+Begin ssr-runtime-remotes vite 1
+sample ssr-runtime-remotes vite 1 74463 74463
+Begin ssr-runtime-remotes composed 2
+sample ssr-runtime-remotes composed 2 88152 88152
+Begin ssr-runtime-remotes vite 2
+sample ssr-runtime-remotes vite 2 74463 74463
+Begin ssr-runtime-remotes classic 2
+sample ssr-runtime-remotes classic 2 280553 280553
+Begin ssr-runtime-remotes vite 3
+sample ssr-runtime-remotes vite 3 74463 74463
+Begin ssr-runtime-remotes classic 3
+sample ssr-runtime-remotes classic 3 280553 280553
+Begin ssr-runtime-remotes composed 3
+sample ssr-runtime-remotes composed 3 88152 88152
+Begin ssr-runtime-remotes classic 4
+sample ssr-runtime-remotes classic 4 280553 280553
+Begin ssr-runtime-remotes composed 4
+sample ssr-runtime-remotes composed 4 88152 88152
+Begin ssr-runtime-remotes vite 4
+sample ssr-runtime-remotes vite 4 74463 74463
+Begin ssr-runtime-remotes composed 5
+sample ssr-runtime-remotes composed 5 88152 88152
+Begin ssr-runtime-remotes vite 5
+sample ssr-runtime-remotes vite 5 74463 74463
+Begin ssr-runtime-remotes classic 5
+sample ssr-runtime-remotes classic 5 280553 280553
+Begin tanstack-router-rsbuild rsbuild 0
+sample tanstack-router-rsbuild rsbuild 0 111241 111759
+Begin tanstack-router-rsbuild classic 0
+sample tanstack-router-rsbuild classic 0 333434 334191
+Begin tanstack-router-rsbuild composed 0
+sample tanstack-router-rsbuild composed 0 149808 150002
+Begin tanstack-router-rsbuild classic 1
+sample tanstack-router-rsbuild classic 1 333434 334191
+Begin tanstack-router-rsbuild composed 1
+sample tanstack-router-rsbuild composed 1 149808 150002
+Begin tanstack-router-rsbuild rsbuild 1
+sample tanstack-router-rsbuild rsbuild 1 111241 111759
+Begin tanstack-router-rsbuild composed 2
+sample tanstack-router-rsbuild composed 2 149808 150002
+Begin tanstack-router-rsbuild rsbuild 2
+sample tanstack-router-rsbuild rsbuild 2 111241 111759
+Begin tanstack-router-rsbuild classic 2
+sample tanstack-router-rsbuild classic 2 333434 334191
+Begin tanstack-router-rsbuild rsbuild 3
+sample tanstack-router-rsbuild rsbuild 3 111241 111759
+Begin tanstack-router-rsbuild classic 3
+sample tanstack-router-rsbuild classic 3 333434 334191
+Begin tanstack-router-rsbuild composed 3
+sample tanstack-router-rsbuild composed 3 149808 150002
+Begin tanstack-router-rsbuild classic 4
+sample tanstack-router-rsbuild classic 4 333434 334191
+Begin tanstack-router-rsbuild composed 4
+sample tanstack-router-rsbuild composed 4 149808 150002
+Begin tanstack-router-rsbuild rsbuild 4
+sample tanstack-router-rsbuild rsbuild 4 111241 111759
+Begin tanstack-router-rsbuild composed 5
+sample tanstack-router-rsbuild composed 5 149808 150002
+Begin tanstack-router-rsbuild rsbuild 5
+sample tanstack-router-rsbuild rsbuild 5 111241 111759
+Begin tanstack-router-rsbuild classic 5
+sample tanstack-router-rsbuild classic 5 333434 334191

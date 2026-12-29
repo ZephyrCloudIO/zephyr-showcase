@@ -1,0 +1,51 @@
+{
+  "angular-rspack": {
+    "checked": "2026-12-28T23:03:12.196Z",
+    "manifestHash": "d0bdef0856bd5520",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 10,
+    "verifiedFiles": 42
+  },
+  "angular-vite": {
+    "checked": "2026-12-28T23:03:13.770Z",
+    "manifestHash": "358cbd3d0575e8a4",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 10,
+    "verifiedFiles": 41
+  },
+  "react-rsbuild": {
+    "checked": "2026-12-28T23:03:15.145Z",
+    "manifestHash": "135945e00833aa9b",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 10,
+    "verifiedFiles": 41
+  },
+  "react-vite-rspack-webpack": {
+    "checked": "2026-12-28T23:03:16.519Z",
+    "manifestHash": "8229e468b9eb38d4",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 14,
+    "verifiedFiles": 45
+  },
+  "react-webpack": {
+    "checked": "2026-12-28T23:03:17.435Z",
+    "manifestHash": "45c0957dde92418e",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 8,
+    "verifiedFiles": 40
+  },
+  "ssr-runtime-remotes": {
+    "checked": "2026-12-28T23:03:18.214Z",
+    "manifestHash": "2c2cd2653020d018",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 11,
+    "verifiedFiles": 31
+  },
+  "tanstack-router-rsbuild": {
+    "checked": "2026-12-28T23:03:19.260Z",
+    "manifestHash": "40df09d6622050ba",
+    "worker": "COMPOSED-IN-WORKER",
+    "exactBundles": 12,
+    "verifiedFiles": 44
+  }
+}

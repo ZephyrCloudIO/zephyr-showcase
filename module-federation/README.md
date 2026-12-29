@@ -6,25 +6,33 @@ Teams can release storefront features independently with Module Federation. What
 
 Each cell shows initial load / cumulative through checkout in Brotli KiB. The last column compares the composed page with the monolith at both checkpoints.
 
-| Storefront | Monolith | Classic federation | Reverse tree shaking | Gap in KiB and % |
+| Storefront | Monolith | Classic federation | Release-linked JS | Gap in KiB and % |
 |---|---:|---:|---:|---:|
-| [Angular · Rspack](angular-rspack/) | — | — | — | — |
-| [Angular · Vite](angular-vite/) | — | — | — | — |
-| [React · Rsbuild](react-rsbuild/) | — | — | — | — |
-| [React · mixed bundlers](react-vite-rspack-webpack/) · Vite host | — | — | — | — |
-| ↳ [Rspack baseline](baseline/react-vite-rspack-webpack/) | — | — | — | — |
-| ↳ [Webpack baseline](baseline/react-vite-rspack-webpack/) | — | — | — | — |
-| [React · Webpack](react-webpack/) | — | — | — | — |
-| [Fastify SSR · Vite](ssr-runtime-remotes/) | — | — | — | — |
-| [TanStack Router · Rsbuild](tanstack-router-rsbuild/) | — | — | — | — |
+| [Angular · Rspack](angular-rspack/) | 65.9 / 65.9 | 381.4 / 381.4 | 61.3 / 61.3 | -4.5 KiB (-6.9%) / -4.5 KiB (-6.9%) |
+| [Angular · Vite](angular-vite/) | 64.3 / 64.3 | 406.5 / 406.5 | 61.4 / 61.4 | -3.0 KiB (-4.6%) / -3.0 KiB (-4.6%) |
+| [React · Rsbuild](react-rsbuild/) | 80.0 / 80.5 | 291.1 / 291.9 | 75.1 / 75.5 | -4.9 KiB (-6.1%) / -4.9 KiB (-6.1%) |
+| [React · mixed bundlers](react-vite-rspack-webpack/) · Vite host | 75.7 / 76.2 | 294.3 / 296.3 | 72.4 / 72.9 | -3.3 KiB (-4.3%) / -3.3 KiB (-4.3%) |
+| ↳ [Rspack baseline](baseline/react-vite-rspack-webpack/) | 75.8 / 76.3 | 294.3 / 296.3 | 72.4 / 72.9 | -3.4 KiB (-4.4%) / -3.4 KiB (-4.5%) |
+| ↳ [Webpack baseline](baseline/react-vite-rspack-webpack/) | 81.9 / 82.5 | 294.3 / 296.3 | 72.4 / 72.9 | -9.5 KiB (-11.6%) / -9.6 KiB (-11.6%) |
+| [React · Webpack](react-webpack/) | 76.9 / 77.4 | 249.5 / 250.2 | 75.1 / 75.5 | -1.8 KiB (-2.4%) / -1.9 KiB (-2.5%) |
+| [React SSR · Vite](ssr-runtime-remotes/) | 72.7 / 72.7 | 274.0 / 274.0 | 72.9 / 72.9 | +0.2 KiB (+0.2%) / +0.2 KiB (+0.2%) |
+| [TanStack Router · Rsbuild](tanstack-router-rsbuild/) | 108.6 / 109.1 | 325.6 / 326.4 | 103.7 / 104.1 | -5.0 KiB (-4.6%) / -5.0 KiB (-4.6%) |
 
-**No verified deployment results yet.** A dash means that the full preview matrix has no approved run. The previous React comparison measured two delivery modes. It did not include native monoliths. Angular and server rendering also need verification with the composer.
+**All seven storefronts stayed below 0.5% JavaScript overhead at both checkpoints.** Six delivered 2.5–6.9% less JavaScript through checkout than their primary monoliths. React SSR delivered 185 bytes more (+0.248%). The two extra mixed builds also passed. We use Vite as the primary reference because it builds the host.
+
+The [release linker](benchmark/release/) uses private ES module packs from the same federated source revision. It resolves the selected imports before final tree shaking and minification. The [previous request-time composer](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/6377520c7/) used uploaded factories. Across one checkout per store, the linked releases reduced JavaScript requests from 64 to 25. Compiler choices, chunk layout and deferred inspector code also affect the result.
+
+**Smaller JavaScript did not always mean faster startup.** Four linked storefronts took longer to become ready than their primary native builds. All seven had a lower median than classic federation. Network conditions varied substantially. The [timings and interrupted attempts](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/bb2878477/) include the ranges and failed runs.
+
+The [158 accepted cold visits](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/bb2878477/results.json) covered [23 pinned HTTPS previews](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/bb2878477/previews.json) at storefront commit `ad0f310` and linker commit `bb2878477`. The [parity check](benchmark/results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/bb2878477/parity.json) also covered the inspector and direct routes. This run cannot approve a different commit.
+
+Cloudflare Workers served the linked pages. Zephyr served the verified client files. For SSR, Workers rendered the stable product on each request with bundled server components. The timings exclude Fastify and server-side remote loading.
 
 ## What changes between builds?
 
 - **Monolith.** One application imports its features locally. The production bundler can optimize across them. The app keeps intentional lazy imports.
 - **Classic federation.** A host loads independently built catalog, product, checkout, account and design modules at runtime.
-- **Reverse tree shaking.** The edge composer uses the same host and remote snapshots. It selects the modules the page needs and serves the composed result.
+- **Reverse tree shaking.** A release job links the selected host and remote packs. Changing a remote requires a new link. Compatible host packs can be reused.
 
 The [seven standalone baselines](baseline/) use the corresponding host framework, production settings and shared dependency versions. The mixed example also builds the same source with Rspack and Webpack. Vite is its primary comparison because Vite builds the host. The server-rendered example uses the stable product for both server HTML and hydration.
 

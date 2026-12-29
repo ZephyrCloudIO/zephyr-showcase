@@ -1,0 +1,1613 @@
+{
+  "commit": "ad0f310ad5a4f1770d09acac6088dceb93ee3fea",
+  "revision": "6377520c7dbd0f36f2b697ed47b5d15714b8badf",
+  "browser": "161.0.8219.4",
+  "node": "v26.4.0",
+  "diagnostic": true,
+  "esbuild": "0.28.2",
+  "rolldown": "1.5.1",
+  "examples": {
+    "react-rsbuild": {
+      "mode": "rsbuild",
+      "inputs": {
+        "host": "zackary-chapple-46908.nl-rsbuild-host.benchmark-ad0f310.zephyrcloudio",
+        "sources": {
+          "shared/Preview.tsx": "a22318aed928be5a2c0ebf883d3c9a61ef570dd0b7266083c324e95a119f5b97",
+          "shared/contracts.ts": "daacad644728c06856018d73afe041494ec35ac11b941d8f2dcecf5a69eb9c93",
+          "shared/federation.ts": "cdf76982f96edffb77249881dffe571f41b76e59bf28d63f2e107f495b62d597",
+          "shared/rsbuild.ts": "c4ac7adab7fb6092145eb29410a3310e7a97e968d290abf9b15c944c24ecb4ca",
+          "shared/standalone.tsx": "c36c10f74fe62f4682c10f2ed034c7a602c018d9d0b6c0a07eb66b83855840fb",
+          "shared/store.css": "ae94185fc98294795035fe6160d204597fb0e54158ac6873addb7dec052fbc12",
+          "account/package.json": "016c9ac991f09e8c2bf9463aa2163020d366114e26fc7f4aa3c47614b8eb663b",
+          "account/src/Account.tsx": "e338f8812c90af2c2f8a6224dc043c53e86adfeaab0db38e0f031a6d887d05b1",
+          "catalog/package.json": "d1101b806c85bd9f868d50b8d63a11892c1437abe1c4afc1fc87b7e2eb5beee9",
+          "catalog/src/Hero.tsx": "084200ae02e201e12c68f1bfca3b1452ff9dda914d67f6b8e6f53065df2762f7",
+          "catalog/src/Catalog.tsx": "879d731bb29b4b20baceb8fbc2a880a8077a8b59e17c0cca483a3af5bf3e01cc",
+          "catalog/src/Campaign.tsx": "31f143e66c4a28bf77f194e020432cc8eb81006fe35f014ab468f955810a4e44",
+          "checkout/package.json": "d9831526f3627057d48b4a3a3ccb284d8caf82d987b4b6b8588ecff5981a9163",
+          "checkout/src/Checkout.tsx": "73d83115bf72e825f70e1d92478bf034835d1e845f8152967b83a2853a91ccb0",
+          "product/package.json": "09775c78e9fce3482358eb46ff6740b1ee8a76af8234e98663644721433577d8",
+          "product/src/ProductDetail.tsx": "0a91f079477c52fa157fc19282831c12b15e0762f752e2b1a1e3395c8991c673",
+          "product/src/Recommendations.tsx": "1de58b49b2b9f4f615c0c11d2082546a4435019bf0c228cd57ef1af9eabf73c7",
+          "provider/package.json": "3cfae4b7515a28eb472a1cc83b1d02a7bd6a09d93bb275c6e1eb687ce01acc6a",
+          "provider/src/design.tsx": "c21c934a5e5ca60673b238e26eb08cecfb3547a7237056f573e51105c82f6aec",
+          "provider-v2/package.json": "468750194f434abc755ab9f7cb777e3e70e929783da6c7154f401ec3100199ce",
+          "provider-v2/src/design.tsx": "7e484914a2793ae24a1920bf1f5f4cdf1c7507f73f8c66bffa793da8c2cd73a3",
+          "consumer/src/App.tsx": "13ecf7cee024fd6cde50cc681880666ccba4c0e67b8570cb4b40e84fe4064504",
+          "consumer/src/Config.tsx": "5295dc5d4d5f70059753a57c592c73b9d868667e341f909a79d88a1ee5cccbce"
+        },
+        "exposes": {
+          "rsbuild_account/Account": {
+            "snapshot": "zackary-chapple-46886.nl-rsbuild-account.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-account.benchmark-ad0f310.zephyrcloudio",
+            "path": "account/src/Account.tsx",
+            "module": "account/src/Account.js",
+            "sha256": "62f2038e78ff28c69a8807ddecf48bb097730e9043de8742b48a1a4bd0ae36d5"
+          },
+          "rsbuild_catalog/Hero": {
+            "snapshot": "zackary-chapple-46889.nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Hero.tsx",
+            "module": "catalog/src/Hero.js",
+            "sha256": "08c6ab8a84e23ad5264bb644199d785b1ced9cd655080200a94f7bba3a16d8b4"
+          },
+          "rsbuild_catalog/Catalog": {
+            "snapshot": "zackary-chapple-46889.nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Catalog.tsx",
+            "module": "catalog/src/Catalog.js",
+            "sha256": "46bb27568ba401e984e6bdedf7cbf42e6f72e18f67960b912702f7c589ecb642"
+          },
+          "rsbuild_catalog/Campaign": {
+            "snapshot": "zackary-chapple-46889.nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Campaign.tsx",
+            "module": "catalog/src/Campaign.js",
+            "sha256": "cf59454634c82bf57106835c3f699104c6cdfd0860d59e7b14101c60a3da01f2"
+          },
+          "rsbuild_checkout/Checkout": {
+            "snapshot": "zackary-chapple-46895.nl-rsbuild-checkout.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-checkout.benchmark-ad0f310.zephyrcloudio",
+            "path": "checkout/src/Checkout.tsx",
+            "module": "checkout/src/Checkout.js",
+            "sha256": "ef835895976dc6e88dd123e74de9668decfd6b4ef22dfa00b94ee2de7a7422e6"
+          },
+          "rsbuild_product/ProductDetail": {
+            "snapshot": "zackary-chapple-46899.nl-rsbuild-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/ProductDetail.tsx",
+            "module": "product/src/ProductDetail.js",
+            "sha256": "7026e23645de9678baf5f4b5255f5b3fe0a0662fa2b9ee82609e5aa83d600238"
+          },
+          "rsbuild_product/Recommendations": {
+            "snapshot": "zackary-chapple-46899.nl-rsbuild-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/Recommendations.tsx",
+            "module": "product/src/Recommendations.js",
+            "sha256": "e71476c56e7cb27ef0f8f92b5c39cf18a20323ea61ea9a098dc745f593ebb882"
+          },
+          "rsbuild_emerald/design": {
+            "snapshot": "zackary-chapple-46902.nl-rsbuild-emerald.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-emerald.benchmark-ad0f310.zephyrcloudio",
+            "path": "provider/src/design.tsx",
+            "module": "provider/src/design.js",
+            "sha256": "f325161209242b4b69124212214340787dfa02f3c25efc71ed1ede580cb9fc70"
+          },
+          "rsbuild_aurora/design": {
+            "snapshot": "zackary-chapple-46906.nl-rsbuild-aurora.benchmark-ad0f310.zephyrcloudio",
+            "uid": "nl-rsbuild-aurora.benchmark-ad0f310.zephyrcloudio",
+            "path": "provider-v2/src/design.tsx",
+            "module": "provider-v2/src/design.js",
+            "sha256": "ca0c0fc2dba3f210242a134f4d067af2069117588426e0e1549d777791164e2e"
+          }
+        }
+      },
+      "comparison": {
+        "initial": {
+          "native": 81893,
+          "live": 86091,
+          "matched": 77722,
+          "candidate": 77818,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        },
+        "checkout": {
+          "native": 82402,
+          "live": 86091,
+          "matched": 78196,
+          "candidate": 78292,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        }
+      },
+      "esbuild": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4362,
+            "brotli": 4498
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4362,
+            "brotli": 4498
+          },
+          "initial": {
+            "requests": 10,
+            "raw": 249924,
+            "gzip": 80235,
+            "brotli": 80687
+          },
+          "checkout": {
+            "requests": 11,
+            "raw": 250870,
+            "gzip": 80748,
+            "brotli": 81172
+          },
+          "inspectorExtra": 113,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-RXQ25OT7.js",
+            "/Catalog-YUQGHAR4.js",
+            "/Recommendations-LRDQF52P.js",
+            "/Checkout-H7CPWC2V.js",
+            "/Account-735NHBI2.js",
+            "/v1-TA5CLSDL.js",
+            "/Campaign-YV3FNIP5.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-RXQ25OT7.js",
+            "/Catalog-YUQGHAR4.js",
+            "/Recommendations-LRDQF52P.js",
+            "/Checkout-H7CPWC2V.js",
+            "/Account-735NHBI2.js",
+            "/v1-TA5CLSDL.js",
+            "/Campaign-YV3FNIP5.js",
+            "/ProductDetail-J6MZJMQI.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-RXQ25OT7.js",
+            "/Catalog-YUQGHAR4.js",
+            "/Recommendations-LRDQF52P.js",
+            "/Checkout-H7CPWC2V.js",
+            "/Account-735NHBI2.js",
+            "/v1-TA5CLSDL.js",
+            "/Campaign-YV3FNIP5.js",
+            "/ProductDetail-J6MZJMQI.js",
+            "/v2-IPSUVMPV.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4362,
+            "brotli": 4498
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4362,
+            "brotli": 4498
+          },
+          "initial": {
+            "requests": 11,
+            "raw": 250312,
+            "gzip": 80568,
+            "brotli": 80976
+          },
+          "checkout": {
+            "requests": 12,
+            "raw": 251291,
+            "gzip": 81099,
+            "brotli": 81478
+          },
+          "inspectorExtra": 1009,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-GM3UDYP2.js",
+            "/chunk-CNXXA2DW.js",
+            "/chunk-2RRBMMZX.js",
+            "/Hero-ZKPUXKKN.js",
+            "/Catalog-STN3YZX4.js",
+            "/Recommendations-UUALTO7Y.js",
+            "/Account-OQQ4FTGA.js",
+            "/Checkout-IIZKPRXH.js",
+            "/Campaign-4HUFO2WL.js",
+            "/design-HICAV7HO.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-GM3UDYP2.js",
+            "/chunk-CNXXA2DW.js",
+            "/chunk-2RRBMMZX.js",
+            "/Hero-ZKPUXKKN.js",
+            "/Catalog-STN3YZX4.js",
+            "/Recommendations-UUALTO7Y.js",
+            "/Account-OQQ4FTGA.js",
+            "/Checkout-IIZKPRXH.js",
+            "/Campaign-4HUFO2WL.js",
+            "/design-HICAV7HO.js",
+            "/ProductDetail-77FVOE2V.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-GM3UDYP2.js",
+            "/chunk-CNXXA2DW.js",
+            "/chunk-2RRBMMZX.js",
+            "/Hero-ZKPUXKKN.js",
+            "/Catalog-STN3YZX4.js",
+            "/Recommendations-UUALTO7Y.js",
+            "/Account-OQQ4FTGA.js",
+            "/Checkout-IIZKPRXH.js",
+            "/Campaign-4HUFO2WL.js",
+            "/design-HICAV7HO.js",
+            "/ProductDetail-77FVOE2V.js",
+            "/Inspector-HJHJPVON.js",
+            "/design-HRASRXMN.js"
+          ]
+        }
+      },
+      "minified": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4365,
+            "brotli": 4500
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4365,
+            "brotli": 4500
+          },
+          "initial": {
+            "requests": 8,
+            "raw": 248380,
+            "gzip": 78024,
+            "brotli": 77698
+          },
+          "checkout": {
+            "requests": 9,
+            "raw": 249314,
+            "gzip": 78525,
+            "brotli": 78172
+          },
+          "inspectorExtra": 86,
+          "initialFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js",
+            "/Cic92E1u.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js",
+            "/Cic92E1u.js",
+            "/C2MQ8lyb.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4365,
+            "brotli": 4500
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4365,
+            "brotli": 4500
+          },
+          "initial": {
+            "requests": 8,
+            "raw": 248998,
+            "gzip": 78108,
+            "brotli": 77791
+          },
+          "checkout": {
+            "requests": 9,
+            "raw": 249932,
+            "gzip": 78609,
+            "brotli": 78265
+          },
+          "inspectorExtra": 974,
+          "initialFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js",
+            "/DcXa7b1l.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/CWlHUqPv.js",
+            "/DcXa7b1l.js",
+            "/C_E3DseL.js",
+            "/C2MQ8lyb.js"
+          ]
+        }
+      },
+      "native": {
+        "proof": {
+          "initial": {
+            "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          "checkout": {
+            "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4365,
+          "brotli": 4500
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4365,
+          "brotli": 4500
+        },
+        "initial": {
+          "requests": 3,
+          "raw": 248779,
+          "gzip": 77964,
+          "brotli": 77722
+        },
+        "checkout": {
+          "requests": 4,
+          "raw": 249713,
+          "gzip": 78465,
+          "brotli": 78196
+        },
+        "inspectorExtra": 86,
+        "initialFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js",
+          "/Cic92E1u.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js",
+          "/Cic92E1u.js",
+          "/C2MQ8lyb.js"
+        ]
+      },
+      "linked": {
+        "proof": {
+          "initial": {
+            "markup": "7474d49da781d68ede2f4fdc0fafd3961a91ea129738c9d2120cc55b32349616",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          "checkout": {
+            "markup": "0a4bd241fd4ac2c8697e22685798a5f75b908110eeb200fb236369b50c53fed6",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4365,
+          "brotli": 4500
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4365,
+          "brotli": 4500
+        },
+        "initial": {
+          "requests": 3,
+          "raw": 249397,
+          "gzip": 78047,
+          "brotli": 77818
+        },
+        "checkout": {
+          "requests": 4,
+          "raw": 250331,
+          "gzip": 78548,
+          "brotli": 78292
+        },
+        "inspectorExtra": 974,
+        "initialFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js",
+          "/DcXa7b1l.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/DHSSYIO9.js",
+          "/CWlHUqPv.js",
+          "/DcXa7b1l.js",
+          "/C_E3DseL.js",
+          "/C2MQ8lyb.js"
+        ]
+      }
+    },
+    "react-vite-rspack-webpack": {
+      "mode": "vite",
+      "inputs": {
+        "host": "zackary-chapple-46920.vite-host.benchmark-ad0f310.zephyrcloudio",
+        "sources": {
+          "shared/cart.ts": "28822c5d44a713cbe933b40fccd56a3738da31c23a0d78337f8939767e6b2a9e",
+          "shared/channels.ts": "191311a7a309ac2092e0943fcf7c411ed7685d0fffde3d07ae06e92246de41d0",
+          "shared/components.tsx": "744b29ff74d2e0104e98b010b580955206e56bc21bada03aec5ae6737624edeb",
+          "shared/contracts.ts": "c558c9e3f6ccc7abc08c309c480dabd56ca0a1dd2f3ff1a4a24e5a5b9b51d1dc",
+          "shared/images.ts": "67754669a1e436d09ff4376c9fab2990124b49d870932f1c69e60b372ee2a7a5",
+          "shared/images/01-yuna-edge-hoodie.webp": "043ec4384dd7e180cd99b5a1c235aa8ca812955752bcfa79965b7497e0581d9f",
+          "shared/images/02-marek-field-jacket.webp": "aab94d663fabd847c6812c8d2687762819439aadcc6a306bff9a4a814e190492",
+          "shared/images/03-anya-studio-cap.webp": "4ab7ec7a9abf2bfc8d42058614a771175447d33fe1688b578fe8795ad41ca51a",
+          "shared/images/04-ren-travel-pack.webp": "1a6079b178a640ede34017ced720b93708ff367303add5bd2010ceb236cf0d42",
+          "shared/images/05-never-localhost-campaign.webp": "8cabe5699cadd5a4a29bf67cb2e8b0285d4bc6594ebcfe67b35034107bfa2b0c",
+          "shared/images/06-yuna-edge-hoodie-back.webp": "2052d6ebb4217d6af5a65b10e30f72f289341fbbde4738469f7a5e30d68cb311",
+          "shared/images/07-edge-hoodie.webp": "26e5debcd9ad92a78ddd1bade00ff9ea494d70463a9f895f133dd2e39d551395",
+          "shared/images/08-mechanical-keyboard.webp": "3fa6be6add57bba035607fe4ce66a19ceb4494d4a518536577247acc5f6d5b12",
+          "shared/images/09-federation-field-jacket.webp": "c74a930bb0ef955d948bc1c2a43592994d3afd56c5cedcb53395610396c38e8b",
+          "shared/images/10-byoc-travel-pack.webp": "1f92d8e6cf0fd7f5845bf8944b264912b319798506e5457b778758831cf519f4",
+          "shared/images/11-snapshot-mug.webp": "daa58f10c4d56e142a742fc2267d22b29a726432c0a05f2e9329946ff95fbd4f",
+          "shared/images/12-rolldown-studio-cap.webp": "d4a40662c1e9eb316f4b586ef6e4a27641f2cbc45982378f566b7a2ccd69fff8",
+          "shared/products.ts": "a0b600cde056a4ecb9ac5ab64eb289206e8b863f1ae88a1b06df3cb3fce18ac2",
+          "shared/remote.html": "fbee2b4631c599c38e544f6140e1306e7206f35d6d76fb73611266ee0dd2b4d7",
+          "shared/standalone.tsx": "541a8245edfb10e00e63cdf79412afe353adf163528acd3e6005ec8cfc395eba",
+          "shared/store.css": "92137f446cbeb574c70f4d2dfa6f61d4c374a4ff3a52ce8d47cc6fe7e0f3135c",
+          "shared/zephyr.svg": "581fb9d9efec45bf57622671b8ba38f008b8b180d8bdfbf388ca487b2f3b9385",
+          "design-system/package.json": "edd61d2c159926877a61b8dfa5f37e6fe1224edf1104db200254ce95765afbec",
+          "design-system/src/v1.tsx": "6c2072f86d0ffd1ddc11a118bd8b462b0d5c0c5ed57056b31898b8ce5c742078",
+          "design-system/src/v2.tsx": "f8f7392d9db36df71d9f469cf3353321934f4ec49611217d7a8d4e8ff35cfb38",
+          "product/package.json": "ee2325dad22aa6bdc25e63f4534e57f75b1dca8e9c1a295fb388ed797ac31eb1",
+          "product/src/ProductDetail.tsx": "cafa2a685466ce8dab4102c5af4401adbb65499e0b197fae465697cd16073a97",
+          "product/src/Recommendations.tsx": "cd0750c480a8a95e7b80bac8bbd093977c03c4e764acf954adc6a1c2a7589a64",
+          "remote/package.json": "cc7882d80ff3acdbe2e4cb5c0412fc933790214a8a367f75a46850ba786a9b21",
+          "remote/src/Account.tsx": "077bf5c160edcc8361afc38d196aaeff7b5f25e4d7d824cebfec0deeb51a0ffa",
+          "rspack/package.json": "e1cd49c406e559d16fd3d4e9f3b1e529606b3c620e06ef431179b687636dbbb5",
+          "rspack/src/Hero.tsx": "8f4bd8c30b513f58b3c648d65e8e63e8257fa85596c8eca15507902a125eb893",
+          "rspack/src/Catalog.tsx": "968791c9953b21f1b741bfbbf19eaaf80df8b0ce2ac7f3e016bae0a12cae9736",
+          "rspack/src/Campaign.tsx": "fc8eae5d3b899b59a80a4162a1f43549cbcfc2cc12442431a80b928c17cc2986",
+          "webpack/package.json": "db8c4419c8c382b4da3e44ae7e154ca2e48ac0124b2e9466e72ffacf26e08200",
+          "webpack/src/Checkout.tsx": "61b4e25bb80381c90a13e7aaf686ce30f354c9ba3047c7b01718cd5c2ee9089f",
+          "host/src/App.tsx": "2b7420b8ed9f66c2c403aad4d50a6e8f66cf32261b0bbacb7c6320849e4a8a29",
+          "host/src/Remote.tsx": "2d4c81a27cdeba154af4fbcb56b2d84b053d634c1358956ba6b8fd3413e9fd66",
+          "host/src/limit.ts": "fae63cb964efefbdd6ba91d035d838dcc618621f858af120732e7692ba34dfcf",
+          "host/src/federation.ts": "23bf7af0afa25852d01503b98c4b923c36cec5e25a10b4ef71658a07cba293d4",
+          "host/src/bootstrap.tsx": "7820fb4d0c2d6e9c2ca13b2554735a5897e760f27e9809a59a984bcb7b3c28e2"
+        },
+        "exposes": {
+          "vite_design/v1": {
+            "snapshot": "zackary-chapple-46882.vite-design.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-design.benchmark-ad0f310.zephyrcloudio",
+            "path": "design-system/src/v1.tsx",
+            "module": "design-system/src/v1.js",
+            "sha256": "eb7591114f5abf1c0a1e258aebaf83566f037300360722351e05f3cabbcae80e"
+          },
+          "vite_design/v2": {
+            "snapshot": "zackary-chapple-46882.vite-design.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-design.benchmark-ad0f310.zephyrcloudio",
+            "path": "design-system/src/v2.tsx",
+            "module": "design-system/src/v2.js",
+            "sha256": "335b6c54f17a967b7c3d3bcd3329ac0b2614b78699ed1d8208a7e18e0403f985"
+          },
+          "vite_product/ProductDetail": {
+            "snapshot": "zackary-chapple-46884.vite-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/ProductDetail.tsx",
+            "module": "product/src/ProductDetail.js",
+            "sha256": "48d8020e940e606feab13f791f879331a4077ff6dae7d1e1275f17d265e7fe09"
+          },
+          "vite_product/Recommendations": {
+            "snapshot": "zackary-chapple-46884.vite-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/Recommendations.tsx",
+            "module": "product/src/Recommendations.js",
+            "sha256": "2cdcd0c451e02e65554b71d1f63c8cdba49ff355406c1f794dfdc1d634813b0e"
+          },
+          "vite_remote/Account": {
+            "snapshot": "zackary-chapple-46912.vite-remote.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-remote.benchmark-ad0f310.zephyrcloudio",
+            "path": "remote/src/Account.tsx",
+            "module": "remote/src/Account.js",
+            "sha256": "59603c3013bde8282b80d570e283186197128c4a746ce718823dc06739ea6304"
+          },
+          "vite_rspack/Hero": {
+            "snapshot": "zackary-chapple-46913.vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "path": "rspack/src/Hero.tsx",
+            "module": "rspack/src/Hero.js",
+            "sha256": "dee4c45deaac9b69ec1ec26596b0d47d0085ebbd69da22b196020390ed109639"
+          },
+          "vite_rspack/Catalog": {
+            "snapshot": "zackary-chapple-46913.vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "path": "rspack/src/Catalog.tsx",
+            "module": "rspack/src/Catalog.js",
+            "sha256": "fdc5720caf0f45129c864540a43a1b6ec35731f144ed50622be6e687e1226f00"
+          },
+          "vite_rspack/Campaign": {
+            "snapshot": "zackary-chapple-46913.vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-rspack.benchmark-ad0f310.zephyrcloudio",
+            "path": "rspack/src/Campaign.tsx",
+            "module": "rspack/src/Campaign.js",
+            "sha256": "3c91503113e46822c2493177814064bb261bb471ef58698672b76dde7ff766ff"
+          },
+          "vite_webpack/Checkout": {
+            "snapshot": "zackary-chapple-46918.vite-webpack.benchmark-ad0f310.zephyrcloudio",
+            "uid": "vite-webpack.benchmark-ad0f310.zephyrcloudio",
+            "path": "webpack/src/Checkout.tsx",
+            "module": "webpack/src/Checkout.js",
+            "sha256": "000887a0cf025b4c7b61edf3aa1ab28ca19bacedd2abb30995ac905b39e9f622"
+          }
+        }
+      },
+      "comparison": {
+        "initial": {
+          "native": 77553,
+          "live": 85119,
+          "matched": 76592,
+          "candidate": 76889,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        },
+        "checkout": {
+          "native": 78014,
+          "live": 85664,
+          "matched": 77082,
+          "candidate": 77374,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        }
+      },
+      "esbuild": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+              "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+            },
+            "checkout": {
+              "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+              "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15169,
+            "gzip": 4261,
+            "brotli": 4408
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15169,
+            "gzip": 4261,
+            "brotli": 4408
+          },
+          "initial": {
+            "requests": 12,
+            "raw": 246161,
+            "gzip": 79944,
+            "brotli": 80096
+          },
+          "checkout": {
+            "requests": 13,
+            "raw": 247135,
+            "gzip": 80475,
+            "brotli": 80594
+          },
+          "inspectorExtra": 0,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-MCWUFYXK.js",
+            "/chunk-LUSSY4XM.js",
+            "/chunk-3OB4W3ZJ.js",
+            "/Hero-VAQMYAYJ.js",
+            "/Catalog-UCVKJA6B.js",
+            "/Recommendations-SX3CBT3E.js",
+            "/Checkout-ANZWT6OH.js",
+            "/Campaign-OP36V3GP.js",
+            "/Account-2M7ZLL65.js",
+            "/v1-46A57YZY.js",
+            "/v2-MMGOJ3JW.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-MCWUFYXK.js",
+            "/chunk-LUSSY4XM.js",
+            "/chunk-3OB4W3ZJ.js",
+            "/Hero-VAQMYAYJ.js",
+            "/Catalog-UCVKJA6B.js",
+            "/Recommendations-SX3CBT3E.js",
+            "/Checkout-ANZWT6OH.js",
+            "/Campaign-OP36V3GP.js",
+            "/Account-2M7ZLL65.js",
+            "/v1-46A57YZY.js",
+            "/v2-MMGOJ3JW.js",
+            "/ProductDetail-C7C6KW4A.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-MCWUFYXK.js",
+            "/chunk-LUSSY4XM.js",
+            "/chunk-3OB4W3ZJ.js",
+            "/Hero-VAQMYAYJ.js",
+            "/Catalog-UCVKJA6B.js",
+            "/Recommendations-SX3CBT3E.js",
+            "/Checkout-ANZWT6OH.js",
+            "/Campaign-OP36V3GP.js",
+            "/Account-2M7ZLL65.js",
+            "/v1-46A57YZY.js",
+            "/v2-MMGOJ3JW.js",
+            "/ProductDetail-C7C6KW4A.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+              "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+            },
+            "checkout": {
+              "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+              "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15169,
+            "gzip": 4261,
+            "brotli": 4408
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15169,
+            "gzip": 4261,
+            "brotli": 4408
+          },
+          "initial": {
+            "requests": 12,
+            "raw": 247077,
+            "gzip": 80235,
+            "brotli": 80367
+          },
+          "checkout": {
+            "requests": 13,
+            "raw": 248052,
+            "gzip": 80765,
+            "brotli": 80866
+          },
+          "inspectorExtra": 361,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-YOWJU42T.js",
+            "/chunk-UUP2K33U.js",
+            "/chunk-TRSLFRHC.js",
+            "/Hero-U6SU3QDB.js",
+            "/Catalog-OIH4STPS.js",
+            "/Recommendations-PVBHO65Y.js",
+            "/Checkout-ZF7ACSHS.js",
+            "/Account-5RCDSZKC.js",
+            "/Campaign-L3TLBFU5.js",
+            "/v1-PO4PTF4B.js",
+            "/v2-5MGGPIJZ.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-YOWJU42T.js",
+            "/chunk-UUP2K33U.js",
+            "/chunk-TRSLFRHC.js",
+            "/Hero-U6SU3QDB.js",
+            "/Catalog-OIH4STPS.js",
+            "/Recommendations-PVBHO65Y.js",
+            "/Checkout-ZF7ACSHS.js",
+            "/Account-5RCDSZKC.js",
+            "/Campaign-L3TLBFU5.js",
+            "/v1-PO4PTF4B.js",
+            "/v2-5MGGPIJZ.js",
+            "/ProductDetail-F36CBMEY.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-YOWJU42T.js",
+            "/chunk-UUP2K33U.js",
+            "/chunk-TRSLFRHC.js",
+            "/Hero-U6SU3QDB.js",
+            "/Catalog-OIH4STPS.js",
+            "/Recommendations-PVBHO65Y.js",
+            "/Checkout-ZF7ACSHS.js",
+            "/Account-5RCDSZKC.js",
+            "/Campaign-L3TLBFU5.js",
+            "/v1-PO4PTF4B.js",
+            "/v2-5MGGPIJZ.js",
+            "/ProductDetail-F36CBMEY.js",
+            "/Inspector-TBZCTK5P.js"
+          ]
+        }
+      },
+      "minified": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+              "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+            },
+            "checkout": {
+              "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+              "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15170,
+            "gzip": 4264,
+            "brotli": 4402
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15170,
+            "gzip": 4264,
+            "brotli": 4402
+          },
+          "initial": {
+            "requests": 9,
+            "raw": 247430,
+            "gzip": 77652,
+            "brotli": 77586
+          },
+          "checkout": {
+            "requests": 10,
+            "raw": 248492,
+            "gzip": 78172,
+            "brotli": 78076
+          },
+          "inspectorExtra": 0,
+          "initialFiles": [
+            "/stdin.js",
+            "/D_klQzem.js",
+            "/Dl7SM6IB.js",
+            "/CAVTLIdU.js",
+            "/DZIN9n--.js",
+            "/BU802FMp.js",
+            "/2DE7Gu9A.js",
+            "/BqFF6yEF.js",
+            "/DIG-jQe7.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/D_klQzem.js",
+            "/Dl7SM6IB.js",
+            "/CAVTLIdU.js",
+            "/DZIN9n--.js",
+            "/BU802FMp.js",
+            "/2DE7Gu9A.js",
+            "/BqFF6yEF.js",
+            "/DIG-jQe7.js",
+            "/Dp0UyVor.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/D_klQzem.js",
+            "/Dl7SM6IB.js",
+            "/CAVTLIdU.js",
+            "/DZIN9n--.js",
+            "/BU802FMp.js",
+            "/2DE7Gu9A.js",
+            "/BqFF6yEF.js",
+            "/DIG-jQe7.js",
+            "/Dp0UyVor.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+              "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+            },
+            "checkout": {
+              "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+              "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15170,
+            "gzip": 4264,
+            "brotli": 4402
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15170,
+            "gzip": 4264,
+            "brotli": 4402
+          },
+          "initial": {
+            "requests": 9,
+            "raw": 249129,
+            "gzip": 78050,
+            "brotli": 77896
+          },
+          "checkout": {
+            "requests": 10,
+            "raw": 250187,
+            "gzip": 78569,
+            "brotli": 78381
+          },
+          "inspectorExtra": 346,
+          "initialFiles": [
+            "/stdin.js",
+            "/CY3iQhf0.js",
+            "/Dc_bRwLm.js",
+            "/CO8tYNlv.js",
+            "/DBbIJNA8.js",
+            "/CDcHF-Q8.js",
+            "/QB2LkPx0.js",
+            "/BqFF6yEF.js",
+            "/ByQQYxEz.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/CY3iQhf0.js",
+            "/Dc_bRwLm.js",
+            "/CO8tYNlv.js",
+            "/DBbIJNA8.js",
+            "/CDcHF-Q8.js",
+            "/QB2LkPx0.js",
+            "/BqFF6yEF.js",
+            "/ByQQYxEz.js",
+            "/DPekK32G.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/CY3iQhf0.js",
+            "/Dc_bRwLm.js",
+            "/CO8tYNlv.js",
+            "/DBbIJNA8.js",
+            "/CDcHF-Q8.js",
+            "/QB2LkPx0.js",
+            "/BqFF6yEF.js",
+            "/ByQQYxEz.js",
+            "/DPekK32G.js",
+            "/BAg-VqrW.js"
+          ]
+        }
+      },
+      "native": {
+        "proof": {
+          "initial": {
+            "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+            "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+          },
+          "checkout": {
+            "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+            "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15170,
+          "gzip": 4264,
+          "brotli": 4402
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15170,
+          "gzip": 4264,
+          "brotli": 4402
+        },
+        "initial": {
+          "requests": 2,
+          "raw": 247634,
+          "gzip": 76531,
+          "brotli": 76592
+        },
+        "checkout": {
+          "requests": 3,
+          "raw": 248696,
+          "gzip": 77051,
+          "brotli": 77082
+        },
+        "inspectorExtra": 0,
+        "initialFiles": [
+          "/stdin.js",
+          "/WEWAUYbQ.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/WEWAUYbQ.js",
+          "/Dp0UyVor.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/WEWAUYbQ.js",
+          "/Dp0UyVor.js"
+        ]
+      },
+      "linked": {
+        "proof": {
+          "initial": {
+            "markup": "b7a390e924e59a275f3516ea2af09b748c457a93d66a79999967a0d383c58107",
+            "pixels": "f08740d61a45dd3cb11319a27213d99a32e7a66de6670a8e20f836f710488d50"
+          },
+          "checkout": {
+            "markup": "5faecee14f4a6a10a9a39bf7eb8759a5cd22a9f8af178369862520a854f02d70",
+            "pixels": "9323c1e7874f421e644cff6c2f3706ee05d357ee45dc2e16336190a49b7bd421"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15170,
+          "gzip": 4264,
+          "brotli": 4402
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15170,
+          "gzip": 4264,
+          "brotli": 4402
+        },
+        "initial": {
+          "requests": 2,
+          "raw": 249333,
+          "gzip": 76944,
+          "brotli": 76889
+        },
+        "checkout": {
+          "requests": 3,
+          "raw": 250391,
+          "gzip": 77463,
+          "brotli": 77374
+        },
+        "inspectorExtra": 346,
+        "initialFiles": [
+          "/stdin.js",
+          "/BhFSczf4.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/BhFSczf4.js",
+          "/DPekK32G.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/BhFSczf4.js",
+          "/DPekK32G.js",
+          "/BAg-VqrW.js"
+        ]
+      }
+    },
+    "react-webpack": {
+      "mode": "webpack",
+      "inputs": {
+        "host": "zackary-chapple-46896.webpack-store-host.benchmark-ad0f310.zephyrcloudio",
+        "sources": {
+          "shared/index.html": "b8ca02ca2d8d4220cbb3e621bc95e1c0f1c70808ef5cba138d9af83329c296b1",
+          "shared/standalone.js": "8937de5914a5bfb9539607dcad2192dc8493bbba987e613cb42ecb47a19d7f26",
+          "shared/store.css": "ae94185fc98294795035fe6160d204597fb0e54158ac6873addb7dec052fbc12",
+          "account/package.json": "08cd2c2fb150302138a8897f0013e1ea5eaf9db680f6a6cded33bbf28099dc53",
+          "account/src/Account.js": "e338f8812c90af2c2f8a6224dc043c53e86adfeaab0db38e0f031a6d887d05b1",
+          "catalog/package.json": "41b93267fa7f6e3661cae2f5b0d10941738d1c2a8f78b5cdb26c2452fc5038f3",
+          "catalog/src/Hero.js": "084200ae02e201e12c68f1bfca3b1452ff9dda914d67f6b8e6f53065df2762f7",
+          "catalog/src/Catalog.js": "879d731bb29b4b20baceb8fbc2a880a8077a8b59e17c0cca483a3af5bf3e01cc",
+          "catalog/src/Campaign.js": "31f143e66c4a28bf77f194e020432cc8eb81006fe35f014ab468f955810a4e44",
+          "checkout/package.json": "a019522b222cb26f15bee9c67853dff5c4fc5de58b180059496dd0d62db6783e",
+          "checkout/src/Checkout.js": "73d83115bf72e825f70e1d92478bf034835d1e845f8152967b83a2853a91ccb0",
+          "design/package.json": "8864a905e5f34d744ecbc25ec44fc04e792e3cb51aade2fbf584845cf1d021ca",
+          "design/src/v1.js": "a01f9777694ec15a75f417714162dc7def1960da28a1d82b12d046c85374c699",
+          "design/src/v2.js": "e93924c0fc557f175c962b6fede8c57b940318298be2477baa4c62cd1250d410",
+          "product/package.json": "dd1e1de98f92f06ec86224d6a0e108ba5b068a8a8fa0502a6ddd5e561ee01028",
+          "product/src/ProductDetail.js": "0a91f079477c52fa157fc19282831c12b15e0762f752e2b1a1e3395c8991c673",
+          "product/src/Recommendations.js": "1de58b49b2b9f4f615c0c11d2082546a4435019bf0c228cd57ef1af9eabf73c7",
+          "host/src/App.js": "a4a5bc0ee34af25a13e7e700a8b235e5bbc70735bff6e327d8ae8d53a73d0207",
+          "host/src/Config.js": "ffe00fe32a1658753b1d5c188b8ab6324778817a15c173a4d6996b583c51434c",
+          "host/src/index.js": "1819c0bfa7b19e53b723df5e927379dc61e56fd15a5f5b34d62c1f7ef98246d8",
+          "federation.js": "b0eb18a38a03ec8624965e32113a0cabc32d385ea15a11263e4ccfb583d9fd98",
+          "catalog/module-federation.config.js": "a5953c48885fb4cf1673747998cfd3c604f832aec15dc2336b1c905dc21e90a8",
+          "design/module-federation.config.js": "41f367475a94478903cc37b895cc2c135b6560f10f4d9acc888a108c1fb1e4d8",
+          "product/module-federation.config.js": "2b3edaae284a6c8b7e36e853b9aac52dc871d960406134a6cc06fadbd7d096e4",
+          "account/module-federation.config.js": "0f5bd4829392eeef963b364dfaaafa9f27014090c0880f943d37b19de29d9f29",
+          "checkout/module-federation.config.js": "f5fad641708606972624cd4b3fccd9831ecb2d85ebf90587c46b7629f2d00125"
+        },
+        "exposes": {
+          "remote_account/Account": {
+            "snapshot": "zackary-chapple-46877.webpack-store-account.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-account.benchmark-ad0f310.zephyrcloudio",
+            "path": "account/src/Account.js",
+            "module": "account/src/Account.js",
+            "sha256": "62f2038e78ff28c69a8807ddecf48bb097730e9043de8742b48a1a4bd0ae36d5"
+          },
+          "remote_catalog/Hero": {
+            "snapshot": "zackary-chapple-46879.webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Hero.js",
+            "module": "catalog/src/Hero.js",
+            "sha256": "08c6ab8a84e23ad5264bb644199d785b1ced9cd655080200a94f7bba3a16d8b4"
+          },
+          "remote_catalog/Catalog": {
+            "snapshot": "zackary-chapple-46879.webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Catalog.js",
+            "module": "catalog/src/Catalog.js",
+            "sha256": "46bb27568ba401e984e6bdedf7cbf42e6f72e18f67960b912702f7c589ecb642"
+          },
+          "remote_catalog/Campaign": {
+            "snapshot": "zackary-chapple-46879.webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-catalog.benchmark-ad0f310.zephyrcloudio",
+            "path": "catalog/src/Campaign.js",
+            "module": "catalog/src/Campaign.js",
+            "sha256": "cf59454634c82bf57106835c3f699104c6cdfd0860d59e7b14101c60a3da01f2"
+          },
+          "remote_checkout/Checkout": {
+            "snapshot": "zackary-chapple-46881.webpack-store-checkout.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-checkout.benchmark-ad0f310.zephyrcloudio",
+            "path": "checkout/src/Checkout.js",
+            "module": "checkout/src/Checkout.js",
+            "sha256": "ef835895976dc6e88dd123e74de9668decfd6b4ef22dfa00b94ee2de7a7422e6"
+          },
+          "remote_design/v1": {
+            "snapshot": "zackary-chapple-46883.webpack-store-design.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-design.benchmark-ad0f310.zephyrcloudio",
+            "path": "design/src/v1.js",
+            "module": "design/src/v1.js",
+            "sha256": "e596049d972328a2d971ef10c6e217c8f41743f750a6f617eccfa60320b98de6"
+          },
+          "remote_design/v2": {
+            "snapshot": "zackary-chapple-46883.webpack-store-design.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-design.benchmark-ad0f310.zephyrcloudio",
+            "path": "design/src/v2.js",
+            "module": "design/src/v2.js",
+            "sha256": "6233efa96cee632f798710acba13a0514e2e15c6def8f558dd50e12e10bfcbd1"
+          },
+          "remote_product/ProductDetail": {
+            "snapshot": "zackary-chapple-46890.webpack-store-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/ProductDetail.js",
+            "module": "product/src/ProductDetail.js",
+            "sha256": "7026e23645de9678baf5f4b5255f5b3fe0a0662fa2b9ee82609e5aa83d600238"
+          },
+          "remote_product/Recommendations": {
+            "snapshot": "zackary-chapple-46890.webpack-store-product.benchmark-ad0f310.zephyrcloudio",
+            "uid": "webpack-store-product.benchmark-ad0f310.zephyrcloudio",
+            "path": "product/src/Recommendations.js",
+            "module": "product/src/Recommendations.js",
+            "sha256": "e71476c56e7cb27ef0f8f92b5c39cf18a20323ea61ea9a098dc745f593ebb882"
+          }
+        }
+      },
+      "comparison": {
+        "initial": {
+          "native": 78749,
+          "live": 85497,
+          "matched": 77666,
+          "candidate": 77739,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        },
+        "checkout": {
+          "native": 79276,
+          "live": 85497,
+          "matched": 78140,
+          "candidate": 78213,
+          "underNativeBudget": true,
+          "underMatchedBudget": true
+        }
+      },
+      "esbuild": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4368,
+            "brotli": 4521
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4368,
+            "brotli": 4521
+          },
+          "initial": {
+            "requests": 11,
+            "raw": 249959,
+            "gzip": 80286,
+            "brotli": 80730
+          },
+          "checkout": {
+            "requests": 12,
+            "raw": 250905,
+            "gzip": 80799,
+            "brotli": 81215
+          },
+          "inspectorExtra": 0,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-BKFKZYZB.js",
+            "/Catalog-2AZPODZS.js",
+            "/Recommendations-CX7LR45O.js",
+            "/Checkout-TG6MB55B.js",
+            "/Account-PVQZ7JVN.js",
+            "/Campaign-4RRI5WUK.js",
+            "/v1-D4GAYMMA.js",
+            "/v2-OCVWDPPI.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-BKFKZYZB.js",
+            "/Catalog-2AZPODZS.js",
+            "/Recommendations-CX7LR45O.js",
+            "/Checkout-TG6MB55B.js",
+            "/Account-PVQZ7JVN.js",
+            "/Campaign-4RRI5WUK.js",
+            "/v1-D4GAYMMA.js",
+            "/v2-OCVWDPPI.js",
+            "/ProductDetail-G3DIH7HX.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-HZDTWXID.js",
+            "/chunk-KJEFQFJL.js",
+            "/Hero-BKFKZYZB.js",
+            "/Catalog-2AZPODZS.js",
+            "/Recommendations-CX7LR45O.js",
+            "/Checkout-TG6MB55B.js",
+            "/Account-PVQZ7JVN.js",
+            "/Campaign-4RRI5WUK.js",
+            "/v1-D4GAYMMA.js",
+            "/v2-OCVWDPPI.js",
+            "/ProductDetail-G3DIH7HX.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4368,
+            "brotli": 4521
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15499,
+            "gzip": 4368,
+            "brotli": 4521
+          },
+          "initial": {
+            "requests": 12,
+            "raw": 250326,
+            "gzip": 80606,
+            "brotli": 81021
+          },
+          "checkout": {
+            "requests": 13,
+            "raw": 251305,
+            "gzip": 81137,
+            "brotli": 81522
+          },
+          "inspectorExtra": 966,
+          "initialFiles": [
+            "/stdin.js",
+            "/chunk-AM4SPJ74.js",
+            "/chunk-46PYCLFV.js",
+            "/chunk-M2LGBV5E.js",
+            "/Hero-3POZPM2C.js",
+            "/Catalog-YZ3XERKI.js",
+            "/Recommendations-77HTAAQH.js",
+            "/Checkout-YMPKFQYD.js",
+            "/Account-XDL34LRM.js",
+            "/Campaign-DFHRYKW2.js",
+            "/v2-PLUGAJM2.js",
+            "/v1-SRB5NGMH.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/chunk-AM4SPJ74.js",
+            "/chunk-46PYCLFV.js",
+            "/chunk-M2LGBV5E.js",
+            "/Hero-3POZPM2C.js",
+            "/Catalog-YZ3XERKI.js",
+            "/Recommendations-77HTAAQH.js",
+            "/Checkout-YMPKFQYD.js",
+            "/Account-XDL34LRM.js",
+            "/Campaign-DFHRYKW2.js",
+            "/v2-PLUGAJM2.js",
+            "/v1-SRB5NGMH.js",
+            "/ProductDetail-RRVUW5LI.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/chunk-AM4SPJ74.js",
+            "/chunk-46PYCLFV.js",
+            "/chunk-M2LGBV5E.js",
+            "/Hero-3POZPM2C.js",
+            "/Catalog-YZ3XERKI.js",
+            "/Recommendations-77HTAAQH.js",
+            "/Checkout-YMPKFQYD.js",
+            "/Account-XDL34LRM.js",
+            "/Campaign-DFHRYKW2.js",
+            "/v2-PLUGAJM2.js",
+            "/v1-SRB5NGMH.js",
+            "/ProductDetail-RRVUW5LI.js",
+            "/Inspector-IBWO6AHH.js"
+          ]
+        }
+      },
+      "minified": {
+        "native": {
+          "proof": {
+            "initial": {
+              "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4371,
+            "brotli": 4528
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4371,
+            "brotli": 4528
+          },
+          "initial": {
+            "requests": 9,
+            "raw": 248321,
+            "gzip": 78030,
+            "brotli": 77714
+          },
+          "checkout": {
+            "requests": 10,
+            "raw": 249255,
+            "gzip": 78531,
+            "brotli": 78188
+          },
+          "inspectorExtra": 0,
+          "initialFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js",
+            "/Cic92E1u.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js",
+            "/Cic92E1u.js"
+          ]
+        },
+        "linked": {
+          "proof": {
+            "initial": {
+              "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+              "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+            },
+            "checkout": {
+              "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+              "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+            }
+          },
+          "initialCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4371,
+            "brotli": 4528
+          },
+          "checkoutCSS": {
+            "requests": 1,
+            "raw": 15500,
+            "gzip": 4371,
+            "brotli": 4528
+          },
+          "initial": {
+            "requests": 9,
+            "raw": 248923,
+            "gzip": 78104,
+            "brotli": 77777
+          },
+          "checkout": {
+            "requests": 10,
+            "raw": 249857,
+            "gzip": 78604,
+            "brotli": 78251
+          },
+          "inspectorExtra": 958,
+          "initialFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js"
+          ],
+          "checkoutFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js",
+            "/CB-l8A1v.js"
+          ],
+          "inspectorFiles": [
+            "/stdin.js",
+            "/CoW-ECB5.js",
+            "/BN64Z6un.js",
+            "/Bo5MspNZ.js",
+            "/EHpDd7GQ.js",
+            "/DcksjmWz.js",
+            "/aDA4NG4p.js",
+            "/BQ16_iFj.js",
+            "/DI9xb_Ft.js",
+            "/CB-l8A1v.js",
+            "/DiHvLpWt.js"
+          ]
+        }
+      },
+      "native": {
+        "proof": {
+          "initial": {
+            "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          "checkout": {
+            "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4371,
+          "brotli": 4528
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4371,
+          "brotli": 4528
+        },
+        "initial": {
+          "requests": 2,
+          "raw": 248779,
+          "gzip": 77861,
+          "brotli": 77666
+        },
+        "checkout": {
+          "requests": 3,
+          "raw": 249713,
+          "gzip": 78362,
+          "brotli": 78140
+        },
+        "inspectorExtra": 0,
+        "initialFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js",
+          "/Cic92E1u.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js",
+          "/Cic92E1u.js"
+        ]
+      },
+      "linked": {
+        "proof": {
+          "initial": {
+            "markup": "186ae83313f86056a05124125fe92f9c76265f07e8a8d4b1344cd3c632fb34da",
+            "pixels": "5f83d6f2cb79022d11883fa671792288d5e8b7e30b7f29fe66c4e981ec05fc6a"
+          },
+          "checkout": {
+            "markup": "e6bb3e82e945852d9aee17c4d9976586a7ccbcd575c1bdda5502574ee9e929a7",
+            "pixels": "5b200108dd5cfb72e35444c2d9ffea63c2516547dceffaed7b63d64794d14019"
+          }
+        },
+        "initialCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4371,
+          "brotli": 4528
+        },
+        "checkoutCSS": {
+          "requests": 1,
+          "raw": 15500,
+          "gzip": 4371,
+          "brotli": 4528
+        },
+        "initial": {
+          "requests": 2,
+          "raw": 249381,
+          "gzip": 77936,
+          "brotli": 77739
+        },
+        "checkout": {
+          "requests": 3,
+          "raw": 250315,
+          "gzip": 78436,
+          "brotli": 78213
+        },
+        "inspectorExtra": 958,
+        "initialFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js"
+        ],
+        "checkoutFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js",
+          "/CB-l8A1v.js"
+        ],
+        "inspectorFiles": [
+          "/stdin.js",
+          "/CSeSZCOM.js",
+          "/CB-l8A1v.js",
+          "/DiHvLpWt.js"
+        ]
+      }
+    }
+  }
+}

@@ -156,3 +156,63 @@ test('bind both Fastify servers to the uploaded clients', async () => {
   services.ssr.classic.clientSnapshot = 'stale';
   assert.throws(() => assemble(builds, services, commit, false), /Wrong Fastify/);
 });
+
+test('the router inspector may read only the pinned host manifest after checkout', async () => {
+  const { verifyInspector } = await import('./proof.mjs');
+  const { router } = await import('./matrix.mjs');
+  const pin = fixture().examples[router].composed;
+  const boot = pin.url + '/__edge/bundles/key/boot.js';
+  const url = pin.url + '/mf-manifest.json';
+  const actual = Buffer.from('{"name":"host"}');
+  const matching = { actual, expected: actual };
+  const check = (before, after, manifest = matching) =>
+    verifyInspector(router, 'composed', pin, before, after, manifest);
+  check([boot], [boot, url]);
+  assert.throws(() => check([boot, url], [boot, url]), /Unexpected federation/);
+  assert.throws(() => check([boot], [boot, url, url]), /one manifest/);
+  assert.throws(() => check([boot], [boot, url, pin.url + '/remoteEntry.js']));
+  assert.throws(() => check([boot], [boot, url], { actual, expected: Buffer.from('{}') }));
+  assert.throws(() => verifyInspector(mixed, 'composed', pin, [boot], [boot, url], matching));
+});
+
+test('the SSR edge pack declares the same requests as the runtime', async () => {
+  const { edgeOptions } = await import('./adapters/build.mjs');
+  const { remotes } = await import('../ssr-runtime-remotes/shared/remotes.ts');
+  const options = edgeOptions(ssr, true, 'vite', 'ssr-test');
+  assert.deepEqual(Object.keys(options.federation.remotes), Object.values(remotes).map(r => r.name));
+  const ids = options.host.requests();
+  assert.equal(ids.length, 10);
+  assert(ids.includes('ssr_product/ProductDetail'));
+  assert.equal(edgeOptions(ssr, false, 'rsbuild', 'remote').host, undefined);
+});
+
+test('Angular compiles partial declarations in production and includes the Rspack stylesheet', async () => {
+  const { edgeOptions } = await import('./adapters/build.mjs');
+  for (const bundler of ['vite', 'rspack']) {
+    const options = edgeOptions('angular-' + bundler, true, bundler, 'host');
+    assert.equal(options.entry[0], options.shims[0].match);
+    assert.match(options.shims[0].contents, /enableProdMode\(\)/);
+    assert.equal(options.entry.includes('../shared/store.css'), bundler === 'rspack');
+  }
+  assert.equal(edgeOptions('angular-vite', false, 'vite', 'remote').shims[0].match,
+    '../../shared/entry');
+  assert.deepEqual(edgeOptions(mixed, true, 'vite', 'test'), { appUid: 'test' });
+});
+
+test('composition uses the stable server pins and rejects a different product', async () => {
+  const { runtimeDependencies } = await import('./adapters/compose.mjs');
+  const { remotes } = await import('../ssr-runtime-remotes/shared/remotes.ts');
+  const classic = fixture().examples[ssr].classic;
+  const builds = { candidate: { url: 'https://candidate.example.org' } };
+  for (const [i, key] of Object.keys(remotes).entries()) {
+    const pin = classic.remotes[i];
+    pin.uid = key;
+    builds[key] = { url: pin.url, applicationUid: pin.uid };
+  }
+  const deployment = { url: classic.url, builds };
+  const deps = runtimeDependencies(classic, deployment);
+  assert.equal(Object.keys(deps).length, 5);
+  assert.equal(deps.ssr_product.default_url, builds.product.url);
+  builds.product.url = builds.candidate.url;
+  assert.throws(() => runtimeDependencies(classic, deployment), /Unpinned Fastify remote/);
+});

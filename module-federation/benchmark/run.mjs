@@ -8,7 +8,7 @@ import { verifyHeaders } from './adapters/with-tap.mjs';
 import { capture, inspect, ready, routes, shop } from './journeys/storefront.mjs';
 import { examples, modes, router, ssr } from './matrix.mjs';
 import { observe } from './metrics.mjs';
-import { validateMatrix, verifyManifest, verifyRequests } from './proof.mjs';
+import { validateMatrix, verifyInspector, verifyManifest, verifyRequests } from './proof.mjs';
 import { rotation, summarize, table } from './report.mjs';
 
 const { chromium } = createRequire(new URL('../../scripts/package.json', import.meta.url))(
@@ -39,9 +39,10 @@ async function visit(name, mode, path, action) {
     viewport: { width: 1440, height: 960 },
     serviceWorkers: 'block',
   });
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(30000);
+  page.setDefaultNavigationTimeout(45000);
   try {
-    const sample = await observe(page);
+    const sample = await observe(page, mode === 'composed' && pin.release ? pin : undefined);
     const response = await page.goto(pin.url + path, { waitUntil: 'domcontentloaded' });
     assert(
       response?.ok() && response.url() === pin.url + path,
@@ -52,7 +53,7 @@ async function visit(name, mode, path, action) {
     if (name === ssr) {
       assert.match(await response.text(), /data-build="stable"/, 'Expected stable server HTML');
       if (mode !== 'composed') assert.equal(headers['x-zephyr-origin'], pin.client);
-      if (mode === 'classic') {
+      if (mode === 'classic' || mode === 'composed') {
         assert.equal(headers['x-zephyr-cohort'], 'stable');
         await page
           .locator('#release')
@@ -73,9 +74,23 @@ async function check(name, mode) {
     await shop(page);
     const checkout = await capture(page, join(out, name + '-' + mode + '-checkout.png'));
     const before = await sample();
-    await inspect(page);
+    const inspectingHost = name === router && mode === 'composed';
+    const [response] = await Promise.all([
+      inspectingHost ? page.waitForResponse(pin.url + '/mf-manifest.json') : undefined,
+      inspect(page),
+    ]);
     const after = await sample();
-    verifyRequests(mode, pin, after.urls);
+    let manifest;
+    if (inspectingHost) {
+      const url = pins.examples[name].classic.url + '/mf-manifest.json';
+      const expected = await fetch(url, { redirect: 'error' });
+      assert(response.ok() && expected.ok, 'Cannot verify inspector manifest');
+      manifest = {
+        actual: await response.body(),
+        expected: Buffer.from(await expected.arrayBuffer()),
+      };
+    }
+    verifyInspector(name, mode, pin, before.urls, after.urls, manifest);
     const inspector = {
       extraRequests: after.requests - before.requests,
       extraTransfer: after.transfer - before.transfer,
@@ -119,7 +134,7 @@ try {
     for (const mode of variants) {
       try {
         const pin = pins.examples[name][mode];
-        if (mode !== 'composed') await verifyManifest(name, mode, pin);
+        if (mode !== 'composed' || pin.release) await verifyManifest(name, mode, pin);
         if (mode === 'classic')
           for (const remote of pin.remotes) await verifyManifest(name, 'remote', remote);
         const proof = await check(name, mode);
@@ -149,14 +164,25 @@ try {
         for (const mode of rotation(name, round, values.public)) {
           const { delivery, ...metrics } = await measure(name, mode);
           raw[name][mode].push({ round, delivery, metrics });
+          console.log(
+            'sample',
+            name,
+            mode,
+            round,
+            metrics.initial.js.brotli,
+            metrics.checkout.js.brotli
+          );
         }
       }
+      await writeFile(join(out, 'samples.json'), JSON.stringify(raw));
       results[name] = Object.fromEntries(
         variants.map(mode => [mode, summarize(raw[name][mode].map(row => row.metrics))])
       );
     }
     // Reject a moved alias even if the page continued to render during sampling.
     for (const [name, row] of Object.entries(pins.examples)) {
+      if (!values.public && row.composed.release)
+        await verifyManifest(name, 'composed', row.composed);
       for (const mode of modes(name, true)) await verifyManifest(name, mode, row[mode]);
       for (const remote of row.classic.remotes) await verifyManifest(name, 'remote', remote);
     }

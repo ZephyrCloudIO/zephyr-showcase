@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-const { expect } = createRequire(new URL('../../../scripts/package.json', import.meta.url))(
+const { expect: playwrightExpect } = createRequire(new URL('../../../scripts/package.json', import.meta.url))(
   '@playwright/test'
 );
 
+// Apply the same readiness budget to all asynchronous features.
+const expect = playwrightExpect.configure({ timeout: 30000 });
+
 export async function ready(page) {
-  await expect(page.locator('#products .card')).toHaveCount(6, { timeout: 30000 });
+  await expect(page.locator('#products .card')).toHaveCount(6);
   await expect(page.locator('.recs .card')).toHaveCount(4);
   await expect(page.locator('#account')).toContainText('Release channels');
   await expect(page.locator('#cart .total')).toContainText('$160.00');
@@ -67,11 +70,28 @@ const hash = data => createHash('sha256').update(data).digest('hex');
 // Run outside timed samples. Content hashes and deployment origins differ between bundlers.
 export async function capture(page, path) {
   await page.locator('#campaign').scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
   const markup = await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all(Array.from(document.images, image => image.decode()));
+    await Promise.all(
+      Array.from(document.images, async image => {
+        try {
+          await image.decode();
+        } catch (error) {
+          throw new Error('Could not decode ' + (image.currentSrc || image.src), { cause: error });
+        }
+      })
+    );
     scrollTo({ top: 0, behavior: 'instant' });
     const root = document.querySelector('.page').cloneNode(true);
+    // Angular keeps its inspector in the DOM while closed. Compare names and exposes.
+    const config = root.querySelector('dialog[aria-labelledby="config-title"] pre');
+    if (config) {
+      const info = JSON.parse(config.textContent);
+      info.host.url = '<deployment>';
+      for (const remote of info.remotes) remote.entry = '<deployment>';
+      config.textContent = JSON.stringify(info);
+    }
     root.querySelector('#release')?.remove();
     root.querySelector('[href="#release"]')?.remove();
     for (const el of root.querySelectorAll('*')) {

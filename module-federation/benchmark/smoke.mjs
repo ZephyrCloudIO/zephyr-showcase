@@ -30,6 +30,41 @@ async function listen(handler) {
   return server;
 }
 
+// A later request can have headers before Chromium reports its encoded size.
+async function verifyLateTransfer(browser) {
+  const server = await listen(async (req, res) => {
+    if (req.url === '/') {
+      res.setHeader('Content-Type', 'text/html');
+      res.end('<h1>Transfer check</h1><script src="/initial.js"></script>');
+    } else if (req.url === '/initial.js') {
+      res.setHeader('Content-Type', 'application/javascript');
+      res.end('window.ready = true');
+    } else {
+      res.writeHead(200, { 'Content-Type': 'text/plain' });
+      res.write('start');
+      await delay(400);
+      res.end('finish');
+    }
+  });
+  const page = await browser.newPage();
+  try {
+    const sample = await observe(page);
+    await page.goto('http://127.0.0.1:' + server.address().port);
+    const before = await sample();
+    await page.evaluate(async () => {
+      await fetch('/late');
+    });
+    const after = await sample();
+    assert.equal(after.requests, before.requests + 1);
+    assert(after.transfer > before.transfer);
+    assert.deepEqual(after.js, before.js);
+    console.log('PASS late transfer');
+  } finally {
+    await page.close();
+    server.close();
+  }
+}
+
 async function verify(browser, name, bundler) {
   const cwd = resolve(
     process.env.BASELINE_ROOT ?? resolve(import.meta.dirname, '../baseline'),
@@ -118,6 +153,7 @@ async function verify(browser, name, bundler) {
 
 const browser = await chromium.launch();
 try {
+  await verifyLateTransfer(browser);
   for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(examples)) {
     let reference;
     for (const bundler of examples[name]) {

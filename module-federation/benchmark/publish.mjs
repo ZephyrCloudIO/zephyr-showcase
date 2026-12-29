@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { examples, ssr, mixed } from './matrix.mjs';
 import { adapterRevision } from './adapters/with-tap.mjs';
@@ -28,17 +28,17 @@ const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const run = (cwd, args, env = process.env) =>
   execFileSync('pnpm', args, { cwd, stdio: 'inherit', env });
 
-function wrap(directory, uid) {
+function wrap(directory, uid, host) {
   const file = readdirSync(directory).find(f =>
     /^(rsbuild|rspack|webpack|vite)\.config\.[jt]s$/.test(f)
   );
   assert(file, 'Missing bundler config in ' + directory);
   const bundler = file.split('.')[0];
-  const [pkg, factory, prefix] = {
-    rsbuild: ['rsbuild-plugin/src/plugin.ts', 'pluginZephyrEdge', ''],
-    rspack: ['packer/src/rspack.ts', 'ZephyrEdgeRspackPlugin', 'new '],
-    webpack: ['packer/src/webpack.ts', 'ZephyrEdgeWebpackPlugin', 'new '],
-    vite: ['packer/src/vite.ts', 'zephyrEdgeVitePlugin', ''],
+  const [pkg, factory] = {
+    rsbuild: ['rsbuild-plugin/src/plugin.ts', 'pluginZephyrEdge'],
+    rspack: ['packer/src/rspack.ts', 'ZephyrEdgeRspackPlugin'],
+    webpack: ['packer/src/webpack.ts', 'ZephyrEdgeWebpackPlugin'],
+    vite: ['packer/src/vite.ts', 'zephyrEdgeVitePlugin'],
   }[bundler];
   const adapter = pathToFileURL(join(tap, 'packages/zephyr-edge-' + pkg)).href;
   const path = join(directory, file);
@@ -49,19 +49,21 @@ function wrap(directory, uid) {
   const source = cjs
     ? "const base = require('./original-" + file + "');"
     : "import base from './original-" + file + "';";
-  const config =
-    source +
-    '\n' +
+  const example = basename(dirname(directory));
+  const typed = file.endsWith('.ts');
+  const params = [adapter, factory, bundler, example, host, uid].map(v => JSON.stringify(v));
+  const config = [
+    source,
     (cjs ? 'module.exports =' : 'export default') +
-    ` async (...args) => {
-    const { ${factory} } = await import(process.env.BENCHMARK_ADAPTER);
-    const config = await (typeof base === 'function' ? base(...args) : base);
-    const plugin = ${prefix}${factory}(${bundler === 'vite' ? JSON.stringify({ appUid: uid }) : ''});
-    return { ...config, plugins: [...(config.plugins ?? []), plugin] };
-  };\n`;
+      ` async (...args${typed ? ': unknown[]' : ''}) => {`,
+    `  const { configure } = await import(process.env.BENCHMARK_ADAPTER${typed ? '!' : ''});`,
+    `  return configure(base, args, ${params.join(', ')});`,
+    '};',
+    '',
+  ].join('\n');
   writeFileSync(path, config);
   return {
-    adapter,
+    adapter: new URL('./adapters/build.mjs', import.meta.url).href,
     restore() {
       writeFileSync(path, original);
       rmSync(backup);
@@ -84,7 +86,7 @@ async function publish(directory, mode, remoteDependencies = {}, script = 'build
   const uid = [appName, project, 'zephyrcloudio']
     .map(part => part.replace(/[^a-z0-9]/gi, '-').toLowerCase())
     .join('.');
-  const wrapper = edge && wrap(directory, uid);
+  const wrapper = edge && wrap(directory, uid, mode === 'classic');
   try {
     writeFileSync(
       file,
@@ -147,7 +149,14 @@ for (const [name, bundlers] of Object.entries(examples)) {
     remotes.set(json(join(dir, 'package.json')).name, pin);
   }
   const dependencies = {};
-  if (name !== ssr) {
+  if (name === ssr) {
+    const { remotes: containers } = await import('../ssr-runtime-remotes/shared/remotes.ts');
+    for (const [key, container] of Object.entries(containers)) {
+      const folder = key === 'design' ? 'design-system' : key;
+      const remote = remotes.get(json(join(directory, folder, 'package.json')).name);
+      dependencies[container.name] = remote.uid + '@' + remote.version;
+    }
+  } else {
     const aliases =
       name === mixed
         ? json(join(host, 'package.json'))['zephyr:dependencies']
