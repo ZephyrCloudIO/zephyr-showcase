@@ -22,6 +22,43 @@ At checkout, the linked clients used 68.1% to 84.3% less Brotli JavaScript than 
 
 All 23 pinned previews passed the browser checks. All 18 live comparisons stayed below 0.5% overhead. React SSR had the largest increase at 55 bytes (0.070%). The [full report](benchmark/results/bfeed1907e1a199dc081f25b30f1e6b190a5cab6/0ca8dbc17/) includes 158 timed visits, request counts, timings, ranges, deployment versions and reproduction steps. Cloudflare Workers rendered the stable SSR product in all three modes. These timings exclude Fastify.
 
+## Do shoppers see the same storefront?
+
+**Reverse tree shaking matched classic federation pixel for pixel** on all seven storefronts, both on first load and at checkout. The monoliths matched too, except for one link on the server-rendered React page.
+
+Read each comparison from left to right. The columns show the **monolith**, **reverse tree shaking** and **classic Module Federation** (unshaken).
+
+### React Rsbuild
+
+![Three identical React Rsbuild storefronts with the Edge Hoodie banner, product grid and cart](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-rsbuild-initial.png)
+
+![All three React Rsbuild checkout dialogs show the same items and a $230.40 total](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-rsbuild-checkout.png)
+
+### React SSR
+
+The monolith says “Open local build”. Both federated builds say “Open pinned build”. All 636 pixels that differed were in this link.
+
+![Close-up of the React SSR release panel showing the local and pinned build links](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-ssr-vite-detail.png)
+
+<details>
+<summary>Full-size screenshots for all seven storefronts and nine monolith builds</summary>
+
+| Storefront | First load | Checkout |
+|---|---|---|
+| Angular Rspack | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/angular-rspack-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/angular-rspack-checkout.png) |
+| Angular Vite | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/angular-vite-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/angular-vite-checkout.png) |
+| React Rsbuild | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-rsbuild-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-rsbuild-checkout.png) |
+| React mixed (Vite) | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-vite-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-vite-checkout.png) |
+| React mixed (Rspack) | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-rspack-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-rspack-checkout.png) |
+| React mixed (Webpack) | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-webpack-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-mixed-webpack-checkout.png) |
+| React Webpack | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-webpack-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-webpack-checkout.png) |
+| React SSR | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-ssr-vite-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/react-ssr-vite-checkout.png) |
+| TanStack Router | [Storefront](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/tanstack-router-rsbuild-initial.png) | [Order review](benchmark/results/9fc18961d9e5c7974c575d155f4aadf0b06eea28/screenshots/tanstack-router-rsbuild-checkout.png) |
+
+</details>
+
+Chromium 161 captured 23 deployments of [showcase commit `9fc1896`](https://github.com/ZephyrCloudIO/zephyr-showcase/commit/9fc18961d9e5c7974c575d155f4aadf0b06eea28). Each visit used a fresh browser context with a 1,440 × 960 viewport. These screenshots keep the SSR controls visible and show checkout before order confirmation. The [automated comparison](benchmark/journeys/storefront.mjs) hides the SSR release controls and captures the cart after confirmation.
+
 ## How much JavaScript does federation add with the same optimizer?
 
 **Six of seven linked clients stayed below 0.5% overhead at both checkpoints.** React SSR added 1,132 bytes (1.453%). It needs to save 743 bytes to meet the target.
