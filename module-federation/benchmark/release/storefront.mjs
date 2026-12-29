@@ -81,6 +81,24 @@ export function sourceBindings(record, graph, folder, sources) {
   };
 }
 
+export async function clientSources(cwd, files, folder, ng) {
+  const sources = {};
+  const src = posix.join(folder, 'src') + '/';
+  for (const f of files) {
+    if (!(f.startsWith(src) || f.startsWith('shared/')) || f.endsWith('.d.ts')) continue;
+    if (script.test(f) || f.endsWith('.css') || /\.(?:svg|webp|png|jpe?g|woff2?)$/.test(f))
+      sources[f] = readFileSync(join(cwd, f));
+  }
+  if (ng) {
+    const output = await angular(cwd, folder);
+    for (const [file, code] of Object.entries(output)) {
+      delete sources[file.slice(0, -3) + '.ts'];
+      sources[file] = code;
+    }
+  }
+  return sources;
+}
+
 export async function compileStore({
   tap,
   root,
@@ -112,13 +130,8 @@ export async function compileStore({
     const host = pin === classic;
     const pkg = readJSON(join(cwd, folder, 'package.json'));
     const packages = Object.keys({ ...dependencies, ...pkg.dependencies, ...pkg.peerDependencies });
-    const sources = {};
     const src = folder + '/src/';
-    for (const f of files) {
-      if (!(f.startsWith(src) || f.startsWith('shared/')) || f.endsWith('.d.ts')) continue;
-      if (script.test(f) || f.endsWith('.css') || /\.(?:svg|webp|png|jpe?g|woff2?)$/.test(f))
-        sources[f] = readFileSync(join(cwd, f));
-    }
+    const sources = await clientSources(cwd, files, folder, host && ng);
     assert.match(pin.buildId, /^[a-f0-9-]+$/i);
     const record = readJSON(join(inputs, pin.buildId + '.json'));
     const bindings = federationBindings(
@@ -129,13 +142,6 @@ export async function compileStore({
     const define = {};
     let entry;
     if (host) {
-      if (ng) {
-        const output = await angular(cwd, folder);
-        for (const [file, code] of Object.entries(output)) {
-          delete sources[file.slice(0, -3) + '.ts'];
-          sources[file] = code;
-        }
-      }
       entry = clientEntry(sources, src, client);
       // This CommonJS configuration exports inspector data and build-only functions.
       if (files.includes('federation.js')) {

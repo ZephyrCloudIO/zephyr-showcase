@@ -20,3 +20,8 @@ export const modes = (name, publicOnly = false) => [
 export const clientInputs = {
   'angular-rspack': { styles: ['shared/store.css'] },
 };
+
+export const nativeInputs = {
+  'angular-rspack': { styles: ['src/shared/store.css'] },
+  [ssr]: { define: { __CARD_BUILD__: '"stable"' } },
+};

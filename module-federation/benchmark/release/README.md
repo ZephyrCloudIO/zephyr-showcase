@@ -77,7 +77,29 @@ JS
 
 A new remote requires a new trusted selection and release. Keep the existing host pack when its imports and metadata remain compatible. Publish all files together. Retain the prior immutable release for rollback. This path is opt-in. It does not change request-time composition.
 
-## Local check of the graph-based adapter
+## Compare both clients with the same optimizer
+
+Use this check to evaluate the 0.5% size target. Keep the original production builds to measure the effect of switching from each team's current toolchain.
+
+Run the [comparison](compare.mjs) after the release build above. Keep the reviewed sources, private packs, installed dependencies and renderer in place. Install Chromium as described in the [benchmark guide](../README.md).
+
+```sh
+node "$B/release/compare.mjs" --root "$SOURCE" --pins controls.json --output "$OUT"
+```
+
+The command writes screenshots and `comparison.json` under the release output directory. Keep those files outside the public deployment. The [recorded local run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dcb9415/comparison.json) includes both clients, both checkpoints, the inspector and all emitted JavaScript. It records request counts, raw bytes, gzip, Brotli, CSS and parity hashes.
+
+- The [native control](native.mjs) reads tracked standalone sources. It builds one pack with local imports and no remotes or federation runtime. It keeps the original static and lazy imports.
+- The linked client uses the selected host and remote packs. The command verifies the selected snapshots and reproduces the release manifest before measurement.
+- Both use [the same link function](link.mjs), frozen dependency installation, ES2022 target, production defines, esbuild splitting and Rolldown minification. Both Angular clients use ahead-of-time compilation. The check rejects different installed versions of shared libraries and Angular tools.
+- Each client starts in a fresh Chromium context on loopback. The check compares normalized markup and full-page screenshots at readiness and after checkout. It checks the inspector, design changes and direct router visits separately. SSR uses the corresponding server markup and the stable product.
+- The gap includes differences in host code, runtime lookups, error handling, inspector data and chunk boundaries. It does not measure the linker alone. SSR used one native script and twelve linked scripts. The native client imports the components statically. The linked client retains runtime selection and recovery code.
+
+The [paired results](../../README.md) use Brotli quality 4 per response. Two runs reproduced the same sizes, request counts and parity hashes. The linked clients also emitted more total JavaScript across all chunks. React Rsbuild added 1,014 bytes across all chunks and 1,009 bytes through checkout.
+
+The source was `ad0f310`. With TAP used `b3dcb9415`. We reused the 43 verified builds described below. The JSON records the second run. The local run measures bytes. It cannot establish a timing advantage or satisfy the live preview gate.
+
+## Local check against the original production builds
 
 With TAP `b3dcb9415` rebuilt the seven clients from the pinned federated source at showcase commit `ad0f310`. This check used the 43 original build outputs. They predate the capture callback, so we recovered their source paths from the saved private packs. We verified their UIDs, snapshots and factory pack hashes. New previews must capture their own source records.
 

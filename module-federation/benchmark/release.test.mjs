@@ -227,3 +227,13 @@ test('a host can select its own client entry and global styles', async () => {
   assert.equal(sources[wrapper], 'import "./theme/base.css";import "./theme/colors.css";import "./lab/ui/screen.ts";');
   assert.throws(() => clientEntry(sources, 'lab/', { entry: 'missing.js' }), /Missing client input/);
 });
+
+test('the native control excludes server dependencies and rejects runtime or version drift', async () => {
+  const { nativePackages } = await import('./release/native.mjs');
+  const deps = { library: '^1', server: '2' };
+  const shared = { library: '^1' };
+  assert.deepEqual(nativePackages(deps, shared, () => '1.1'), ['library']);
+  assert.throws(() => nativePackages(deps, shared, (_, side) => side), /Dependency drift/);
+  const mf = { '@module-federation/runtime': '1' };
+  assert.throws(() => nativePackages(mf, mf, () => '1'), /Federation dependency/);
+});

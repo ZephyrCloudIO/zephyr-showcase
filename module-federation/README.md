@@ -2,7 +2,25 @@
 
 Teams can release storefront features independently with Module Federation. What does a shopper pay for that independence? We compare three production builds of the same store, from the first visit through a demo order.
 
-**The current adapter uses federation metadata.** In a [local Chromium check](benchmark/release/#local-check-of-the-graph-based-adapter), six stores met the size target. React SSR exceeded native by 5,132 Brotli bytes (+6.89%). The full live matrix has not run with this adapter.
+## How much JavaScript does federation add with the same optimizer?
+
+**All seven linked clients exceeded the 0.5% overhead target at both checkpoints.** Six added 394–1,320 Brotli bytes through checkout. React SSR added 4,648 bytes.
+
+We compiled each [standalone monolith](baseline/) and its federated counterpart with the same dependency installation, compiler, chunking rules and minifier. Each cell shows initial load / cumulative through checkout in Brotli bytes or percent.
+
+| Storefront | Native | Linked | Extra bytes | Overhead |
+|---|---:|---:|---:|---:|
+| Angular Rspack | 65,054 / 65,054 | 65,448 / 65,448 | +394 / +394 | +0.61% / +0.61% |
+| Angular Vite | 65,051 / 65,051 | 65,528 / 65,528 | +477 / +477 | +0.73% / +0.73% |
+| React Rsbuild | 77,902 / 77,942 | 78,907 / 78,951 | +1,005 / +1,009 | +1.29% / +1.29% |
+| React mixed | 75,542 / 76,007 | 76,860 / 77,327 | +1,318 / +1,320 | +1.74% / +1.74% |
+| React Webpack | 77,941 / 77,981 | 78,985 / 79,025 | +1,044 / +1,044 | +1.34% / +1.34% |
+| React SSR | 74,947 / 74,947 | 79,595 / 79,595 | +4,648 / +4,648 | +6.20% / +6.20% |
+| TanStack Router | 105,935 / 105,975 | 106,697 / 106,737 | +762 / +762 | +0.72% / +0.72% |
+
+Both clients passed local Chromium checks for markup, screenshots and shopping actions. The mixed example has one source tree, so this experiment uses one native control. The [method and raw results](benchmark/release/#compare-both-clients-with-the-same-optimizer) cover local size only. The full live matrix has not run with this adapter.
+
+The original native production builds answer a second question. How does a linked app compare with what a team ships using its own bundler? Those builds already optimize JavaScript. Their compiler, chunking and preload choices can change the sign of the gap. For example, React Rsbuild shipped 82,402 bytes through checkout with its usual bundler and 77,942 with the shared optimizer. The linked client shipped 78,951 bytes.
 
 ## Historical live results with the specialized adapter
 

@@ -2,6 +2,8 @@
 
 The [comparison](../README.md) uses seven storefronts. Each has one classic and one composed deployment. Nine native builds bring the required total to **23**. The two extra builds use the mixed React app's source with Rspack and Webpack.
 
+Use the [paired size check](release/#compare-both-clients-with-the-same-optimizer) to measure the gap with the same optimizer on both sides. Keep the original production builds in the live matrix. The local check cannot approve a release.
+
 The [release linker](release/) creates private ES module packs and links them before deployment. With TAP builds must retain the private expose records in `test-results/benchmark/inputs/` and the local build outputs. Use that guide for the linked comparison. The request-time composer procedure below remains available for factory packs. Each full run must use one composition strategy across all seven examples.
 
 The [React link study](link-study/) tests a different build sequence locally. It cannot satisfy the preview gate.

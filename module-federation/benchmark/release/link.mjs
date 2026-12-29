@@ -8,16 +8,29 @@ import { angularLinker } from './angular.mjs';
 export async function linkStore({ tap, cwd, packs, selection }) {
   const { host, remotes, runtime, angular, define } = selection;
   assert.equal(selection.schema, 1, 'Unsupported release selection');
-  const { linkRelease } = await import(
-    pathToFileURL(join(tap, 'packages/zephyr-edge-packer/src/release.ts'))
-  );
   function load(pin) {
     assert.match(pin.sha256, /^[a-f0-9]{64}$/);
     return { ...pin, bytes: readFileSync(join(packs, pin.sha256 + '.pack')) };
   }
-  return linkRelease({
+  return optimizeClient({
+    tap,
+    cwd,
     host: load(host),
     remotes: remotes.map(load),
+    runtime,
+    angular,
+    define,
+  });
+}
+
+// Both sides of the controlled comparison must use the same optimizer.
+export async function optimizeClient({ tap, cwd, host, remotes, runtime, angular, define }) {
+  const { linkRelease } = await import(
+    pathToFileURL(join(tap, 'packages/zephyr-edge-packer/src/release.ts'))
+  );
+  return linkRelease({
+    host,
+    remotes,
     cwd,
     runtime,
     define,
