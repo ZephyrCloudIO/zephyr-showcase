@@ -24,6 +24,10 @@ The SSR build produces client assets and a Fastify bundle. Set `CLIENT_ORIGIN` t
 
 Edit the corresponding federated example first. From the repository root, run `pnpm -C scripts sync-baselines`. Review the copied files and run `pnpm -C scripts sync-baselines --check`.
 
-The sync command owns `src/features/` and copied files under `src/shared/`. It replaces stale copies and removes obsolete files in those directories. Each Angular host supplies its own local inspector entry. Update dependency ranges and lockfiles together. The check compares resolved versions too.
+The sync command copies features, assets, shared code and host components. It also generates the import map in each app’s `paths.json`. TypeScript, the production bundler and the [paired size check](../benchmark/release/#compare-both-clients-with-the-same-optimizer) use that map. The bundler reads absolute paths from `aliases.cjs`.
 
-Each host owns its entry point, state, routing, and bundler configuration. Chromium checks the rendered result. The [comparison](../README.md) lists these apps separately from the starter catalog.
+For example, the [Rsbuild host](react-rsbuild/src/App.tsx) still calls `lazy(() => import('rsbuild_checkout/Checkout'))`. Its [alias](react-rsbuild/paths.json) resolves to `src/features/checkout/Checkout.tsx`. The bundler can split the feature at that import. The native app needs no remote entry or federation runtime.
+
+Keep the host’s loading states, timeouts, error boundaries, retries and inspector where the example provides them. Local adapters describe the bundled features and load them from the app. The SSR server renders the stable product. The browser loads the corresponding local modules before hydration.
+
+Update dependency ranges and lockfiles together. The sync check compares resolved versions. The benchmark tests check that every alias points inside the standalone app. Chromium checks the rendered result. The [comparison](../README.md) lists these apps separately from the starter catalog.

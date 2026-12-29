@@ -2,25 +2,43 @@
 
 Teams can release storefront features independently with Module Federation. What does a shopper pay for that independence? We compare three production builds of the same store, from the first visit through a demo order.
 
+## What does each production build ship?
+
+Each cell shows initial load / cumulative through checkout in Brotli KiB. The gap compares the linked release with the native build in that row. The mixed React host uses Vite. Its Rspack and Webpack controls use the same source.
+
+| Storefront | Monolith | Classic federation | Reverse tree shaking | Gap in KiB and % |
+|---|---:|---:|---:|---:|
+| [Angular Rspack](angular-rspack/) | 65.9 / 65.9 | 381.3 / 381.3 | 63.6 / 63.6 | -2.2 KiB (-3.4%) / -2.2 KiB (-3.4%) |
+| [Angular Vite](angular-vite/) | 64.4 / 64.4 | 406.5 / 406.5 | 63.8 / 63.8 | -0.6 KiB (-0.9%) / -0.6 KiB (-0.9%) |
+| [React Rsbuild](react-rsbuild/) | 80.4 / 80.9 | 291.2 / 291.9 | 76.8 / 76.8 | -3.7 KiB (-4.6%) / -4.1 KiB (-5.1%) |
+| [React mixed](react-vite-rspack-webpack/) (Vite) | 76.5 / 76.9 | 294.3 / 296.2 | 74.4 / 74.8 | -2.1 KiB (-2.7%) / -2.1 KiB (-2.7%) |
+| [React mixed](react-vite-rspack-webpack/) (Rspack) | 76.3 / 76.8 | 294.3 / 296.2 | 74.4 / 74.8 | -1.9 KiB (-2.5%) / -2.0 KiB (-2.6%) |
+| [React mixed](react-vite-rspack-webpack/) (Webpack) | 82.3 / 82.9 | 294.3 / 296.2 | 74.4 / 74.8 | -8.0 KiB (-9.7%) / -8.0 KiB (-9.7%) |
+| [React Webpack](react-webpack/) | 77.4 / 77.9 | 249.4 / 250.2 | 76.7 / 76.8 | -0.6 KiB (-0.8%) / -1.1 KiB (-1.4%) |
+| [React SSR](ssr-runtime-remotes/) | 77.1 / 77.1 | 273.8 / 273.8 | 77.2 / 77.2 | +0.1 KiB (+0.1%) / +0.1 KiB (+0.1%) |
+| [TanStack Router](tanstack-router-rsbuild/) | 109.0 / 109.5 | 325.8 / 326.5 | 104.2 / 104.2 | -4.8 KiB (-4.4%) / -5.2 KiB (-4.8%) |
+
+At checkout, the linked clients used 68.1% to 84.3% less Brotli JavaScript than classic federation. **All seven primary native builds became ready sooner than their linked counterparts.** Median readiness took 129–700 ms longer for the linked builds. They beat classic federation in five of seven stores. This run includes network and edge costs. It cannot isolate the cause of the delay.
+
+All 23 pinned previews passed the browser checks. All 18 live comparisons stayed below 0.5% overhead. React SSR had the largest increase at 55 bytes (0.070%). The [full report](benchmark/results/bfeed1907e1a199dc081f25b30f1e6b190a5cab6/0ca8dbc17/) includes 158 timed visits, request counts, timings, ranges, deployment versions and reproduction steps. Cloudflare Workers rendered the stable SSR product in all three modes. These timings exclude Fastify.
+
 ## How much JavaScript does federation add with the same optimizer?
 
-**Two of seven linked clients stayed below 0.5% overhead at both checkpoints.** Both Angular builds passed. Four React clients still need to save 233–330 bytes through checkout. React SSR needs to save 3,713 bytes.
+**Six of seven linked clients stayed below 0.5% overhead at both checkpoints.** React SSR added 1,132 bytes (1.453%). It needs to save 743 bytes to meet the target.
 
-We compiled each [standalone monolith](baseline/) and its federated counterpart with the same dependency installation, compiler, chunking rules and minifier. Each cell shows initial load / cumulative through checkout in Brotli bytes or percent.
+The [standalone apps](baseline/) now use the host's loading states, fallback UI, retries and inspectors where applicable. Bundler aliases resolve feature imports locally. The paired comparison uses the same compiler, dependency installation and minifier for both clients. Each cell shows initial load / cumulative through checkout in Brotli bytes or percent.
 
 | Storefront | Native | Linked | Extra bytes | Overhead |
 |---|---:|---:|---:|---:|
-| Angular Rspack | 65,054 / 65,054 | 65,168 / 65,168 | +114 / +114 | +0.18% / +0.18% |
-| Angular Vite | 65,051 / 65,051 | 65,315 / 65,315 | +264 / +264 | +0.41% / +0.41% |
-| React Rsbuild | 77,902 / 77,942 | 78,617 / 78,661 | +715 / +719 | +0.92% / +0.92% |
-| React mixed | 75,542 / 76,007 | 76,164 / 76,629 | +622 / +622 | +0.82% / +0.82% |
-| React Webpack | 77,941 / 77,981 | 78,574 / 78,614 | +633 / +633 | +0.81% / +0.81% |
-| React SSR | 74,947 / 74,947 | 79,034 / 79,034 | +4,087 / +4,087 | +5.45% / +5.45% |
-| TanStack Router | 105,935 / 105,975 | 106,697 / 106,737 | +762 / +762 | +0.72% / +0.72% |
+| [Angular Rspack](baseline/angular-rspack/) | 65,054 / 65,054 | 65,165 / 65,165 | +111 / +111 | +0.171% / +0.171% |
+| [Angular Vite](baseline/angular-vite/) | 65,264 / 65,264 | 65,324 / 65,324 | +60 / +60 | +0.092% / +0.092% |
+| [React Rsbuild](baseline/react-rsbuild/) | 78,521 / 78,565 | 78,608 / 78,652 | +87 / +87 | +0.111% / +0.111% |
+| [React mixed](baseline/react-vite-rspack-webpack/) | 76,067 / 76,532 | 76,164 / 76,629 | +97 / +97 | +0.128% / +0.127% |
+| [React Webpack](baseline/react-webpack/) | 78,473 / 78,513 | 78,575 / 78,615 | +102 / +102 | +0.130% / +0.130% |
+| [React SSR](baseline/ssr-runtime-remotes/) | 77,906 / 77,906 | 79,038 / 79,038 | +1,132 / +1,132 | +1.453% / +1.453% |
+| [TanStack Router](baseline/tanstack-router-rsbuild/) | 106,516 / 106,556 | 106,697 / 106,737 | +181 / +181 | +0.170% / +0.170% |
 
-Both clients passed local Chromium checks for markup, screenshots and shopping actions. The mixed example has one source tree, so this experiment uses one native control. The [method and raw results](benchmark/release/#compare-both-clients-with-the-same-optimizer) cover local size only. The full live matrix has not run with this adapter.
-
-The original native production builds answer a second question. How does a linked app compare with what a team ships using its own bundler? Those builds already optimize JavaScript. Their compiler, chunking and preload choices can change the sign of the gap. For example, React Rsbuild shipped 82,402 bytes through checkout with its usual bundler and 77,942 with the shared optimizer. The current linked client shipped 78,661 bytes.
+The [before and after comparison](benchmark/results/bfeed1907e1a199dc081f25b30f1e6b190a5cab6/0ca8dbc17/#what-changed-when-we-matched-the-native-hosts) shows why the gap narrowed. The native controls gained up to 2,959 bytes. The linked builds changed by at most nine bytes through checkout. Replaying the original linked files reproduced the same six passes. The [paired check](benchmark/release/#compare-both-clients-with-the-same-optimizer) measures size on loopback. It cannot establish a speed advantage.
 
 ## Historical live results with the specialized adapter
 
@@ -68,7 +86,7 @@ We compress each decoded JavaScript response separately at Brotli quality 4 and 
 
 ## Reproduce a comparison
 
-For the historical results, use the runner from showcase commit `92b06b7` with the measured source checkout at `ad0f310`. New builds need a new preview index. Use Node 26 and the repository's pnpm version. Run these commands at the repository root with a [preview index](benchmark/) for the checked-out commit.
+For the current results, use showcase `bfeed19` and With TAP `0ca8dbc17`. For the historical results, use the runner from showcase commit `92b06b7` with the measured source checkout at `ad0f310`. New builds need a new preview index. Use Node 26 and the repository's pnpm version. Run these commands at the repository root with a [preview index](benchmark/) for the checked-out commit.
 
 ```sh
 pnpm --filter @zephyr-examples/scripts install --frozen-lockfile

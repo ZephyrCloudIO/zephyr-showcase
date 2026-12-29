@@ -14,13 +14,18 @@ import { observe, sizes } from '../metrics.mjs';
 import { remainingBytes } from '../report.mjs';
 import { validateMatrix } from '../proof.mjs';
 import { linkStore } from './link.mjs';
-import { compileNative } from './native.mjs';
+import { compileNative, replayRenderer } from './native.mjs';
 
 const { chromium } = createRequire(new URL('../../../scripts/package.json', import.meta.url))(
   '@playwright/test'
 );
 const { values } = parseArgs({
-  options: { root: { type: 'string' }, pins: { type: 'string' }, output: { type: 'string' } },
+  options: {
+    root: { type: 'string' },
+    pins: { type: 'string' },
+    output: { type: 'string' },
+    replay: { type: 'boolean' },
+  },
 });
 assert(
   values.root && values.pins && values.output && process.env.WITH_TAP_DIR,
@@ -32,12 +37,23 @@ const out = resolve(values.output);
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 const pins = read(values.pins);
-validateMatrix(pins, git(root, 'rev-parse', 'HEAD'), true);
+const commit = git(root, 'rev-parse', 'HEAD');
+validateMatrix(pins, values.replay ? pins.commit : commit, true);
+if (values.replay) {
+  // Only the standalone controls can change. Keep all original deployment proofs intact.
+  const stores = Object.keys(examples).map(name => 'module-federation/' + name);
+  git(root, 'diff', '--exit-code', pins.commit, 'HEAD', '--', ...stores);
+  assert.equal(git(root, 'status', '--porcelain', '--', ...stores), '');
+}
 assert.equal(git(tap, 'rev-parse', 'HEAD'), adapterRevision);
 assert.equal(
   git(tap, 'status', '--porcelain', '--', 'packages/zephyr-edge-packer', 'pnpm-lock.yaml'),
   ''
 );
+
+if (values.replay) {
+  await replayRenderer({ tap, baseline: join(root, 'module-federation/baseline', ssr), out });
+}
 
 function shell(dir, name, native) {
   const html = readFileSync(join(dir, 'index.html'), 'utf8');
@@ -49,7 +65,7 @@ function shell(dir, name, native) {
       '--input-type=module',
       '-e',
       `
-    import { render } from './render.js';
+    import { render } from '${native && values.replay ? './native-replay.mjs' : './render.js'}';
     const response = await render(${native});
     if (!response.ok) throw Error('SSR failed');
     const body = (await response.text()).match(/<body[^>]*>([\\s\\S]*?)<\\/body>/)[1];
@@ -145,8 +161,9 @@ async function visit(browser, name, release, native) {
 
 const browser = await chromium.launch();
 const result = {
-  scope: 'local-paired-size',
-  commit: pins.commit,
+  scope: values.replay ? 'local-paired-replay' : 'local-paired-size',
+  ...(values.replay ? { hostSource: pins.commit } : {}),
+  commit,
   adapterRevision,
   node: process.version,
   browser: browser.version(),
@@ -173,12 +190,12 @@ try {
       tap,
       cwd,
       baseline,
-      commit: pins.commit,
+      commit,
       client: nativeInputs[name],
     });
     assert.equal(native.manifest.compiler, linked.manifest.compiler);
     assert.equal(native.manifest.selections.length, 1);
-    assert.equal(native.manifest.selections[0].snapshot, pins.commit);
+    assert.equal(native.manifest.selections[0].snapshot, commit);
     const a = await visit(browser, name, native, true);
     const b = await visit(browser, name, linked, false);
     assert.deepEqual(b.parity, a.parity, name + ' markup or pixel mismatch');

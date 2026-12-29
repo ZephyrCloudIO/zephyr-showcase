@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{font-family:var(--font-sans,system-ui);color:var(--foreground,CanvasText);margin:0;font-size:13px;font-variant-numeric:tabular-nums}
+:root{--ok:var(--chart-2,#078775);--miss:var(--warning,#c5781c);--line:var(--border,#8885);--quiet:var(--muted-foreground,GrayText)}
+header,nav,.key{display:flex;align-items:center}header{justify-content:space-between;gap:10px;flex-wrap:wrap}strong{font-size:16px}nav{border:1px solid var(--line);border-radius:9px;padding:2px}
+button{color:inherit;border:0;background:transparent;cursor:pointer;font:inherit;border-radius:6px;padding:5px 10px}button[aria-pressed=true]{background:var(--secondary,#8883);font-weight:600}
+.key{gap:6px;color:var(--quiet);margin:13px 0;font-size:12px;flex-wrap:wrap}
+.key i{width:2px;height:12px;background:currentColor;margin-left:6px}
+.row{display:grid;grid-template-columns:21% 10% minmax(50px,1fr) 11% 12%;align-items:center;column-gap:10px;min-height:44px;border-bottom:1px solid var(--line)}
+.row>*:not(:first-child){text-align:right}.labels{min-height:32px;color:var(--quiet);font-size:12px}
+.track{position:relative;width:100%;height:10px;border-radius:2px;background:var(--secondary,#8882)}
+.track:after{content:"";width:1px;position:absolute;left:31.25%;height:20px;top:-5px;background:var(--foreground,CanvasText);opacity:.65}
+.track span{display:block;height:10px;border-radius:2px;background:var(--ok)}.over .track span{background:var(--miss)}
+b{font-weight:570}.old,footer{color:var(--quiet)}footer{line-height:1.5;font-size:12px;margin-top:12px}#rows .row:hover{background:var(--secondary,#8882)}
+@media(max-width:540px){.row{grid-template-columns:30% 14% minmax(30px,1fr) 15% 14%;column-gap:5px;min-height:47px;font-size:11px}.labels{min-height:25px}.scale{font-size:0}.scale:after{content:"Now";font-size:11px}strong{font-size:15px}}
+</style></head><body>
+<header><strong>Linked JavaScript overhead</strong><nav aria-label="Checkpoint"><button aria-pressed="false">Initial load</button><button aria-pressed="true">Through checkout</button></nav></header>
+<div class="key">Same optimizer for both clients · Brotli JS <i></i> 0.5% limit</div>
+<div class="row labels"><span>Storefront</span><span>Before</span><span class="scale">New gap · 0 to 1.6%</span><span>After</span><span>Extra B</span></div>
+<div id="rows" aria-live="polite"></div>
+<footer>Before uses the earlier native apps. After includes the matching host UI and error handling. Bars show the new gap. The linked builds changed by at most nine bytes through checkout.</footer>
+<script>
+const data=[[["Angular Rspack", 0.17523903218863435, 0.17062747870999484, 111, 65054, 65165], ["Angular Vite", 0.40583542143857176, 0.09193429762197614, 60, 65264, 65324], ["React Rsbuild", 0.917819824908217, 0.1107983851453831, 87, 78521, 78608], ["React mixed", 0.8233830187180713, 0.12751916073987513, 97, 76067, 76164], ["React Webpack", 0.8121527822327224, 0.12998101257757355, 102, 78473, 78575], ["React SSR", 5.4531869187559145, 1.4530331425050669, 1132, 77906, 79038], ["TanStack Router", 0.7193090102421307, 0.16992752262570132, 181, 106516, 106697]], [["Angular Rspack", 0.17523903218864328, 0.17062747870999478, 111, 65054, 65165], ["Angular Vite", 0.4058354214385636, 0.09193429762196617, 60, 65264, 65324], ["React Rsbuild", 0.922480819070591, 0.11073633297269776, 87, 78565, 78652], ["React mixed", 0.8183456786874893, 0.1267443683687869, 97, 76532, 76629], ["React Webpack", 0.8117361921493698, 0.1299147911810783, 102, 78513, 78615], ["React SSR", 5.453186918755921, 1.4530331425050702, 1132, 77906, 79038], ["TanStack Router", 0.719037508846426, 0.16986373362363452, 181, 106556, 106737]]];
+const tabs=document.querySelectorAll('button');
+function draw(i){
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
+ document.getElementById('rows').innerHTML=data[i].map(([name,old,now,extra,n,l])=>
+ '<div class="row '+(now>=.5?'over':'')+'" title="Native '+n.toLocaleString('en-US')+' B · Linked '+l.toLocaleString('en-US')+' B"><b>'+name+'</b><span class="old">'+old.toFixed(2)+'%</span><div class="track"><span style="width:'+now/1.6*100+'%"></span></div><b>'+now.toFixed(2)+'%</b><span>+'+extra.toLocaleString('en-US')+'</span></div>').join('')
+}
+tabs.forEach((t,i)=>t.onclick=()=>draw(i));draw(1)
+</script></body></html>

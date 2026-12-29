@@ -87,19 +87,29 @@ Run the [comparison](compare.mjs) after the release build above. Keep the review
 node "$B/release/compare.mjs" --root "$SOURCE" --pins controls.json --output "$OUT"
 ```
 
-The command writes screenshots and `comparison.json` under the release output directory. Keep those files outside the public deployment. The [recorded local run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/1ac708dbb/comparison.json) includes both clients, both checkpoints, the inspector and all emitted JavaScript. It records request counts, raw bytes, gzip, Brotli, CSS and parity hashes.
+The command writes screenshots and `comparison.json` under the release output directory. Keep those files outside the public deployment. The [recorded local run](../results/bfeed1907e1a199dc081f25b30f1e6b190a5cab6/0ca8dbc17/comparison.json) includes both clients, both checkpoints, the inspector and all emitted JavaScript. It records request counts, raw bytes, gzip, Brotli, CSS and parity hashes.
 
 - The [native control](native.mjs) reads tracked standalone sources. It builds one pack with local imports and no remotes or federation runtime. It keeps the original static and lazy imports.
 - The linked client uses the selected host and remote packs. The command verifies the selected snapshots and reproduces the release manifest before measurement.
 - Both use [the same link function](link.mjs), frozen dependency installation, ES2022 target, production defines, esbuild splitting and Rolldown minification. Both Angular clients use ahead-of-time compilation. The check rejects different installed versions of shared libraries and Angular tools.
 - Each client starts in a fresh Chromium context on loopback. The check compares normalized markup and full-page screenshots at readiness and after checkout. It checks the inspector, design changes and direct router visits separately. SSR uses the corresponding server markup and the stable product.
-- The gap includes differences in host code, runtime lookups, error handling, inspector data and chunk boundaries. It does not measure the linker alone. SSR used one native script and seven linked scripts. The native client imports the components statically. The linked client retains runtime selection and recovery code.
+- Each native bundler and the release linker read the same standalone import map. The linker resolves exact aliases in the host pack. It keeps the original lazy imports. The mixed application has one source tree, so this check compiles one native client.
 
-The [paired results](../../README.md) use Brotli quality 4 per response. Two local runs reproduced sizes, request counts, release hashes and parity hashes. The JSON records the second run. Its `remaining` field gives the minimum bytes to remove for strictly less than 0.5% overhead. The calculation uses integer bytes before rounding.
+The [paired results](../../README.md) use Brotli quality 4 per response. The `remaining` field gives the minimum bytes to remove for strictly less than 0.5% overhead. The calculation uses integer bytes before rounding.
 
-### What changed in the linker
+### Isolate changes to the native control
 
-Both the [previous run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dcb9415/comparison.json) and this run used source `ad0f310` and the 43 build records described below. With TAP changed from `b3dcb9415` to `1ac708dbb`. Native bytes and parity hashes stayed the same.
+To compare new controls with a saved release, copy the original `packs/`, `dist/` and `render.js` into a private output directory. Use a checkout that contains both source revisions and the frozen dependencies. Supply the original preview index.
+
+```sh
+node "$B/release/compare.mjs" --replay --root "$SOURCE" --pins "$OLD_INDEX" --output "$COPY"
+```
+
+The check rejects changes to the seven federated source directories. It verifies the original snapshots and reproduces each linked manifest. The saved renderer supplies the federated HTML. The check renders the new native SSR app separately. The [replay](../results/bfeed1907e1a199dc081f25b30f1e6b190a5cab6/0ca8dbc17/replay.json) records both revisions. A replay cannot supply deployment proof for the live gate.
+
+### Earlier linker changes
+
+Both the [previous run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dcb9415/comparison.json) and the [next run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/1ac708dbb/comparison.json) used source `ad0f310` and the 43 build records described below. With TAP changed from `b3dcb9415` to `1ac708dbb`. Native bytes and parity hashes stayed the same.
 
 - The linker shares one loader across aliases. It removes the runtime loader table when the entire pack only reads instance options.
 - Both builds pool small static data chunks. The adapter supplies common workspace modules only when their compiled contents and package resolution match.
@@ -108,7 +118,9 @@ Both the [previous run](../results/ad0f310ad5a4f1770d09acac6088dceb93ee3fea/b3dc
 
 ### Limits of the comparison
 
-The controls match shopping behavior. Hosts can still have extra application code. The React inspectors show deployment details. The mixed host has a timeout and an error boundary. The router supports remote retries. The SSR host includes release controls, rollout logic and failure recovery. The native SSR app has no release panel. The [parity check](../journeys/storefront.mjs) excludes the panel and its link, but the measurement counts their JavaScript. These differences limit how much of the gap we can attribute to the federation runtime.
+The controls keep the host UI, loading states and error handling. Their inspectors describe local files. Federated inspectors can show deployment URLs. The SSR clients now both render the release panel. The [parity check](../journeys/storefront.mjs) excludes that panel and its link from markup and pixel hashes, and checks hydration separately. Both clients pay for the panel’s JavaScript.
+
+The SSR client uses ten local feature imports. The linker groups the remote exports into five containers for hydration. The linked runtime also checks the selected deployment URLs. The total includes differences in metadata, runtime code and compression across chunks. This comparison cannot assign the entire gap to any one of them.
 
 The check measures bytes. It cannot establish a timing advantage or satisfy the live preview gate.
 

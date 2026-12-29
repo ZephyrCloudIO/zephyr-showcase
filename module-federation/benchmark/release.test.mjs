@@ -271,3 +271,27 @@ test('the strict overhead limit rejects equality before rounding percentages', a
   assert.equal(remainingBytes(80001, 80402), 1);
   assert.equal(remainingBytes(80000, 79999), 0);
 });
+
+test('every native alias resolves to a local feature without federation dependencies', async () => {
+  const { createRequire } = await import('node:module');
+  const { realpathSync } = await import('node:fs');
+  const { join, sep } = await import('node:path');
+  for (const name of Object.keys(examples)) {
+    const base = join(import.meta.dirname, '..', 'baseline', name);
+    const local = createRequire(join(base, 'package.json'));
+    const { dependencies, devDependencies } = local('./package.json');
+    for (const pkg of Object.keys({ ...dependencies, ...devDependencies })) {
+      assert(!pkg.startsWith('@module-federation/'), name + ' depends on ' + pkg);
+    }
+    const { paths } = local('./paths.json').compilerOptions;
+    const aliases = local('./aliases.cjs');
+    assert(Object.keys(aliases).length > 0, name);
+    assert.deepEqual(Object.keys(aliases).sort(), Object.keys(paths).sort());
+    const features = realpathSync(join(base, 'src/features')) + sep;
+    for (const [key, target] of Object.entries(aliases)) {
+      assert.equal(paths[key].length, 1);
+      assert.equal(target, join(base, paths[key][0]));
+      assert(realpathSync(target).startsWith(features), name + ' resolves outside features');
+    }
+  }
+});
